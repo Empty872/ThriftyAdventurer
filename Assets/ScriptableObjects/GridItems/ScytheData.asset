@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df41f8c2695e4e31857061366bbb5ae4, type: 3}
+  m_Name: ScytheData
+  m_EditorClassIdentifier: 
+  _width: 2
+  _height: 3
+  _grid:
+  - _array: 010101
+  - _array: 000001
+  _dragSide: 1
+  _image: {fileID: -1732614693181172840, guid: 4444548302c28c749ad52662b47ec12c, type: 3}
+  _color: {r: 0, g: 0.54388237, b: 1, a: 1}
