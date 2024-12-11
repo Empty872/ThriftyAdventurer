@@ -34,8 +34,10 @@ namespace DefaultNamespace
         private void Cancel()
         {
             if (SelectedGridItem is null) return;
-            LevelGrid.Instance.SetGridItem(SelectedGridItem.LastGridPosition, SelectedGridItem);
-            SelectedGridItem = null;
+            if (LevelGrid.Instance.TryPlaceGridItem(SelectedGridItem.LastGridPosition, SelectedGridItem))
+            {
+                SelectedGridItem = null;
+            }
         }
 
         private void Update()
@@ -91,6 +93,21 @@ namespace DefaultNamespace
 
         public void Interact(Vector2 mousePosition)
         {
+            var possibleSpecialGridCell = LevelGrid.Instance.GetSpecialGridCell(mousePosition);
+            if (possibleSpecialGridCell is not null)
+            {
+                if (SelectedGridItem == null)
+                {
+                    SelectedGridItem = possibleSpecialGridCell.TakeGridItem();
+                }
+                else
+                {
+                    SelectedGridItem = possibleSpecialGridCell.TryUseGridItem(SelectedGridItem);
+                }
+
+                return;
+            }
+
             var gridPosition = LevelGrid.Instance.GetGridPosition(mousePosition);
             if (!LevelGrid.Instance.IsValidGridPosition(gridPosition)) return;
             var possibleGridItem = LevelGrid.Instance.GetGridItem(gridPosition);
@@ -102,25 +119,6 @@ namespace DefaultNamespace
             else
             {
                 if (LevelGrid.Instance.TryUseGridItem(SelectedGridItem)) SelectedGridItem = null;
-                // if (possibleGridItem == null)
-                // {
-                //     if (LevelGrid.Instance.TryPlaceGridItem(SelectedGridItem))
-                //
-                //     {
-                //         SelectedGridItem = null;
-                //     }
-                // }
-                // else
-                // {
-                //     if (LevelGrid.Instance.TryMergeGridItem(SelectedGridItem))
-                //     {
-                //         SelectedGridItem = null;
-                //     }
-                //     else if (LevelGrid.Instance.GetGridItem(gridPosition).TryMerge(SelectedGridItem))
-                //     {
-                //         
-                //     }SelectedGridItem = null;
-                // }
             }
         }
     }
