@@ -9,6 +9,7 @@ public class DataHolder : MonoSingleton<DataHolder>
     [SerializeField] private GridItemColorDataContainer _gridItemColorDataContainer;
     public Color GetGridColor(GridCellState gridCellState) => UniversalGet(_gridColorDataContainer, gridCellState);
     public Color GetGridItemColor(int level) => UniversalGet(_gridItemColorDataContainer, level);
+    [SerializeField] private List<GridItemData> _weapons;
 
     private T UniversalGet<T, F>(IReadOnlyDictionary<F, T> dictionary, F key)
     {
@@ -25,4 +26,6 @@ public class DataHolder : MonoSingleton<DataHolder>
 
         throw new ArgumentException("No element");
     }
+
+    public GridItemData GetRandomWeapon() => _weapons.GetRandomItem();
 }

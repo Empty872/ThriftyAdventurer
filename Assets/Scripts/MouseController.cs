@@ -7,6 +7,7 @@ namespace DefaultNamespace
     public class MouseController : MonoSingleton<MouseController>
     {
         public GridItem SelectedGridItem { get; private set; }
+        public Vector2 MousePosition { get; private set; }
 
         public void Start()
         {
@@ -34,17 +35,26 @@ namespace DefaultNamespace
         private void Cancel()
         {
             if (SelectedGridItem is null) return;
-            if (LevelGrid.Instance.TryPlaceGridItem(SelectedGridItem.LastGridPosition, SelectedGridItem))
+            var fromGridPosition = SelectedGridItem.GetStartGridPosition();
+            if (SelectedGridItem.LastGridSystem.TryPlaceGridItem(SelectedGridItem.LastGridPosition, SelectedGridItem))
             {
+                SelectedGridItem.TestInvoke(new GridItem.GridItemMovedEventArgs()
+                {
+                    fromGridSystem = LevelGrid.Instance.GetGridSystem(MousePosition),
+                    toGridSystem = SelectedGridItem.LastGridSystem,
+                    fromGridPosition = fromGridPosition,
+                    toGridPosition = SelectedGridItem.GetStartGridPosition(),
+                    gridItemData = SelectedGridItem.GridItemData
+                });
                 SelectedGridItem = null;
             }
         }
 
         private void Update()
         {
-            GridSystemVisual.Instance.ColorTestAll();
-            var mousePosition = InputManager.Instance.GetMouseScreenPosition();
-            var gridPosition = LevelGrid.Instance.GetGridPosition(mousePosition);
+            var oldMousePosition = MousePosition;
+            // GridSystemVisual.Instance.ColorTestAll();
+            MousePosition = InputManager.Instance.GetMouseScreenPosition();
             // if (LevelGrid.Instance.IsValidGridPosition(gridPosition))
             // {
             //     GridSystemVisual.Instance.ColorTest(gridPosition);
@@ -52,14 +62,15 @@ namespace DefaultNamespace
 
             if (SelectedGridItem is not null)
             {
+                var fromGridPosition = SelectedGridItem.GetStartGridPosition();
                 SelectedGridItem.transform.position =
                     InputManager.Instance.GetMouseScreenPosition() - SelectedGridItem.GetGridOffset();
                 SelectedGridItem.TestInvoke(new GridItem.GridItemMovedEventArgs()
                 {
-                    // fromGridPosition = gridPosition,
-                    // toGridPosition = gridPosition,
-                    fromGridPosition = SelectedGridItem.StartGridPosition,
-                    toGridPosition = SelectedGridItem.StartGridPosition,
+                    fromGridSystem = LevelGrid.Instance.GetGridSystem(oldMousePosition),
+                    toGridSystem = LevelGrid.Instance.GetGridSystem(MousePosition),
+                    fromGridPosition = fromGridPosition,
+                    toGridPosition = SelectedGridItem.GetStartGridPosition(),
                     gridItemData = SelectedGridItem.GridItemData
                 });
             }
@@ -108,17 +119,19 @@ namespace DefaultNamespace
                 return;
             }
 
-            var gridPosition = LevelGrid.Instance.GetGridPosition(mousePosition);
-            if (!LevelGrid.Instance.IsValidGridPosition(gridPosition)) return;
-            var possibleGridItem = LevelGrid.Instance.GetGridItem(gridPosition);
+            var gridSystem = LevelGrid.Instance.GetGridSystem(mousePosition);
+            if (gridSystem is null) return;
+            var gridPosition = gridSystem.GetGridPosition(mousePosition);
+            if (!gridSystem.IsValidGridPosition(gridPosition)) return;
+            var possibleGridItem = gridSystem.GetGridItem(gridPosition);
             if (SelectedGridItem == null)
             {
-                if (possibleGridItem != null) SelectedGridItem = LevelGrid.Instance.TakeGridItem(gridPosition);
+                if (possibleGridItem != null) SelectedGridItem = gridSystem.TakeGridItem(gridPosition);
                 else return;
             }
             else
             {
-                if (LevelGrid.Instance.TryUseGridItem(SelectedGridItem)) SelectedGridItem = null;
+                if (gridSystem.TryUseGridItem(SelectedGridItem)) SelectedGridItem = null;
             }
         }
     }
