@@ -1,53 +1,42 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class LevelGrid : MonoSingleton<LevelGrid>
 {
-    private GridSystem _gridSystem;
-    public GridSystem GridSystem => _gridSystem;
-    private int _width = 7;
-    private int _height = 7;
+    public GridSystem InventoryGridSystem { get; private set; }
+    public GridSystem TemporaryGridSystem { get; private set; }
+    [SerializeField] private GridSystemVisual _inventoryGridSystemVisual;
+    [SerializeField] private GridSystemVisual _temporaryGridSystemVisual;
+    public GridSystemVisual InventoryGridSystemVisual => _inventoryGridSystemVisual;
+    public GridSystemVisual TemporaryGridSystemVisual => _temporaryGridSystemVisual;
+    private int _igsWidth = 7;
+    private int _igsHeight = 7;
     private float _cellSize = 64f;
-    public int Height => _gridSystem.Height;
-    public int Width => _gridSystem.Width;
-    public float CellSize => _gridSystem.CellSize;
+    // public int IgsHeight => InventoryGridSystem.Height;
+    // public int IgsWidth => InventoryGridSystem.Width;
+    public float CellSize => _cellSize;
     [SerializeField] private List<SpecialGridCell> _specialGridCells;
-    public GridItem gridItem1;
-    public GridItem gridItem2;
-    public GridItem gridItem3;
+    // public GridItem gridItem1;
+    // public GridItem gridItem2;
+    // public GridItem gridItem3;
 
 
     private void Awake()
     {
-        _gridSystem = new GridSystem(_width, _height, _cellSize);
+        InventoryGridSystem = new GridSystem(_igsWidth, _igsHeight, _cellSize, _inventoryGridSystemVisual);
+        TemporaryGridSystem = new GridSystem(4, _igsHeight, _cellSize, _temporaryGridSystemVisual);
+        _inventoryGridSystemVisual.Visualise(InventoryGridSystem);
+        _temporaryGridSystemVisual.Visualise(TemporaryGridSystem);
     }
 
     private void Start()
     {
-        SetGridItem(new GridPosition(0, 0), gridItem1);
-        SetGridItem(new GridPosition(2, 2), gridItem2);
-        SetGridItem(new GridPosition(4, 4), gridItem3);
+        TemporaryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
+        TemporaryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
+        TemporaryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
+        TemporaryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
     }
-
-    public GridPosition GetGridPosition(Vector3 worldPosition) => _gridSystem.GetGridPosition(worldPosition);
-
-    public Vector3 GetTrueWorldPosition(GridPosition gridPosition) =>
-        GridSystemVisual.Instance.Center + _gridSystem.GetWorldPosition(gridPosition);
-
-    public GridCell GetGridCell(GridPosition gridPosition) => _gridSystem.GetGridCell(gridPosition);
-
-    public bool IsValidGridPosition(GridPosition gridPosition) => _gridSystem.IsValidGridPosition(gridPosition);
-
-    public void SetGridItem(GridPosition gridPosition, GridItem gridItem) =>
-        _gridSystem.SetGridItem(gridPosition, gridItem);
-
-    // public bool TryPlaceGridItem(Vector2 mousePosition, GridItem gridItem) => _gridSystem.TryPlaceGridItem(mousePosition, gridItem);
-    public bool TryPlaceGridItem(GridItem gridItem) => _gridSystem.TryPlaceGridItem(gridItem);
-
-    public GridItem GetGridItem(GridPosition gridPosition) => _gridSystem.GetGridItem(gridPosition);
-    public bool TryUseGridItem(GridItem gridItem) => _gridSystem.TryUseGridItem(gridItem);
-
-    public GridItem TakeGridItem(GridPosition gridPosition) => _gridSystem.TakeGridItem(gridPosition);
 
     public GridItem TryTakeGridItemFromSpecialCell(SpecialGridCell specialGridCell) => specialGridCell.TakeGridItem();
 
@@ -65,6 +54,15 @@ public class LevelGrid : MonoSingleton<LevelGrid>
         return null;
     }
 
-    public bool TryPlaceGridItem(GridPosition gridPosition, GridItem gridItem) =>
-        _gridSystem.TryPlaceGridItem(gridPosition, gridItem);
+    // public bool TryPlaceGridItem(GridPosition gridPosition, GridItem gridItem) =>
+    //     InventoryGridSystem.TryPlaceGridItem(gridPosition, gridItem);
+
+    public GridSystem GetGridSystem(Vector3 worldPosition)
+    {
+        if (InventoryGridSystem.IsValidGridPosition(InventoryGridSystem.GetGridPosition(worldPosition)))
+            return InventoryGridSystem;
+        if (TemporaryGridSystem.IsValidGridPosition(TemporaryGridSystem.GetGridPosition(worldPosition)))
+            return TemporaryGridSystem;
+        return null;
+    }
 }

@@ -11,7 +11,10 @@ public class GridItemData : ScriptableObject
     [SerializeField] private SerializedArray<bool>[] _grid;
     [SerializeField] private Side _dragSide;
     [SerializeField] private Sprite _image;
-    [SerializeField] private Color _color;
+    [SerializeField] private EquipmentType _type;
+    public EquipmentType Type => _type;
+
+    // [SerializeField] private Color _color;
     public Side DragSide => _dragSide;
     public int Width => _width;
     public int Height => _height;

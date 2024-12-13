@@ -19,4 +19,4 @@ MonoBehaviour:
   - _array: 000001
   _dragSide: 1
   _image: {fileID: -1732614693181172840, guid: 4444548302c28c749ad52662b47ec12c, type: 3}
-  _color: {r: 0, g: 0.54388237, b: 1, a: 1}
+  _type: 3

@@ -42,14 +42,12 @@ public class Player : MonoSingleton<Player>
 
     private void OnEnable()
     {
-        Debug.Log("OnEnable");
         Enemy.OnAnyEnemyDied += Enemy_OnDied;
         GameManager.Instance.OnStageChanged += GameManager_OnStageChanged;
     }
 
     private void GameManager_OnStageChanged()
     {
-        Debug.Log(GameManager.Instance.CurrentStage.PointForPlayer);
         SetMoveTarget(GameManager.Instance.CurrentStage.PointForPlayer);
         _stateMachine.ChangeState(_stateMachine.PlayerChangeStageState);
     }
@@ -61,7 +59,6 @@ public class Player : MonoSingleton<Player>
 
     public void TryChangeEnemy()
     {
-        Debug.Log("Tried");
         if (_currentTarget == null)
         {
             ChangeEnemy();

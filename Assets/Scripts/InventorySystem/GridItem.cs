@@ -9,7 +9,8 @@ using UnityEngine.UI;
 public class GridItem : MonoBehaviour
 {
     [SerializeField] private Transform _gridSystemVisualSinglePrefab;
-    [SerializeField] private GridItemData _gridItemData;
+    // [SerializeField] private GridItemData _gridItemData;
+    private GridItemData _gridItemData;
     [SerializeField] private Image _image;
     // private int _width = 2;
     // private int _height = 2;
@@ -17,6 +18,7 @@ public class GridItem : MonoBehaviour
     // private float _cellSize = 64f;
     // private Vector3 _lastPosition;
     private List<Image> _cellsImages = new();
+    public GridSystem LastGridSystem { get; private set; }
     public GridPosition LastGridPosition { get; private set; }
     public int Level { get; private set; } = 1;
     public float CellSize => LevelGrid.Instance.CellSize;
@@ -29,6 +31,8 @@ public class GridItem : MonoBehaviour
 
     public class GridItemMovedEventArgs : EventArgs
     {
+        public GridSystem fromGridSystem;
+        public GridSystem toGridSystem;
         public GridPosition fromGridPosition;
         public GridPosition toGridPosition;
         public GridItemData gridItemData;
@@ -38,17 +42,18 @@ public class GridItem : MonoBehaviour
     public static event EventHandler<GridItemMovedEventArgs> AnyGridItemPlaced;
 
 
-    private void Start()
-    {
-        CheckData();
-        // var rectTransform = GetComponent<RectTransform>();
-        // rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
-        Visualize();
-        LastGridPosition = LevelGrid.Instance.GetGridPosition(transform.position);
-
-        _image.sprite = _gridItemData.Image;
-        _image.rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
-    }
+    // private void Start()
+    // {
+    //     CheckData();
+    //     // var rectTransform = GetComponent<RectTransform>();
+    //     // rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
+    //     Visualize();
+    //     LastGridSystem = LevelGrid.Instance.GetGridSystem(transform.position);
+    //     LastGridPosition = LastGridSystem.GetGridPosition(transform.position);
+    //
+    //     _image.sprite = _gridItemData.Image;
+    //     _image.rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
+    // }
 
     private void Visualize()
     {
@@ -111,47 +116,57 @@ public class GridItem : MonoBehaviour
         AnyGridItemMoved?.Invoke(this, gridItemMovedEventArgs);
     }
 
-    private void Place(GridPosition gridPosition)
+    // private void Place(GridPosition gridPosition)
+    // {
+    //     for (int x = 0; x < Width; x++)
+    //     {
+    //         for (int y = 0; y < Height; y++)
+    //         {
+    //             if (Grid[x][y] is false) continue;
+    //             var newGridPosition = new GridPosition(gridPosition.x + x, gridPosition.y + y);
+    //             var gridCell = LevelGrid.Instance.GridSystem.GetGridCell(newGridPosition);
+    //             gridCell.GridItem = this;
+    //         }
+    //     }
+    //
+    //     IsSelected = false;
+    //     var oldGridPosition = StartGridPosition;
+    //     LastGridPosition = gridPosition;
+    //     transform.position = LevelGrid.Instance.GetTrueWorldPosition(gridPosition) +
+    //                          new Vector3(Width - 1, Height - 1, 0) * CellSize / 2;
+    //     AnyGridItemPlaced?.Invoke(this,
+    //         new GridItemMovedEventArgs()
+    //         {
+    //             fromGridSystem = 
+    //             fromGridPosition = oldGridPosition, toGridPosition = StartGridPosition, gridItemData = _gridItemData
+    //         });
+    // }
+    //
+    // private void Drop()
+    // {
+    //     IsSelected = false;
+    //     var oldGridPosition = StartGridPosition;
+    //     transform.position = LevelGrid.Instance.GetTrueWorldPosition(LastGridPosition);
+    //     AnyGridItemMoved?.Invoke(this,
+    //         new GridItemMovedEventArgs()
+    //         {
+    //             fromGridPosition = oldGridPosition, toGridPosition = StartGridPosition, gridItemData = _gridItemData
+    //         });
+    // }
+
+    public GridPosition GetStartGridPosition()
     {
-        for (int x = 0; x < Width; x++)
-        {
-            for (int y = 0; y < Height; y++)
-            {
-                if (Grid[x][y] is false) continue;
-                var newGridPosition = new GridPosition(gridPosition.x + x, gridPosition.y + y);
-                var gridCell = LevelGrid.Instance.GridSystem.GetGridCell(newGridPosition);
-                gridCell.GridItem = this;
-            }
-        }
-
-        IsSelected = false;
-        var oldGridPosition = StartGridPosition;
-        LastGridPosition = gridPosition;
-        transform.position = LevelGrid.Instance.GetTrueWorldPosition(gridPosition) +
-                             new Vector3(Width - 1, Height - 1, 0) * CellSize / 2;
-        AnyGridItemPlaced?.Invoke(this,
-            new GridItemMovedEventArgs()
-            {
-                fromGridPosition = oldGridPosition, toGridPosition = StartGridPosition, gridItemData = _gridItemData
-            });
+        var worldPosition = (Vector2)transform.position -
+                            new Vector2(Width - 1, Height - 1) * CellSize / 2;
+        var gridSystem = LevelGrid.Instance.GetGridSystem(worldPosition);
+        if (gridSystem is null) return new GridPosition(-1, -1);
+        return gridSystem.GetGridPosition(worldPosition);
+        // {
+        //     return LevelGrid.Instance.GetGridPosition((Vector2)transform.position -
+        //                                               new Vector2(Width - 1, Height - 1) * CellSize / 2);
+        // }
     }
-
-    private void Drop()
-    {
-        IsSelected = false;
-        var oldGridPosition = StartGridPosition;
-        transform.position = LevelGrid.Instance.GetTrueWorldPosition(LastGridPosition);
-        AnyGridItemMoved?.Invoke(this,
-            new GridItemMovedEventArgs()
-            {
-                fromGridPosition = oldGridPosition, toGridPosition = StartGridPosition, gridItemData = _gridItemData
-            });
-    }
-
-    public GridPosition StartGridPosition => LevelGrid.Instance.GetGridPosition((Vector2)transform.position -
-        new Vector2(Width - 1, Height - 1) *
-        CellSize / 2);
-    public Vector2 MouseMountPosition => (Vector2)transform.position + GetGridOffset();
+    // public Vector2 MouseMountPosition => (Vector2)transform.position + GetGridOffset();
 
     public Vector2 GetGridOffset()
     {
@@ -183,8 +198,23 @@ public class GridItem : MonoBehaviour
         return true;
     }
 
-    public void SetLastGridPosition(GridPosition gridPosition)
+    public void SetLastGridPosition(GridSystem gridSystem, GridPosition gridPosition)
     {
+        LastGridSystem = gridSystem;
         LastGridPosition = gridPosition;
+    }
+
+    public void Initialise(GridItemData gridItemData)
+    {
+        _gridItemData = gridItemData;
+        CheckData();
+        // var rectTransform = GetComponent<RectTransform>();
+        // rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
+        Visualize();
+        // LastGridSystem = LevelGrid.Instance.GetGridSystem(transform.position);
+        // LastGridPosition = LastGridSystem.GetGridPosition(transform.position);
+
+        _image.sprite = _gridItemData.Image;
+        _image.rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
     }
 }

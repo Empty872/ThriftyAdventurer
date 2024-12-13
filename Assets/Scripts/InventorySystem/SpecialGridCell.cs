@@ -6,12 +6,11 @@ public class SpecialGridCell : MonoBehaviour
 {
     // public float CellHeight { get; private set; }
     // public float CellWidth { get; private set; }
+    [SerializeField] private EquipmentType _equipmentType;
     [SerializeField] private Image _gridCell;
     [SerializeField] private Image _itemImage;
-    [SerializeField] private float _cellHeight;
-    [SerializeField] private float _cellWidth;
-    public float CellHeight => _cellHeight;
-    public float CellWidth => _cellWidth;
+    public float CellHeight { get; private set; }
+    public float CellWidth { get; private set; }
 
     public GridItem GridItem { get; private set; }
 
@@ -20,13 +19,15 @@ public class SpecialGridCell : MonoBehaviour
     //     CellHeight = height;
     //     CellWidth = width;
     // }
-    public Vector2 StartPoint => (Vector2)transform.position - new Vector2(_cellWidth, _cellHeight) / 2;
-    public Vector2 EndPoint => (Vector2)transform.position + new Vector2(_cellWidth, _cellHeight) / 2;
+    public Vector2 StartPoint => (Vector2)transform.position - new Vector2(CellWidth, CellHeight) / 2;
+    public Vector2 EndPoint => (Vector2)transform.position + new Vector2(CellWidth, CellHeight) / 2;
 
     private void Start()
     {
-        _gridCell.GetComponent<RectTransform>().sizeDelta = new Vector2(_cellWidth, _cellHeight);
-        _itemImage.GetComponent<RectTransform>().sizeDelta = new Vector2(_cellWidth, _cellHeight);
+        CellWidth = _gridCell.GetComponent<RectTransform>().sizeDelta.x;
+        CellHeight = _gridCell.GetComponent<RectTransform>().sizeDelta.y;
+        // _gridCell.GetComponent<RectTransform>().sizeDelta = new Vector2(CellWidth, CellHeight);
+        // _itemImage.GetComponent<RectTransform>().sizeDelta = new Vector2(CellWidth, CellHeight);
     }
 
     // public bool TryUseGridItem(GridItem gridItem)
@@ -50,7 +51,7 @@ public class SpecialGridCell : MonoBehaviour
     {
         if (GridItem is null)
         {
-            TryPlaceGridItem(gridItem);
+            if (!TryPlaceGridItem(gridItem)) return gridItem;
         }
         else
         {
@@ -61,18 +62,14 @@ public class SpecialGridCell : MonoBehaviour
         }
 
         return null;
-        ;
     }
 
     public bool TryPlaceGridItem(GridItem gridItem)
     {
-        var canBePlaced = true;
-        if (canBePlaced)
-        {
-            GridItem = gridItem;
-            gridItem.gameObject.SetActive(false);
-            UpdateVisual();
-        }
+        if (gridItem.GridItemData.Type != _equipmentType) return false;
+        GridItem = gridItem;
+        gridItem.gameObject.SetActive(false);
+        UpdateVisual();
 
         return true;
     }
@@ -96,6 +93,7 @@ public class SpecialGridCell : MonoBehaviour
 
     public GridItem TakeGridItem()
     {
+        if (GridItem is null) return null;
         var gridItem = GridItem;
         GridItem = null;
         gridItem.gameObject.SetActive(true);

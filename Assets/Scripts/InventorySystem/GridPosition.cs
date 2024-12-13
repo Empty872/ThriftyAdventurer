@@ -87,4 +87,5 @@ public struct GridPosition : IEquatable<GridPosition>
 
         return new GridPosition(-1, -1);
     }
+    
 }
