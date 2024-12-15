@@ -40,7 +40,6 @@ public class Player : MonoSingleton<Player>
 
     void Update()
     {
-        Debug.Log(_stateMachine.CurrentState);
         _stateMachine.CurrentState.Update();
     }
 

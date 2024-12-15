@@ -3,7 +3,7 @@ using UnityEngine;
 public class GridCell
 {
     public GridPosition GridPosition { get; private set; }
-    public GridItem GridItem;
+    public GridItem GridItem { get; private set; }
     // public bool IsOccupied;
     // public NumberBlock NumberBlock { get; private set; }
 

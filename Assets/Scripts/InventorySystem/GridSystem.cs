@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 public class GridSystem
 {
@@ -11,6 +12,7 @@ public class GridSystem
     public float CellSize { get; private set; }
     private GridCell[,] _gridCellsArray;
     private GridSystemVisual _gridSystemVisual;
+    public bool IsActive { get; private set; }
 
     public GridSystem(int width, int height, float cellSize, GridSystemVisual gridSystemVisual)
     {
@@ -68,7 +70,7 @@ public class GridSystem
                 if (gridItem.Grid[x][y] is false) continue;
                 var newGridPosition = new GridPosition(gridPosition.x + x, gridPosition.y + y);
                 var gridCell = GetGridCell(newGridPosition);
-                gridCell.GridItem = gridItem;
+                gridCell.SetGridItem(gridItem);
             }
         }
 
@@ -174,7 +176,7 @@ public class GridSystem
                 if (gridItem.Grid[x][y] is false) continue;
                 var newGridPosition = new GridPosition(startGridPosition.x + x, startGridPosition.y + y);
                 var gridCell = GetGridCell(newGridPosition);
-                gridCell.GridItem = null;
+                gridCell.SetGridItem(null);
             }
         }
 
@@ -196,5 +198,26 @@ public class GridSystem
         }
 
         throw new Exception($"Grid item wasn't spawned");
+    }
+
+    public void Clear()
+    {
+        for (int x = 0; x < Width; x++)
+        {
+            for (int y = 0; y < Height; y++)
+            {
+                var gridItem = GetGridItem(new GridPosition(x, y));
+                if (gridItem is not null)
+                {
+                    Object.Destroy(gridItem.gameObject);
+                    _gridCellsArray[x, y].SetGridItem(null);
+                }
+            }
+        }
+    }
+
+    public void SetActive(bool value)
+    {
+        IsActive = value;
     }
 }

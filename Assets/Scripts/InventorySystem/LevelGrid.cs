@@ -32,10 +32,26 @@ public class LevelGrid : MonoSingleton<LevelGrid>
 
     private void Start()
     {
-        TemporaryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
-        TemporaryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
-        TemporaryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
-        TemporaryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
+        InventoryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
+        InventoryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
+        InventoryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
+        InventoryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
+    }
+
+    private void OnEnable()
+    {
+        GameManager.Instance.OnStageChanged += GameManager_OnStageChanged;
+        GameManager.Instance.OnStageCompleted += GameManager_OnStageCompleted;
+    }
+
+    private void GameManager_OnStageChanged()
+    {
+        DisableTemporaryGridSystem();
+    }
+
+    private void GameManager_OnStageCompleted()
+    {
+        EnableTemporaryGridSystem();
     }
 
     public GridItem TryTakeGridItemFromSpecialCell(SpecialGridCell specialGridCell) => specialGridCell.TakeGridItem();
@@ -61,8 +77,22 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     {
         if (InventoryGridSystem.IsValidGridPosition(InventoryGridSystem.GetGridPosition(worldPosition)))
             return InventoryGridSystem;
-        if (TemporaryGridSystem.IsValidGridPosition(TemporaryGridSystem.GetGridPosition(worldPosition)))
+        if (TemporaryGridSystem.IsActive &&
+            TemporaryGridSystem.IsValidGridPosition(TemporaryGridSystem.GetGridPosition(worldPosition)))
             return TemporaryGridSystem;
         return null;
+    }
+
+    private void DisableTemporaryGridSystem()
+    {
+        TemporaryGridSystem.SetActive(false);
+        _temporaryGridSystemVisual.GridCellParent.gameObject.SetActive(false);
+        TemporaryGridSystem.Clear();
+    }
+
+    private void EnableTemporaryGridSystem()
+    {
+        TemporaryGridSystem.SetActive(true);
+        _temporaryGridSystemVisual.GridCellParent.gameObject.SetActive(true);
     }
 }
