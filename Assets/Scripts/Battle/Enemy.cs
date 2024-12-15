@@ -18,7 +18,7 @@ public class Enemy : MonoBehaviour
     private float _attackCooldown = 3f;
     private float _timeToAttack;
     private float _attackPerformDelay = 0.85f;
-    private bool _isActive;
+    // private bool _isActive;
     public EnemyStateMachine StateMachine { get; private set; }
     private float _distanceToAttack = 1.5f;
 
@@ -37,7 +37,7 @@ public class Enemy : MonoBehaviour
     {
         Healthable = GetComponent<Healthable>();
         StateMachine = new EnemyStateMachine(this);
-        StateMachine.Initialize(StateMachine.EnemyMoveState);
+        StateMachine.Initialize(StateMachine.EnemyIdleState);
     }
 
     public void TryAttack()
@@ -67,7 +67,7 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!_isActive) return;
+        // if (!_isActive) return;
         StateMachine.CurrentState.Update();
         // Move();
     }
@@ -77,7 +77,6 @@ public class Enemy : MonoBehaviour
     //     transform.position += transform.forward * (_speed * Time.deltaTime);
     //     OnStartMoving?.Invoke();
     // }
-
     public void EndMove()
     {
         OnEndMoving?.Invoke();
@@ -90,9 +89,9 @@ public class Enemy : MonoBehaviour
 
     public void MoveToTarget(Transform target)
     {
-        var moveDirection = (target.position - transform.position).normalized;
-        if (Vector3.Distance(transform.position, target.position) > _distanceToAttack)
+        if (!CanReachTarget(target))
         {
+            var moveDirection = (target.position - transform.position).normalized;
             transform.forward =
                 Vector3.Slerp(transform.forward, moveDirection, _rotationSpeed * Time.deltaTime);
             transform.position += moveDirection * (_speed * Time.deltaTime);
@@ -103,9 +102,16 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    private bool CanReachTarget(Transform target)
+    {
+        return Vector3.Distance(transform.position, target.position) <= _distanceToAttack;
+    }
+
 
     public void Activate()
     {
-        _isActive = true;
+        if (CanReachTarget(Player.Instance.transform)) StateMachine.ChangeState(StateMachine.EnemyAttackState);
+        else StateMachine.ChangeState(StateMachine.EnemyMoveState);
+        // _isActive = true;
     }
 }

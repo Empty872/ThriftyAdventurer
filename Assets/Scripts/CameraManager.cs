@@ -11,32 +11,29 @@ public class CameraManager : MonoBehaviour
     private void OnEnable()
     {
         GameManager.Instance.OnStageChanged += GameManager_OnStageChanged;
-        GameManager.Instance.OnStageStarted += GameManager_OnStageStarted;
+        // GameManager.Instance.OnStageStarted += GameManager_OnStageStarted;
+        Player.Instance.OnStageStartTriggered += Player_OnStageStartTriggered;
     }
 
-    private void GameManager_OnStageStarted()
+    private void Player_OnStageStartTriggered()
     {
+        SetToStage(GameManager.Instance.CurrentStage);
         _playerCamera.gameObject.SetActive(false);
     }
+
+    // private void GameManager_OnStageStarted()
+    // {
+    //     _playerCamera.gameObject.SetActive(false);
+    // }
 
     private void GameManager_OnStageChanged()
     {
         _playerCamera.gameObject.SetActive(true);
-        SetToStage(GameManager.Instance.CurrentStage);
+        // SetToStage(GameManager.Instance.CurrentStage);
     }
 
-    // private Vector3 _playerOffset;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-    }
-
-    private void SetToStage(BattleStage stage)
+    private void SetToStage(Stage stage)
     {
         _stageCamera.Follow = stage.PointForPlayer;
     }

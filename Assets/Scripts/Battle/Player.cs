@@ -8,26 +8,29 @@ public class Player : MonoSingleton<Player>
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private PlayerStateMachine _stateMachine;
-    public List<Enemy> Enemies => GameManager.Instance.CurrentStage.Enemies;
+    // public List<Enemy> _enemies => GameManager.Instance.CurrentStage.Enemies;
+    private List<Enemy> _enemies;
+    // private List<Enemy> _enemies;
 
     public event Action OnAttackStarted;
     public event Action<Enemy, Action<Healthable>> OnAttackPerformed;
     public event Action OnStartMoving;
     public event Action OnEndMoving;
+    public event Action OnStageStartTriggered;
     private float _attackCooldown = 3f;
     private float _timeToAttack;
-    private Enemy _currentTarget;
+    // private Enemy _currentTarget;
     private float _rotationSpeed = 10f;
     private float _damage = 5;
     private float _speed = 4;
-    private bool _isMoving;
-    private Transform _moveTarget;
+    // private bool _isMoving;
+    // private Transform _moveTarget;
     public Healthable Healthable { get; private set; }
 
     private void Awake()
     {
         _stateMachine = new PlayerStateMachine(this);
-        _stateMachine.Initialize(_stateMachine.PlayerChangeStageState);
+        _stateMachine.Initialize(_stateMachine.PlayerIdleState);
     }
 
     private void Start()
@@ -37,40 +40,58 @@ public class Player : MonoSingleton<Player>
 
     void Update()
     {
+        Debug.Log(_stateMachine.CurrentState);
         _stateMachine.CurrentState.Update();
     }
 
     private void OnEnable()
     {
-        Enemy.OnAnyEnemyDied += Enemy_OnDied;
+        // Enemy.OnAnyEnemyDied += Enemy_OnDied;
         GameManager.Instance.OnStageChanged += GameManager_OnStageChanged;
+        GameManager.Instance.OnStageStarted += GameManager_OnStageStarted;
     }
 
     private void GameManager_OnStageChanged()
     {
-        SetMoveTarget(GameManager.Instance.CurrentStage.PointForPlayer);
-        _stateMachine.ChangeState(_stateMachine.PlayerChangeStageState);
+        _stateMachine.ChangeState(new PlayerMoveState(this, GameManager.Instance.CurrentStage.PointForPlayer));
     }
 
-    private void Enemy_OnDied(Enemy enemy)
+    private void GameManager_OnStageStarted()
     {
-        if (_currentTarget == enemy) ChangeEnemy();
-    }
-
-    public void TryChangeEnemy()
-    {
-        if (_currentTarget == null)
+        switch (GameManager.Instance.CurrentStage)
         {
-            ChangeEnemy();
+            case BattleStage battleStage:
+                _enemies = battleStage.Enemies;
+                // _stateMachine.ChangeState(new PlayerMoveState(this, GetNearestEnemy(_enemies).transform));
+                _stateMachine.ChangeState(new PlayerAttackState(this, GetNearestEnemy(_enemies)));
+                break;
+            case TreasureStage treasureStage:
+                _stateMachine.ChangeState(new PlayerMoveState(this, treasureStage.Chest.transform));
+                break;
         }
+
+        Debug.Log(GameManager.Instance.CurrentStage);
     }
 
-    private void ChangeEnemy()
-    {
-        _currentTarget = Enemies is not null && Enemies.Count > 0 ? GetNearestEnemy() : null;
-    }
+    // private void Enemy_OnDied(Enemy enemy)
+    // {
+    //     if (_currentTarget == enemy) ChangeEnemy();
+    // }
 
-    public void TryAttack()
+    // public void TryChangeEnemy()
+    // {
+    //     if (_currentTarget == null)
+    //     {
+    //         ChangeEnemy();
+    //     }
+    // }
+
+    // private void ChangeEnemy()
+    // {
+    //     _currentTarget = _enemies is not null && _enemies.Count > 0 ? GetNearestEnemy(_enemies) : null;
+    // }
+
+    public void TryAttack(Enemy enemy)
     {
         if (_timeToAttack > 0)
         {
@@ -78,34 +99,26 @@ public class Player : MonoSingleton<Player>
             return;
         }
 
-        if (_currentTarget != null) Attack();
+        Attack(enemy);
     }
 
-    private void Attack()
+    private void Attack(Enemy enemy)
     {
         OnAttackStarted?.Invoke();
-        StartCoroutine(PerformAttack());
+        StartCoroutine(PerformAttack(enemy));
         _timeToAttack = _attackCooldown;
     }
 
-    private IEnumerator PerformAttack()
+    private IEnumerator PerformAttack(Enemy enemy)
     {
         yield return new WaitForSeconds(2);
-        OnAttackPerformed?.Invoke(_currentTarget, DealDamage);
+        OnAttackPerformed?.Invoke(enemy, DealDamage);
     }
 
-    private void RotateToTarget(Vector3 targetPosition)
+    public void RotateToTarget(Vector3 targetPosition)
     {
-        // if (_currentTarget == null) return;
-        // var targetPosition = _currentTarget.transform.position;
         var moveDirection = (targetPosition - transform.position).normalized;
         transform.forward = Vector3.Slerp(transform.forward, moveDirection, _rotationSpeed * Time.deltaTime);
-    }
-
-    public void RotateToCurrentEnemy()
-    {
-        if (_currentTarget is null) return;
-        RotateToTarget(_currentTarget.transform.position);
     }
 
     private void DealDamage(Healthable healthable)
@@ -113,38 +126,83 @@ public class Player : MonoSingleton<Player>
         healthable.TakeDamage(_damage);
     }
 
-    private Enemy GetNearestEnemy()
+    private Enemy GetNearestEnemy(List<Enemy> enemies)
     {
-        var enemy = Enemies.OrderBy(enemy => Vector3.Distance(enemy.transform.position, transform.position)).First();
+        var enemy = enemies.OrderBy(enemy => Vector3.Distance(enemy.transform.position, transform.position)).First();
         // Enemies.Remove(enemy);
         return enemy;
     }
 
-    public void MoveToTarget()
+    // public void MoveToTarget()
+    // {
+    //     var moveDirection = (_moveTarget.position - transform.position).normalized;
+    //     if (Vector3.Distance(transform.position, _moveTarget.position) > 0.1f)
+    //     {
+    //         RotateToTarget(_moveTarget.position);
+    //         transform.position += moveDirection * (_speed * Time.deltaTime);
+    //         // OnStartMoving?.Invoke(this, EventArgs.Empty);
+    //     }
+    //     else
+    //     {
+    //         OnEndMoving?.Invoke();
+    //         _stateMachine.ChangeState(_stateMachine.PlayerAttackState);
+    //         _isMoving = false;
+    //     }
+    // }
+    public void MoveToTarget(Transform target)
     {
-        var moveDirection = (_moveTarget.position - transform.position).normalized;
-        if (Vector3.Distance(transform.position, _moveTarget.position) > 0.1f)
+        var moveDirection = (target.position - transform.position).normalized;
+        if (Vector3.Distance(transform.position, target.position) > 0.1f)
         {
-            RotateToTarget(_moveTarget.position);
+            RotateToTarget(target.position);
             transform.position += moveDirection * (_speed * Time.deltaTime);
-            // OnStartMoving?.Invoke(this, EventArgs.Empty);
         }
         else
         {
-            OnEndMoving?.Invoke();
-            _stateMachine.ChangeState(_stateMachine.PlayerBattleState);
-            _isMoving = false;
+            ChangeBehaviorAfterMove(target);
         }
-        // Debug.Log($"{transform.position} {point.position}");
-        // transform.position += transform.forward * (_speed * Time.deltaTime);
-
-        // transform.DOMoveZ(-7, 3);
     }
 
-    public void SetMoveTarget(Transform point)
+    // public void SetMoveTarget(Transform point)
+    // {
+    //     _moveTarget = point;
+    //     OnStartMoving?.Invoke();
+    // }
+    public void StartMove()
     {
-        _moveTarget = point;
         OnStartMoving?.Invoke();
-        _isMoving = true;
+    }
+
+    public void EndMove()
+    {
+        OnEndMoving?.Invoke();
+    }
+
+    private void ChangeBehaviorAfterMove(Transform target)
+    {
+        if (target.TryGetComponent(out Enemy enemy))
+        {
+            _stateMachine.ChangeState(new PlayerAttackState(this, enemy));
+        }
+        else if (target.TryGetComponent(out Chest chest))
+        {
+            _stateMachine.ChangeState(_stateMachine.PlayerIdleState);
+            LevelGrid.Instance.TemporaryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(chest.GetItem()));
+        }
+        else if (target.TryGetComponent(out StageStartTrigger stageStartTrigger))
+        {
+            _stateMachine.ChangeState(_stateMachine.PlayerIdleState);
+            OnStageStartTriggered?.Invoke();
+        }
+        else
+        {
+            _stateMachine.ChangeState(_stateMachine.PlayerIdleState);
+        }
+    }
+
+    public void ChangeBehaviorAfterKill()
+    {
+        if (_enemies.Count > 0) _stateMachine.ChangeState(new PlayerAttackState(this, GetNearestEnemy(_enemies)));
+        else _stateMachine.ChangeState(_stateMachine.PlayerIdleState);
     }
 }

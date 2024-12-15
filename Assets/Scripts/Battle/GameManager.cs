@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class GameManager : MonoSingleton<GameManager>
 {
-    [SerializeField] private List<BattleStage> _battleStages;
+    [SerializeField] private List<Stage> _stages;
     private int _currentStageIndex;
-    public BattleStage CurrentStage => _battleStages[_currentStageIndex];
+    public Stage CurrentStage => _stages[_currentStageIndex];
     public event Action OnStageChanged;
     public event Action OnStageStarted;
 
@@ -17,10 +18,10 @@ public class GameManager : MonoSingleton<GameManager>
 
     private void OnEnable()
     {
-        Player.Instance.OnEndMoving += Player_OnEndMoving;
+        Player.Instance.OnStageStartTriggered += Player_OnStageStartTriggered;
     }
 
-    private void Player_OnEndMoving()
+    private void Player_OnStageStartTriggered()
     {
         StartStage();
     }

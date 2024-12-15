@@ -2,13 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BattleStage : MonoBehaviour
+public class BattleStage : Stage
 {
-    [SerializeField] private Transform _pointForPlayer;
     [SerializeField] private List<Enemy> _enemies;
-    public Transform PointForPlayer => _pointForPlayer;
     public List<Enemy> Enemies => _enemies;
-    public event Action OnStageCompleted;
 
     private void OnEnable()
     {
@@ -24,12 +21,7 @@ public class BattleStage : MonoBehaviour
         if (_enemies.Count == 0) CompleteStage();
     }
 
-    private void CompleteStage()
-    {
-        OnStageCompleted?.Invoke();
-    }
-
-    public void StartStage()
+    public override void StartStage()
     {
         foreach (var enemy in Enemies)
         {
