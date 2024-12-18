@@ -21,6 +21,5 @@ public class PlayerAttackState : PlayerState
 
         _player.RotateToTarget(_enemy.transform.position);
         _player.TryAttack(_enemy);
-        Debug.Log(_enemy);
     }
 }

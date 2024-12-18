@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class Chest : MonoBehaviour
 {
-    [SerializeField] private GridItemData _itemData;
+    [SerializeField] private ItemData _itemData;
     public event Action OnItemGotten;
 
-    public GridItemData GetItem()
+    public ItemData GetItem()
     {
         OnItemGotten?.Invoke();
         return _itemData;

@@ -61,22 +61,22 @@ public class GridSystem
         return gridPosition.x >= 0 && gridPosition.y >= 0 && gridPosition.x < Width && gridPosition.y < Height;
     }
 
-    public void SetGridItem(GridPosition gridPosition, GridItem gridItem)
+    public void SetGridItem(GridPosition gridPosition, Item item)
     {
-        for (int x = 0; x < gridItem.Width; x++)
+        for (int x = 0; x < item.Width; x++)
         {
-            for (int y = 0; y < gridItem.Height; y++)
+            for (int y = 0; y < item.Height; y++)
             {
-                if (gridItem.Grid[x][y] is false) continue;
+                if (item.Grid[x][y] is false) continue;
                 var newGridPosition = new GridPosition(gridPosition.x + x, gridPosition.y + y);
                 var gridCell = GetGridCell(newGridPosition);
-                gridCell.SetGridItem(gridItem);
+                gridCell.SetGridItem(item);
             }
         }
 
-        gridItem.SetLastGridPosition(this, gridPosition);
-        gridItem.transform.position = GetTrueWorldPosition(gridPosition) +
-                                      new Vector3(gridItem.Width - 1, gridItem.Height - 1, 0) * CellSize / 2;
+        item.SetLastGridPosition(this, gridPosition);
+        item.transform.position = GetTrueWorldPosition(gridPosition) +
+                                      new Vector3(item.Width - 1, item.Height - 1, 0) * CellSize / 2;
     }
 
     // public bool TryPlaceGridItem(Vector2 mousePosition, GridItem gridItem)
@@ -113,17 +113,17 @@ public class GridSystem
     //     return canBePlaced;
     // }
 
-    public bool TryPlaceGridItem(GridPosition gridPosition, GridItem gridItem)
+    public bool TryPlaceGridItem(GridPosition gridPosition, Item item)
     {
         var canBePlaced = true;
-        for (int x = 0; x < gridItem.Width; x++)
+        for (int x = 0; x < item.Width; x++)
         {
-            for (int y = 0; y < gridItem.Height; y++)
+            for (int y = 0; y < item.Height; y++)
             {
-                if (gridItem.Grid[x][y] is false) continue;
+                if (item.Grid[x][y] is false) continue;
                 var newGridPosition = new GridPosition(gridPosition.x + x, gridPosition.y + y);
                 if (!IsValidGridPosition(newGridPosition) ||
-                    GetGridCell(newGridPosition).GridItem != null
+                    GetGridCell(newGridPosition).Item != null
                    )
                 {
                     canBePlaced = false;
@@ -136,35 +136,35 @@ public class GridSystem
 
         if (canBePlaced)
         {
-            SetGridItem(gridPosition, gridItem);
+            SetGridItem(gridPosition, item);
         }
 
         return canBePlaced;
     }
 
-    public bool TryMergeGridItem(GridPosition gridPosition, GridItem gridItem, GridItem placedGridItem)
+    public bool TryMergeGridItem(GridPosition gridPosition, Item item, Item placedItem)
     {
-        if (placedGridItem.GetStartGridPosition() == gridPosition)
+        if (placedItem.GetStartGridPosition() == gridPosition)
         {
-            return placedGridItem.TryMerge(gridItem);
+            return placedItem.TryMerge(item);
         }
 
         return false;
     }
 
-    public bool TryUseGridItem(GridItem gridItem)
+    public bool TryUseGridItem(Item item)
     {
-        var gridPosition = gridItem.GetStartGridPosition();
+        var gridPosition = item.GetStartGridPosition();
         if (!IsValidGridPosition(gridPosition)) return false;
         var placedItem = GetGridItem(gridPosition);
         return placedItem is null
-            ? TryPlaceGridItem(gridPosition, gridItem)
-            : TryMergeGridItem(gridPosition, gridItem, placedItem);
+            ? TryPlaceGridItem(gridPosition, item)
+            : TryMergeGridItem(gridPosition, item, placedItem);
     }
 
-    public GridItem GetGridItem(GridPosition gridPosition) => GetGridCell(gridPosition).GridItem;
+    public Item GetGridItem(GridPosition gridPosition) => GetGridCell(gridPosition).Item;
 
-    public GridItem TakeGridItem(GridPosition gridPosition)
+    public Item TakeGridItem(GridPosition gridPosition)
     {
         var gridItem = GetGridItem(gridPosition);
         var startGridPosition = gridItem.GetStartGridPosition();
@@ -186,14 +186,14 @@ public class GridSystem
     public Vector3 GetTrueWorldPosition(GridPosition gridPosition) =>
         _gridSystemVisual.Center + GetWorldPosition(gridPosition);
 
-    public void SpawnGridItem(GridItem gridItem)
+    public void SpawnGridItem(Item item)
     {
         for (int y = 0; y < Height; y++)
         {
             for (int x = 0; x < Width; x++)
             {
                 var gridPosition = new GridPosition(x, y);
-                if (TryPlaceGridItem(gridPosition, gridItem)) return;
+                if (TryPlaceGridItem(gridPosition, item)) return;
             }
         }
 

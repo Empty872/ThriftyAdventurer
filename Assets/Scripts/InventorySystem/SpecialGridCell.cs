@@ -1,3 +1,4 @@
+using System;
 using DefaultNamespace;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,7 +13,9 @@ public class SpecialGridCell : MonoBehaviour
     public float CellHeight { get; private set; }
     public float CellWidth { get; private set; }
 
-    public GridItem GridItem { get; private set; }
+    public Item Item { get; private set; }
+    public event Action OnItemUpdated;
+    public static event Action OnAnyItemUpdated;
 
     // public SpecialGridCell(int height, int width)
     // {
@@ -26,84 +29,64 @@ public class SpecialGridCell : MonoBehaviour
     {
         CellWidth = _gridCell.GetComponent<RectTransform>().sizeDelta.x;
         CellHeight = _gridCell.GetComponent<RectTransform>().sizeDelta.y;
-        // _gridCell.GetComponent<RectTransform>().sizeDelta = new Vector2(CellWidth, CellHeight);
-        // _itemImage.GetComponent<RectTransform>().sizeDelta = new Vector2(CellWidth, CellHeight);
     }
 
-    // public bool TryUseGridItem(GridItem gridItem)
-    // {
-    //     if (GridItem is null)
-    //     {
-    //         TryPlaceGridItem(gridItem);
-    //     }
-    //     else
-    //     {
-    //         if (!TryMergeGridItem(gridItem, GridItem))
-    //         {
-    //             ChangeGridItem()
-    //         }
-    //     }
-    //     return GridItem is null
-    //         ? TryPlaceGridItem(gridItem)
-    //         : TryMergeGridItem(gridItem, GridItem);
-    // }
-    public GridItem TryUseGridItem(GridItem gridItem)
+    public Item TryUseGridItem(Item item)
     {
-        if (GridItem is null)
+        if (Item is null)
         {
-            if (!TryPlaceGridItem(gridItem)) return gridItem;
+            if (!TryPlaceGridItem(item)) return item;
         }
         else
         {
-            if (!TryMergeGridItem(gridItem, GridItem))
+            if (!TryMergeGridItem(item, Item))
             {
-                return ChangeGridItem(gridItem);
+                return ChangeGridItem(item);
             }
         }
 
         return null;
     }
 
-    public bool TryPlaceGridItem(GridItem gridItem)
+    private bool TryPlaceGridItem(Item item)
     {
-        if (gridItem.GridItemData.Type != _equipmentType) return false;
-        GridItem = gridItem;
-        gridItem.gameObject.SetActive(false);
-        UpdateVisual();
-
+        if (item.ItemData.EquipmentType != _equipmentType) return false;
+        Item = item;
+        item.gameObject.SetActive(false);
+        UpdateItem();
         return true;
     }
 
-    public bool TryMergeGridItem(GridItem gridItem, GridItem placedGridItem)
+    private bool TryMergeGridItem(Item item, Item placedItem)
     {
-        var result = placedGridItem.TryMerge(gridItem);
-        UpdateVisual();
+        var result = placedItem.TryMerge(item);
+        UpdateItem();
         return result;
     }
 
-    public GridItem ChangeGridItem(GridItem gridItem)
+    private Item ChangeGridItem(Item item)
     {
-        var placedGridItem = GridItem;
-        GridItem = gridItem;
-        GridItem.gameObject.SetActive(false);
+        var placedGridItem = Item;
+        Item = item;
+        Item.gameObject.SetActive(false);
         placedGridItem.gameObject.SetActive(true);
-        UpdateVisual();
+        UpdateItem();
         return placedGridItem;
     }
 
-    public GridItem TakeGridItem()
+    public Item TakeGridItem()
     {
-        if (GridItem is null) return null;
-        var gridItem = GridItem;
-        GridItem = null;
+        if (Item is null) return null;
+        var gridItem = Item;
+        Item = null;
         gridItem.gameObject.SetActive(true);
-        UpdateVisual();
+        UpdateItem();
         return gridItem;
     }
 
-    public void UpdateVisual()
+    private void UpdateVisual()
     {
-        if (GridItem is null)
+        if (Item is null)
         {
             _itemImage.enabled = false;
             _gridCell.color = DataHolder.Instance.GetGridColor(GridCellState.Free);
@@ -111,8 +94,15 @@ public class SpecialGridCell : MonoBehaviour
         else
         {
             _itemImage.enabled = true;
-            _itemImage.sprite = GridItem.Image.sprite;
-            _gridCell.color = DataHolder.Instance.GetGridItemColor(GridItem.Level);
+            _itemImage.sprite = Item.Image.sprite;
+            _gridCell.color = DataHolder.Instance.GetGridItemColor(Item.Level);
         }
+    }
+
+    private void UpdateItem()
+    {
+        UpdateVisual();
+        OnItemUpdated?.Invoke();
+        OnAnyItemUpdated?.Invoke();
     }
 }

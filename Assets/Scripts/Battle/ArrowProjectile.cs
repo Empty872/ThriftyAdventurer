@@ -30,9 +30,9 @@ public class ArrowProjectile : MonoBehaviour
 
     protected void Move()
     {
-        var moveDir = (_targetPosition - transform.position).normalized;
+        var moveDir = (_enemy.transform.position - _hitPoint.position).normalized;
         transform.position += moveDir * (_speed * Time.deltaTime);
-        if (Vector3.Distance(_targetPosition, _hitPoint.position) < _reachedTargetDistance)
+        if (Vector3.Distance(_enemy.transform.position, _hitPoint.position) < _reachedTargetDistance)
         {
             if (_trail != null)
             {

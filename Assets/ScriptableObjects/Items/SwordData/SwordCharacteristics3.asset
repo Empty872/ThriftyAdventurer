@@ -9,14 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df41f8c2695e4e31857061366bbb5ae4, type: 3}
-  m_Name: ScytheData
+  m_Script: {fileID: 11500000, guid: c9b39b83b9674914dafe573742f35f37, type: 3}
+  m_Name: SwordCharacteristics3
   m_EditorClassIdentifier: 
-  _width: 2
-  _height: 3
-  _grid:
-  - _array: 010101
-  - _array: 000001
-  _dragSide: 1
-  _image: {fileID: -1732614693181172840, guid: 4444548302c28c749ad52662b47ec12c, type: 3}
-  _type: 3
+  _attack: 7
+  _magicAttack: 0
+  _defense: 0
+  _attackSpeed: 10
+  _speed: 0
+  _maxHealth: 0

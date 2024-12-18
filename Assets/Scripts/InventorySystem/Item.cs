@@ -6,11 +6,11 @@ using UnityEngine;
 using UnityEngine.UI;
 
 
-public class GridItem : MonoBehaviour
+public class Item : MonoBehaviour
 {
     [SerializeField] private Transform _gridSystemVisualSinglePrefab;
     // [SerializeField] private GridItemData _gridItemData;
-    private GridItemData _gridItemData;
+    private ItemData _itemData;
     [SerializeField] private Image _image;
     // private int _width = 2;
     // private int _height = 2;
@@ -22,12 +22,13 @@ public class GridItem : MonoBehaviour
     public GridPosition LastGridPosition { get; private set; }
     public int Level { get; private set; } = 1;
     public float CellSize => LevelGrid.Instance.CellSize;
-    public GridItemData GridItemData => _gridItemData;
-    public int Width => _gridItemData.Width;
-    public int Height => _gridItemData.Height;
-    public SerializedArray<bool>[] Grid => _gridItemData.Grid;
+    public ItemData ItemData => _itemData;
+    public int Width => _itemData.Width;
+    public int Height => _itemData.Height;
+    public SerializedArray<bool>[] Grid => _itemData.Grid;
     public bool IsSelected { get; private set; }
     public Image Image => _image;
+    public ItemCharacteristics Characteristics => _itemData.LevelCharacteristics[Level];
 
     public class GridItemMovedEventArgs : EventArgs
     {
@@ -35,7 +36,7 @@ public class GridItem : MonoBehaviour
         public GridSystem toGridSystem;
         public GridPosition fromGridPosition;
         public GridPosition toGridPosition;
-        public GridItemData gridItemData;
+        public ItemData itemData;
     }
 
     public static event EventHandler<GridItemMovedEventArgs> AnyGridItemMoved;
@@ -89,8 +90,8 @@ public class GridItem : MonoBehaviour
 
     private void CheckData()
     {
-        if (_gridItemData.Grid.Length != _gridItemData.Width ||
-            _gridItemData.Grid.Any(column => column.Length != _gridItemData.Height))
+        if (_itemData.Grid.Length != _itemData.Width ||
+            _itemData.Grid.Any(column => column.Length != _itemData.Height))
         {
             throw new Exception("Wrong data");
         }
@@ -170,7 +171,7 @@ public class GridItem : MonoBehaviour
 
     public Vector2 GetGridOffset()
     {
-        return _gridItemData.DragSide switch
+        return _itemData.DragSide switch
         {
             Side.Center => Vector2.zero,
             Side.Left => Vector2.left * (Width - 1) / 2 * CellSize,
@@ -185,9 +186,9 @@ public class GridItem : MonoBehaviour
         };
     }
 
-    public bool TryMerge(GridItem item)
+    public bool TryMerge(Item item)
     {
-        if (item.GridItemData != _gridItemData || item.Level != Level) return false;
+        if (item.ItemData != _itemData || item.Level != Level) return false;
         Level += 1;
         foreach (var image in _cellsImages)
         {
@@ -204,9 +205,9 @@ public class GridItem : MonoBehaviour
         LastGridPosition = gridPosition;
     }
 
-    public void Initialise(GridItemData gridItemData)
+    public void Initialise(ItemData itemData)
     {
-        _gridItemData = gridItemData;
+        _itemData = itemData;
         CheckData();
         // var rectTransform = GetComponent<RectTransform>();
         // rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
@@ -214,7 +215,7 @@ public class GridItem : MonoBehaviour
         // LastGridSystem = LevelGrid.Instance.GetGridSystem(transform.position);
         // LastGridPosition = LastGridSystem.GetGridPosition(transform.position);
 
-        _image.sprite = _gridItemData.Image;
+        _image.sprite = _itemData.Image;
         _image.rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
     }
 }

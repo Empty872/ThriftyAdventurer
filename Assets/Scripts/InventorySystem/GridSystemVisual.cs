@@ -18,20 +18,20 @@ public class GridSystemVisual : MonoBehaviour
 
     private void OnEnable()
     {
-        GridItem.AnyGridItemMoved += GridItemOnAnyGridItemMoved;
-        GridItem.AnyGridItemPlaced += GridItemOnAnyGridItemPlaced;
+        Item.AnyGridItemMoved += GridItemOnAnyGridItemMoved;
+        Item.AnyGridItemPlaced += GridItemOnAnyGridItemPlaced;
     }
 
-    private void GridItemOnAnyGridItemMoved(object sender, GridItem.GridItemMovedEventArgs e)
+    private void GridItemOnAnyGridItemMoved(object sender, Item.GridItemMovedEventArgs e)
     {
-        if (e.fromGridSystem == _gridSystem) ColorFree(e.fromGridPosition, e.gridItemData);
-        if (e.toGridSystem == _gridSystem) ColorPossibility(e.toGridPosition, e.gridItemData);
+        if (e.fromGridSystem == _gridSystem) ColorFree(e.fromGridPosition, e.itemData);
+        if (e.toGridSystem == _gridSystem) ColorPossibility(e.toGridPosition, e.itemData);
     }
 
-    private void GridItemOnAnyGridItemPlaced(object sender, GridItem.GridItemMovedEventArgs e)
+    private void GridItemOnAnyGridItemPlaced(object sender, Item.GridItemMovedEventArgs e)
     {
-        if (e.fromGridSystem == _gridSystem) ColorFree(e.fromGridPosition, e.gridItemData);
-        if (e.toGridSystem == _gridSystem) ColorOccupied(e.toGridPosition, e.gridItemData);
+        if (e.fromGridSystem == _gridSystem) ColorFree(e.fromGridPosition, e.itemData);
+        if (e.toGridSystem == _gridSystem) ColorOccupied(e.toGridPosition, e.itemData);
     }
 
     private void Start()
@@ -50,18 +50,18 @@ public class GridSystemVisual : MonoBehaviour
         // }
     }
 
-    public void ColorPossibility(GridPosition gridPosition, GridItemData gridItemData)
+    public void ColorPossibility(GridPosition gridPosition, ItemData itemData)
     {
-        for (int x = 0; x < gridItemData.Width; x++)
+        for (int x = 0; x < itemData.Width; x++)
         {
-            for (int y = 0; y < gridItemData.Height; y++)
+            for (int y = 0; y < itemData.Height; y++)
             {
-                if (gridItemData.Grid[x][y] is false) continue;
+                if (itemData.Grid[x][y] is false) continue;
                 var newGridPosition = new GridPosition(gridPosition.x + x, gridPosition.y + y);
                 if (_gridSystem.IsValidGridPosition(newGridPosition))
                 {
                     var grid = _gridSystemVisualSingleArray[gridPosition.x + x, gridPosition.y + y];
-                    if (_gridSystem.GetGridCell(newGridPosition).GridItem != null)
+                    if (_gridSystem.GetGridCell(newGridPosition).Item != null)
                     {
                         grid.ColorImpossible();
                     }
@@ -74,13 +74,13 @@ public class GridSystemVisual : MonoBehaviour
         }
     }
 
-    public void ColorOccupied(GridPosition gridPosition, GridItemData gridItemData)
+    public void ColorOccupied(GridPosition gridPosition, ItemData itemData)
     {
-        for (int x = 0; x < gridItemData.Width; x++)
+        for (int x = 0; x < itemData.Width; x++)
         {
-            for (int y = 0; y < gridItemData.Height; y++)
+            for (int y = 0; y < itemData.Height; y++)
             {
-                if (gridItemData.Grid[x][y] is false) continue;
+                if (itemData.Grid[x][y] is false) continue;
                 var grid = _gridSystemVisualSingleArray[gridPosition.x + x, gridPosition.y + y];
                 grid.ColorOccupied();
             }
@@ -110,18 +110,18 @@ public class GridSystemVisual : MonoBehaviour
         }
     }
 
-    public void ColorFree(GridPosition gridPosition, GridItemData gridItemData)
+    public void ColorFree(GridPosition gridPosition, ItemData itemData)
     {
-        for (int x = 0; x < gridItemData.Width; x++)
+        for (int x = 0; x < itemData.Width; x++)
         {
-            for (int y = 0; y < gridItemData.Height; y++)
+            for (int y = 0; y < itemData.Height; y++)
             {
-                if (gridItemData.Grid[x][y] is false) continue;
+                if (itemData.Grid[x][y] is false) continue;
                 var newGridPosition = new GridPosition(gridPosition.x + x, gridPosition.y + y);
                 if (_gridSystem.IsValidGridPosition(newGridPosition))
                 {
                     var grid = _gridSystemVisualSingleArray[gridPosition.x + x, gridPosition.y + y];
-                    if (_gridSystem.GetGridCell(newGridPosition).GridItem != null)
+                    if (_gridSystem.GetGridCell(newGridPosition).Item != null)
                     {
                         grid.ColorOccupied();
                     }

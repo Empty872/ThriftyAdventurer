@@ -7,9 +7,9 @@ public class ItemSpawner : MonoSingleton<ItemSpawner>
     [SerializeField] private Transform _itemTransformParent;
 
 
-    public GridItem SpawnItem(GridItemData itemData)
+    public Item SpawnItem(ItemData itemData)
     {
-        var item = Instantiate(_itemPrefab, _itemTransformParent).GetComponent<GridItem>();
+        var item = Instantiate(_itemPrefab, _itemTransformParent).GetComponent<Item>();
         item.Initialise(itemData);
         return item;
     }

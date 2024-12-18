@@ -186,6 +186,7 @@ GameObject:
   - component: {fileID: 7075547080684900501}
   - component: {fileID: 4103017025297764932}
   - component: {fileID: 413238924634580102}
+  - component: {fileID: 3731103124645690852}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -248,7 +249,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa16c899a1d0475eb6c8fcffaa758a67, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHealth: 10
+--- !u!114 &3731103124645690852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3624439941598821077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f47d5f9fd9f943bcba747d47c602bf6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _baseAttack: 5
+  _baseMagicAttack: 5
+  _baseDefense: 5
+  _baseAttackSpeed: 10
+  _baseSpeed: 1
+  _baseMaxHealth: 10
 --- !u!1 &3860961779716199018
 GameObject:
   m_ObjectHideFlags: 0

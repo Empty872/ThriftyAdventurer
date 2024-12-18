@@ -1,18 +1,22 @@
 ﻿using System;
+using AYellowpaper.SerializedCollections;
 using DefaultNamespace;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "GridItemData", menuName = "ScriptableObjects/GridItemData")]
-public class GridItemData : ScriptableObject
+public class ItemData : ScriptableObject
 {
     [SerializeField] private int _width;
     [SerializeField] private int _height;
     [SerializeField] private SerializedArray<bool>[] _grid;
     [SerializeField] private Side _dragSide;
     [SerializeField] private Sprite _image;
-    [SerializeField] private EquipmentType _type;
-    public EquipmentType Type => _type;
+    [SerializeField] private EquipmentType _equipmentType;
+    [SerializeField] private WeaponType _weaponType;
+    [SerializeField] private SerializedDictionary<int, ItemCharacteristics> _levelCharacteristics;
+    public SerializedDictionary<int, ItemCharacteristics> LevelCharacteristics => _levelCharacteristics;
+    public EquipmentType EquipmentType => _equipmentType;
+    public WeaponType WeaponType => _weaponType;
 
     // [SerializeField] private Color _color;
     public Side DragSide => _dragSide;

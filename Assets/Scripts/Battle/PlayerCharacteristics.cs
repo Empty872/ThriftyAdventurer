@@ -1,0 +1,46 @@
+﻿using System;
+using UnityEngine;
+using UnityEngine.Serialization;
+
+
+public class PlayerCharacteristics : Characteristics
+{
+    private void OnEnable()
+    {
+        SpecialGridCell.OnAnyItemUpdated += SpecialGridCell_OnAnyItemUpdated;
+    }
+
+    private void SpecialGridCell_OnAnyItemUpdated()
+    {
+        UpdateCharacteristics();
+    }
+
+    private void Start()
+    {
+        UpdateCharacteristics();
+    }
+
+    public override void UpdateCharacteristics()
+    {
+        Attack = _baseAttack;
+        MagicAttack = _baseMagicAttack;
+        Defense = _baseDefense;
+        AttackSpeed = _baseAttackSpeed;
+        Speed = _baseSpeed;
+        MaxHealth = _baseMaxHealth;
+        AttackRange = _baseAttackRange;
+        foreach (var specialGridCell in LevelGrid.Instance.SpecialGridCells)
+        {
+            var item = specialGridCell.Item;
+            if (item is null) continue;
+            var characteristics = item.Characteristics;
+            Attack += characteristics.Attack;
+            MagicAttack += characteristics.MagicAttack;
+            Defense += characteristics.Defense;
+            AttackSpeed += characteristics.AttackSpeed;
+            Speed += characteristics.Speed;
+            MaxHealth += characteristics.MaxHealth;
+            AttackRange += characteristics.AttackRange;
+        }
+    }
+}

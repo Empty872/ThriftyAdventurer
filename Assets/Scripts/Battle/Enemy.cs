@@ -2,20 +2,23 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(Characteristics))]
 public class Enemy : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public Healthable Healthable { get; private set; }
+    public Characteristics Characteristics { get; private set; }
+
     public event Action OnAttackStarted;
     public event Action OnStartMoving;
     public event Action OnEndMoving;
     // public event Action<float, float> OnHealthChanged;
     public event Action<Enemy> OnDied;
     public static event Action<Enemy> OnAnyEnemyDied;
-    private float _damage = 1f;
-    private float _speed = 1f;
+    // private float _damage = 1f;
+    // private float _speed = 1f;
     private float _rotationSpeed = 10f;
-    private float _attackCooldown = 3f;
+    // private float _attackCooldown = 3f;
     private float _timeToAttack;
     private float _attackPerformDelay = 0.85f;
     // private bool _isActive;
@@ -36,6 +39,7 @@ public class Enemy : MonoBehaviour
     void Awake()
     {
         Healthable = GetComponent<Healthable>();
+        Characteristics = GetComponent<Characteristics>();
         StateMachine = new EnemyStateMachine(this);
         StateMachine.Initialize(StateMachine.EnemyIdleState);
     }
@@ -55,13 +59,13 @@ public class Enemy : MonoBehaviour
     {
         OnAttackStarted?.Invoke();
         StartCoroutine(DealDelayedDamage(Player.Instance.Healthable));
-        _timeToAttack = _attackCooldown;
+        _timeToAttack = Characteristics.AttackCooldown;
     }
 
     private IEnumerator DealDelayedDamage(Healthable healthable)
     {
         yield return new WaitForSeconds(_attackPerformDelay);
-        healthable.TakeDamage(_damage);
+        healthable.TakeDamage(Characteristics.Attack);
     }
 
     // Update is called once per frame
@@ -94,7 +98,7 @@ public class Enemy : MonoBehaviour
             var moveDirection = (target.position - transform.position).normalized;
             transform.forward =
                 Vector3.Slerp(transform.forward, moveDirection, _rotationSpeed * Time.deltaTime);
-            transform.position += moveDirection * (_speed * Time.deltaTime);
+            transform.position += moveDirection * (Characteristics.Speed * Time.deltaTime);
         }
         else
         {

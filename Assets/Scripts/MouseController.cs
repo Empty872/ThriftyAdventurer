@@ -6,7 +6,7 @@ namespace DefaultNamespace
 {
     public class MouseController : MonoSingleton<MouseController>
     {
-        public GridItem SelectedGridItem { get; private set; }
+        public Item SelectedItem { get; private set; }
         public Vector2 MousePosition { get; private set; }
 
         public void Start()
@@ -17,7 +17,7 @@ namespace DefaultNamespace
 
         private void OnGridItemClicked(object sender, EventArgs e)
         {
-            if (SelectedGridItem is null)
+            if (SelectedItem is null)
                 Debug.Log(sender);
         }
 
@@ -34,19 +34,19 @@ namespace DefaultNamespace
 
         private void Cancel()
         {
-            if (SelectedGridItem is null) return;
-            var fromGridPosition = SelectedGridItem.GetStartGridPosition();
-            if (SelectedGridItem.LastGridSystem.TryPlaceGridItem(SelectedGridItem.LastGridPosition, SelectedGridItem))
+            if (SelectedItem is null) return;
+            var fromGridPosition = SelectedItem.GetStartGridPosition();
+            if (SelectedItem.LastGridSystem.TryPlaceGridItem(SelectedItem.LastGridPosition, SelectedItem))
             {
-                SelectedGridItem.TestInvoke(new GridItem.GridItemMovedEventArgs()
+                SelectedItem.TestInvoke(new Item.GridItemMovedEventArgs()
                 {
                     fromGridSystem = LevelGrid.Instance.GetGridSystem(MousePosition),
-                    toGridSystem = SelectedGridItem.LastGridSystem,
+                    toGridSystem = SelectedItem.LastGridSystem,
                     fromGridPosition = fromGridPosition,
-                    toGridPosition = SelectedGridItem.GetStartGridPosition(),
-                    gridItemData = SelectedGridItem.GridItemData
+                    toGridPosition = SelectedItem.GetStartGridPosition(),
+                    itemData = SelectedItem.ItemData
                 });
-                SelectedGridItem = null;
+                SelectedItem = null;
             }
         }
 
@@ -60,18 +60,18 @@ namespace DefaultNamespace
             //     GridSystemVisual.Instance.ColorTest(gridPosition);
             // }
 
-            if (SelectedGridItem is not null)
+            if (SelectedItem is not null)
             {
-                var fromGridPosition = SelectedGridItem.GetStartGridPosition();
-                SelectedGridItem.transform.position =
-                    InputManager.Instance.GetMouseScreenPosition() - SelectedGridItem.GetGridOffset();
-                SelectedGridItem.TestInvoke(new GridItem.GridItemMovedEventArgs()
+                var fromGridPosition = SelectedItem.GetStartGridPosition();
+                SelectedItem.transform.position =
+                    InputManager.Instance.GetMouseScreenPosition() - SelectedItem.GetGridOffset();
+                SelectedItem.TestInvoke(new Item.GridItemMovedEventArgs()
                 {
                     fromGridSystem = LevelGrid.Instance.GetGridSystem(oldMousePosition),
                     toGridSystem = LevelGrid.Instance.GetGridSystem(MousePosition),
                     fromGridPosition = fromGridPosition,
-                    toGridPosition = SelectedGridItem.GetStartGridPosition(),
-                    gridItemData = SelectedGridItem.GridItemData
+                    toGridPosition = SelectedItem.GetStartGridPosition(),
+                    itemData = SelectedItem.ItemData
                 });
             }
         }
@@ -107,13 +107,13 @@ namespace DefaultNamespace
             var possibleSpecialGridCell = LevelGrid.Instance.GetSpecialGridCell(mousePosition);
             if (possibleSpecialGridCell is not null)
             {
-                if (SelectedGridItem == null)
+                if (SelectedItem == null)
                 {
-                    SelectedGridItem = possibleSpecialGridCell.TakeGridItem();
+                    SelectedItem = possibleSpecialGridCell.TakeGridItem();
                 }
                 else
                 {
-                    SelectedGridItem = possibleSpecialGridCell.TryUseGridItem(SelectedGridItem);
+                    SelectedItem = possibleSpecialGridCell.TryUseGridItem(SelectedItem);
                 }
 
                 return;
@@ -124,14 +124,14 @@ namespace DefaultNamespace
             var gridPosition = gridSystem.GetGridPosition(mousePosition);
             if (!gridSystem.IsValidGridPosition(gridPosition)) return;
             var possibleGridItem = gridSystem.GetGridItem(gridPosition);
-            if (SelectedGridItem == null)
+            if (SelectedItem == null)
             {
-                if (possibleGridItem != null) SelectedGridItem = gridSystem.TakeGridItem(gridPosition);
+                if (possibleGridItem != null) SelectedItem = gridSystem.TakeGridItem(gridPosition);
                 else return;
             }
             else
             {
-                if (gridSystem.TryUseGridItem(SelectedGridItem)) SelectedGridItem = null;
+                if (gridSystem.TryUseGridItem(SelectedItem)) SelectedItem = null;
             }
         }
     }

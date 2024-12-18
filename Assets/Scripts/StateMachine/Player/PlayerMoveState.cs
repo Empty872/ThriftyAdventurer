@@ -3,11 +3,13 @@
 public class PlayerMoveState : PlayerState
 {
     private Transform _target;
+    private MovementMode _mode;
 
-    public PlayerMoveState(Player player, Transform target)
+    public PlayerMoveState(Player player, Transform target, MovementMode mode)
     {
         _player = player;
         _target = target;
+        _mode = mode;
     }
 
     public override void Enter()
@@ -17,7 +19,8 @@ public class PlayerMoveState : PlayerState
 
     public override void Update()
     {
-        _player.MoveToTarget(_target);
+        Debug.Log(_mode);
+        _player.MoveToTarget(_target, _mode);
     }
 
     public override void Exit()

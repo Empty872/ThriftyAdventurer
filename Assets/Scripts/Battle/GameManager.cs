@@ -23,6 +23,7 @@ public class GameManager : MonoSingleton<GameManager>
     {
         Player.Instance.OnStageStartTriggered += Player_OnStageStartTriggered;
         _nextStageButton.Button.onClick.AddListener(MoveToNextStage);
+        
     }
 
     private void Player_OnStageStartTriggered()
