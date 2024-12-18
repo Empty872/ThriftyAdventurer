@@ -1,9 +1,8 @@
 using System;
 using UnityEngine;
 
-public class PlayerAnimator : MonoBehaviour
+public class UnitAnimator : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] private Animator _animator;
     [SerializeField] private Transform _arrowProjectilePrefab;
     [SerializeField] private GameObject _sword;
@@ -16,17 +15,17 @@ public class PlayerAnimator : MonoBehaviour
 
     private void OnEnable()
     {
-        if (TryGetComponent(out Player player))
+        if (TryGetComponent(out Unit unit))
         {
-            player.OnStartMoving += Player_OnStartMoving;
-            player.OnEndMoving += Player_OnEndMoving;
+            unit.OnStartMoving += Unit_OnStartMoving;
+            unit.OnEndMoving += Unit_OnEndMoving;
         }
 
         if (TryGetComponent(out Attackable attackable))
         {
             attackable.OnWeaponChanged += Attackable_OnWeaponChanged;
             attackable.OnBowAttackStarted += AttackableOnBowAttackStarted;
-            attackable.OnBowAttackPerformed += AttackableOnBowAttackPerformed;
+            attackable.OnBowAttackPerformed += Attackable_OnBowAttackPerformed;
             attackable.OnSwordAttackStarted += Attackable_OnSwordAttackStarted;
             attackable.OnFistAttackStarted += Attackable_OnFistAttackStarted;
         }
@@ -65,23 +64,23 @@ public class PlayerAnimator : MonoBehaviour
         }
     }
 
-    private void Player_OnEndMoving()
+    private void Unit_OnEndMoving()
     {
         _animator.SetBool(IsWalking, false);
     }
 
-    private void Player_OnStartMoving()
+    private void Unit_OnStartMoving()
     {
         _animator.SetBool(IsWalking, true);
     }
 
-    private void AttackableOnBowAttackPerformed(Enemy enemy, Action<Healthable> onHitAffectAction)
+    private void Attackable_OnBowAttackPerformed(Healthable healthable, Action<Healthable> onHitAffectAction)
     {
         _animator.SetBool(IsAiming, false);
         var arrowTransform = Instantiate(_arrowProjectilePrefab, _arrow.transform.position, _arrow.transform.rotation);
         HideArrow();
         var arrow = arrowTransform.GetComponent<ArrowProjectile>();
-        arrow.Setup(enemy, onHitAffectAction);
+        arrow.Setup(healthable, onHitAffectAction);
     }
 
     private void AttackableOnBowAttackStarted()
@@ -104,6 +103,7 @@ public class PlayerAnimator : MonoBehaviour
     {
         _sword.SetActive(false);
         _bow.SetActive(false);
+        _arrow.SetActive(false);
     }
 
     private void EquipSword()

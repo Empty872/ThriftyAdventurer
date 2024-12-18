@@ -1,30 +1,30 @@
 ﻿using UnityEngine;
 
-public class PlayerMoveState : PlayerState
+public class UnitMoveState : UnitState
 {
     private Transform _target;
     private MovementMode _mode;
 
-    public PlayerMoveState(Player player, Transform target, MovementMode mode)
+    public UnitMoveState(Unit unit, Transform target, MovementMode mode)
     {
-        _player = player;
+        _unit = unit;
         _target = target;
         _mode = mode;
     }
 
     public override void Enter()
     {
-        _player.StartMove();
+        _unit.StartMove();
     }
 
     public override void Update()
     {
         Debug.Log(_mode);
-        _player.MoveToTarget(_target, _mode);
+        _unit.MoveToTarget(_target, _mode);
     }
 
     public override void Exit()
     {
-        _player.EndMove();
+        _unit.EndMove();
     }
 }

@@ -17,7 +17,7 @@ public class Attackable : MonoBehaviour
     public event Action OnSwordAttackStarted;
     public event Action OnFistAttackStarted;
     public event Action OnBowAttackStarted;
-    public event Action<Enemy, Action<Healthable>> OnBowAttackPerformed;
+    public event Action<Healthable, Action<Healthable>> OnBowAttackPerformed;
 
 
     private void Awake()
@@ -33,19 +33,18 @@ public class Attackable : MonoBehaviour
         }
     }
 
-    public void TryAttack(Enemy enemy)
+    public void TryAttack(Healthable healthable)
     {
         if (_timeToAttack > 0)
         {
             return;
         }
 
-        StartAttack(enemy);
+        StartAttack(healthable);
     }
 
-    private void StartAttack(Enemy enemy)
+    private void StartAttack(Healthable healthable)
     {
-        var healthable = enemy.GetComponent<Healthable>();
         switch (_weaponType)
         {
             case WeaponType.Sword:
@@ -53,7 +52,7 @@ public class Attackable : MonoBehaviour
                 OnSwordAttackStarted?.Invoke();
                 break;
             case WeaponType.Bow:
-                StartCoroutine(PerformBowAttack(enemy));
+                StartCoroutine(PerformBowAttack(healthable));
                 OnBowAttackStarted?.Invoke();
                 break;
             case WeaponType.Staff:
@@ -67,9 +66,6 @@ public class Attackable : MonoBehaviour
             default:
                 throw new ArgumentOutOfRangeException();
         }
-
-        // OnBowAttackStarted?.Invoke();
-        // StartCoroutine(PerformAttack(enemy));
         _timeToAttack = _characteristics.AttackCooldown;
     }
 
@@ -79,10 +75,10 @@ public class Attackable : MonoBehaviour
         DealDamage(healthable);
     }
 
-    private IEnumerator PerformBowAttack(Enemy enemy)
+    private IEnumerator PerformBowAttack(Healthable healthable)
     {
         yield return new WaitForSeconds(_bowAttackDelay);
-        OnBowAttackPerformed?.Invoke(enemy, DealDamage);
+        OnBowAttackPerformed?.Invoke(healthable, DealDamage);
     }
 
     private void DealDamage(Healthable healthable)

@@ -1,13 +1,10 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class ArrowProjectile : MonoBehaviour
 {
     private Vector3 _targetPosition;
-    private Enemy _enemy;
+    private Healthable _healthable;
     [SerializeField] private Transform _hitPoint;
     [SerializeField] private Transform _trail;
     [SerializeField] private Transform _hitVfxPrefab;
@@ -19,20 +16,20 @@ public class ArrowProjectile : MonoBehaviour
     private float _speed = 25f;
     private float _targetPositionY = 1.3f;
 
-    public void Setup(Enemy enemy,
+    public void Setup(Healthable healthable,
         Action<Healthable> onHitAffectAction)
     {
-        _enemy = enemy;
-        _targetPosition = enemy.transform.position + Vector3.up * _targetPositionY;
+        _healthable = healthable;
+        _targetPosition = healthable.transform.position + Vector3.up * _targetPositionY;
         transform.LookAt(_targetPosition);
         _onHitAffectAction = onHitAffectAction;
     }
 
     protected void Move()
     {
-        var moveDir = (_enemy.transform.position - _hitPoint.position).normalized;
+        var moveDir = (_healthable.transform.position - _hitPoint.position).normalized;
         transform.position += moveDir * (_speed * Time.deltaTime);
-        if (Vector3.Distance(_enemy.transform.position, _hitPoint.position) < _reachedTargetDistance)
+        if (Vector3.Distance(_healthable.transform.position, _hitPoint.position) < _reachedTargetDistance)
         {
             if (_trail != null)
             {
@@ -40,7 +37,7 @@ public class ArrowProjectile : MonoBehaviour
             }
 
             Instantiate(_hitVfxPrefab, _targetPosition, Quaternion.identity);
-            _onHitAffectAction.Invoke(_enemy.Healthable);
+            _onHitAffectAction.Invoke(_healthable);
             Destroy(gameObject);
         }
     }
