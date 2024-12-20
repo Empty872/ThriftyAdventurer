@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(Button))]
 public class NextStageButtonUI : MonoBehaviour
 {
     public Button Button { get; private set; }
@@ -9,7 +10,6 @@ public class NextStageButtonUI : MonoBehaviour
     private void Awake()
     {
         Button = GetComponent<Button>();
-        
     }
 
     private void OnEnable()

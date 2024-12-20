@@ -4,6 +4,8 @@ using UnityEngine;
 public class Enemy : Unit
 {
     [SerializeField] private WeaponType _weaponType;
+    [SerializeField] private int _moneyForDeathMin;
+    [SerializeField] private int _moneyForDeathMax;
     public event Action<Enemy> OnDied;
     public static event Action<Enemy> OnAnyEnemyDied;
 
@@ -19,6 +21,8 @@ public class Enemy : Unit
 
     private void Healthable_OnDied()
     {
+        var moneyForDeath = UnityEngine.Random.Range(_moneyForDeathMin, _moneyForDeathMax + 1);
+        MoneySystem.Instance.TryChangeMoney(moneyForDeath);
         OnDied?.Invoke(this);
         OnAnyEnemyDied?.Invoke(this);
     }

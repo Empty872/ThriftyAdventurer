@@ -1,18 +1,24 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Serialization;
-using UnityEngine.UI;
 
 public class GameManager : MonoSingleton<GameManager>
 {
-    [SerializeField] private List<Stage> _stages;
+    // [SerializeField] private List<Stage> _stages;
     [SerializeField] private NextStageButtonUI _nextStageButton;
-    private int _currentStageIndex;
-    public Stage CurrentStage => _stages[_currentStageIndex];
+    private Vector3 _stageOffset = new(0, 0, 35f);
+    public int CurrentStageIndex { get; private set; }
+    private float _startStageDelay = 1f;
+    public Stage CurrentStage { get; private set; }
+    // public Stage _сurrentStage => _stages[CurrentStageIndex];
     public event Action OnStageChanged;
     public event Action OnStageStarted;
     public event Action OnStageCompleted;
+
+    private void Awake()
+    {
+    }
 
     private void Start()
     {
@@ -23,36 +29,44 @@ public class GameManager : MonoSingleton<GameManager>
     {
         Player.Instance.OnStageStartTriggered += Player_OnStageStartTriggered;
         _nextStageButton.Button.onClick.AddListener(MoveToNextStage);
-        
     }
 
     private void Player_OnStageStartTriggered()
     {
-        StartStage();
+        StartCoroutine(StartStageDelayed());
     }
 
     // private void MoveToFirstStage
     private void MoveToFirstStage()
     {
-        CurrentStage.OnStageCompleted += CurrentStage_OnStageCompleted;
+        CurrentStageIndex++;
+        CurrentStage = StageFactory.Instance.CreateRandomStage(Player.Instance.transform.position + _stageOffset);
+        CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
         OnStageChanged?.Invoke();
     }
 
     private void MoveToNextStage()
     {
-        CurrentStage.OnStageCompleted -= CurrentStage_OnStageCompleted;
-        _currentStageIndex++;
-        CurrentStage.OnStageCompleted += CurrentStage_OnStageCompleted;
+        CurrentStage.OnStageCompleted -= CurrentStageOnStageCompleted;
+        CurrentStageIndex++;
+        CurrentStage = StageFactory.Instance.CreateRandomStage(CurrentStage.transform.position + _stageOffset);
+        CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
         OnStageChanged?.Invoke();
     }
 
-    private void StartStage()
+    // private void StartStage()
+    // {
+    //     CurrentStage.StartStage();
+    //     OnStageStarted?.Invoke();
+    // }
+    private IEnumerator StartStageDelayed()
     {
+        yield return new WaitForSeconds(_startStageDelay);
         CurrentStage.StartStage();
         OnStageStarted?.Invoke();
     }
 
-    private void CurrentStage_OnStageCompleted()
+    private void CurrentStageOnStageCompleted()
     {
         OnStageCompleted?.Invoke();
     }

@@ -11,7 +11,7 @@ public class Characteristics : MonoBehaviour
     [SerializeField] protected float _baseAttackSpeed = 10;
     [SerializeField] protected float _baseSpeed = 4;
     [SerializeField] protected float _baseMaxHealth = 100;
-    protected float _baseAttackRange = 0.1f;
+    [SerializeField] protected float _baseAttackRange = 0.5f;
 
     public float Attack { get; protected set; }
     public float MagicAttack { get; protected set; }

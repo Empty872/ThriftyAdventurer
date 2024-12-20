@@ -1,16 +1,16 @@
 using UnityEngine;
 
-public class ItemSpawner : MonoSingleton<ItemSpawner>
+public class ItemFactory : MonoSingleton<ItemFactory>
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] private Transform _itemPrefab;
     [SerializeField] private Transform _itemTransformParent;
 
 
-    public Item SpawnItem(ItemData itemData)
+    public Item Create(ItemData itemData, int level = 1)
     {
         var item = Instantiate(_itemPrefab, _itemTransformParent).GetComponent<Item>();
-        item.Initialise(itemData);
+        item.Initialise(itemData, level);
         return item;
     }
 }

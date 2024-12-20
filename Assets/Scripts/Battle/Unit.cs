@@ -45,7 +45,6 @@ public abstract class Unit : MonoBehaviour
     {
         var moveDirection = (target.position - transform.position).normalized;
         var stopDistance = GetStopDistance(mode);
-        Debug.Log($"{Vector3.Distance(transform.position, target.position)} {stopDistance}");
         if (Vector3.Distance(transform.position, target.position) > stopDistance)
         {
             RotateToTarget(target.position);

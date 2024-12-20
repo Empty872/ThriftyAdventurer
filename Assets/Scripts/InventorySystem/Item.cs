@@ -43,19 +43,6 @@ public class Item : MonoBehaviour
     public static event EventHandler<GridItemMovedEventArgs> AnyGridItemPlaced;
 
 
-    // private void Start()
-    // {
-    //     CheckData();
-    //     // var rectTransform = GetComponent<RectTransform>();
-    //     // rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
-    //     Visualize();
-    //     LastGridSystem = LevelGrid.Instance.GetGridSystem(transform.position);
-    //     LastGridPosition = LastGridSystem.GetGridPosition(transform.position);
-    //
-    //     _image.sprite = _gridItemData.Image;
-    //     _image.rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
-    // }
-
     private void Visualize()
     {
         for (int x = 0; x < Width; x++)
@@ -77,16 +64,6 @@ public class Item : MonoBehaviour
         }
     }
 
-    // private void OnClick()
-    // {
-    //     if (!IsSelected) Take();
-    //
-    //     else
-    //     {
-    //         // if (TryMerge())
-    //         TryPlace(InputManager.Instance.GetMouseScreenPosition() - GetGridOffset());
-    //     }
-    // }
 
     private void CheckData()
     {
@@ -97,63 +74,11 @@ public class Item : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        // if (IsSelected)
-        // {
-        //     var oldGridPosition = StartGridPosition;
-        //     transform.position = InputManager.Instance.GetMouseScreenPosition() - GetGridOffset();
-        //     var newGridPosition = StartGridPosition;
-        //     AnyGridItemMoved?.Invoke(this,
-        //         new GridItemMovedEventArgs()
-        //         {
-        //             fromGridPosition = oldGridPosition, toGridPosition = newGridPosition, gridItemData = _gridItemData
-        //         });
-        // }
-    }
 
     public void TestInvoke(GridItemMovedEventArgs gridItemMovedEventArgs)
     {
         AnyGridItemMoved?.Invoke(this, gridItemMovedEventArgs);
     }
-
-    // private void Place(GridPosition gridPosition)
-    // {
-    //     for (int x = 0; x < Width; x++)
-    //     {
-    //         for (int y = 0; y < Height; y++)
-    //         {
-    //             if (Grid[x][y] is false) continue;
-    //             var newGridPosition = new GridPosition(gridPosition.x + x, gridPosition.y + y);
-    //             var gridCell = LevelGrid.Instance.GridSystem.GetGridCell(newGridPosition);
-    //             gridCell.GridItem = this;
-    //         }
-    //     }
-    //
-    //     IsSelected = false;
-    //     var oldGridPosition = StartGridPosition;
-    //     LastGridPosition = gridPosition;
-    //     transform.position = LevelGrid.Instance.GetTrueWorldPosition(gridPosition) +
-    //                          new Vector3(Width - 1, Height - 1, 0) * CellSize / 2;
-    //     AnyGridItemPlaced?.Invoke(this,
-    //         new GridItemMovedEventArgs()
-    //         {
-    //             fromGridSystem = 
-    //             fromGridPosition = oldGridPosition, toGridPosition = StartGridPosition, gridItemData = _gridItemData
-    //         });
-    // }
-    //
-    // private void Drop()
-    // {
-    //     IsSelected = false;
-    //     var oldGridPosition = StartGridPosition;
-    //     transform.position = LevelGrid.Instance.GetTrueWorldPosition(LastGridPosition);
-    //     AnyGridItemMoved?.Invoke(this,
-    //         new GridItemMovedEventArgs()
-    //         {
-    //             fromGridPosition = oldGridPosition, toGridPosition = StartGridPosition, gridItemData = _gridItemData
-    //         });
-    // }
 
     public GridPosition GetStartGridPosition()
     {
@@ -189,14 +114,19 @@ public class Item : MonoBehaviour
     public bool TryMerge(Item item)
     {
         if (item.ItemData != _itemData || item.Level != Level) return false;
-        Level += 1;
+        ChangeLevel(Level + 1);
+
+        Destroy(item.gameObject);
+        return true;
+    }
+
+    public void ChangeLevel(int newLevel)
+    {
+        Level = newLevel;
         foreach (var image in _cellsImages)
         {
             image.color = DataHolder.Instance.GetGridItemColor(Level);
         }
-
-        Destroy(item.gameObject);
-        return true;
     }
 
     public void SetLastGridPosition(GridSystem gridSystem, GridPosition gridPosition)
@@ -209,13 +139,15 @@ public class Item : MonoBehaviour
     {
         _itemData = itemData;
         CheckData();
-        // var rectTransform = GetComponent<RectTransform>();
-        // rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
         Visualize();
-        // LastGridSystem = LevelGrid.Instance.GetGridSystem(transform.position);
-        // LastGridPosition = LastGridSystem.GetGridPosition(transform.position);
 
         _image.sprite = _itemData.Image;
         _image.rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
+    }
+
+    public void Initialise(ItemData itemData, int level)
+    {
+        Initialise(itemData);
+        ChangeLevel(level);
     }
 }

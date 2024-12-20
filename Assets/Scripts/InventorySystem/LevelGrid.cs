@@ -47,10 +47,10 @@ public class LevelGrid : MonoSingleton<LevelGrid>
 
     private void Start()
     {
-        InventoryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
-        InventoryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
-        InventoryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
-        InventoryGridSystem.SpawnGridItem(ItemSpawner.Instance.SpawnItem(DataHolder.Instance.GetRandomWeapon()));
+        InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem()));
+        InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem(2), 2));
+        InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem(3), 3));
+        InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem(4), 4));
     }
 
     private void OnEnable()

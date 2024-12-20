@@ -34,7 +34,7 @@ public class Player : Unit
     private void MainWeaponGridCell_OnItemUpdated()
     {
         var item = LevelGrid.Instance.MainWeaponGridCell.Item;
-        if (item is null) _attackable.ChangeWeaponType(WeaponType.Null);
+        if (item is null) _attackable.ChangeWeaponType(WeaponType.Fist);
         else _attackable.ChangeWeaponType(LevelGrid.Instance.MainWeaponGridCell.Item.ItemData.WeaponType);
     }
 
@@ -64,6 +64,7 @@ public class Player : Unit
         var enemy = enemies.OrderBy(enemy => Vector3.Distance(enemy.transform.position, transform.position)).First();
         return enemy;
     }
+
     protected override float GetStopDistance(MovementMode mode)
     {
         return mode switch
@@ -95,7 +96,7 @@ public class Player : Unit
                 {
                     _stateMachine.ChangeState(_stateMachine.UnitIdleState);
                     LevelGrid.Instance.TemporaryGridSystem.SpawnGridItem(
-                        ItemSpawner.Instance.SpawnItem(chest.GetItem()));
+                        ItemFactory.Instance.Create(chest.GetItem()));
                 }
                 else
                 {

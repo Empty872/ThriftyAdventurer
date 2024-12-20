@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f61000e4b2304a6b9dfe565ec7ee984b, type: 3}
+  m_Name: CostEnemyContainer
+  m_EditorClassIdentifier: 
+  dictionary:
+    _serializedList:
+    - Key: 1
+      Value:
+      - {fileID: 7075547080684900501, guid: 3f240be4ed4f35a4093fc33049e81ec4, type: 3}
+      - {fileID: 7075547080684900501, guid: ca3b606f6210f654ab35d3fd894d2eac, type: 3}
+      - {fileID: 7075547080684900501, guid: ca3b606f6210f654ab35d3fd894d2eac, type: 3}

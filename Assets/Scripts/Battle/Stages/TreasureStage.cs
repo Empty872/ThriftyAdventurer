@@ -9,7 +9,7 @@ public class TreasureStage : Stage
 
     public void Start()
     {
-        _chest.OnItemGotten+= Chest_OnItemGotten;
+        _chest.OnItemGotten += Chest_OnItemGotten;
     }
 
     private void Chest_OnItemGotten()
@@ -19,5 +19,10 @@ public class TreasureStage : Stage
 
     public override void StartStage()
     {
+    }
+
+    public void Initialize(ItemData itemData)
+    {
+        _chest.SetItem(itemData);
     }
 }

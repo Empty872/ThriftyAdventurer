@@ -18,7 +18,6 @@ public class Healthable : MonoBehaviour
 
     private void Start()
     {
-        Debug.Log(MaxHealth);
         _health = MaxHealth;
     }
 

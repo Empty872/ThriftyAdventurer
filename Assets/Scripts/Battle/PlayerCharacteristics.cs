@@ -28,7 +28,8 @@ public class PlayerCharacteristics : Characteristics
         AttackSpeed = _baseAttackSpeed;
         Speed = _baseSpeed;
         MaxHealth = _baseMaxHealth;
-        AttackRange = _baseAttackRange;
+        var weaponGridCell = LevelGrid.Instance.MainWeaponGridCell;
+        AttackRange = weaponGridCell.Item is null ? _baseAttackRange : 0;
         foreach (var specialGridCell in LevelGrid.Instance.SpecialGridCells)
         {
             var item = specialGridCell.Item;

@@ -189,7 +189,7 @@ GameObject:
   - component: {fileID: 8710988245403815591}
   - component: {fileID: 8298195613200608180}
   m_Layer: 0
-  m_Name: Enemy
+  m_Name: EnemySword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -224,6 +224,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876a2919bee5489d8ba776ef42263d97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _weaponType: 0
+  _moneyForDeathMin: 1
+  _moneyForDeathMax: 3
 --- !u!114 &413238924634580102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -254,6 +257,7 @@ MonoBehaviour:
   _baseAttackSpeed: 10
   _baseSpeed: 1
   _baseMaxHealth: 10
+  _baseAttackRange: 1.5
 --- !u!114 &8710988245403815591
 MonoBehaviour:
   m_ObjectHideFlags: 0
