@@ -2,14 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class ScriptableDataContainer<T, A> : ScriptableObject, IReadOnlyDictionary<T, A>
 {
-    [SerializeField] private SerializedDictionary<T, A> dictionary;
+    [FormerlySerializedAs("dictionary")] [SerializeField] private SerializedDictionary<T, A> _dictionary;
+    public SerializedDictionary<T, A> Dictionary => _dictionary;
 
     public IEnumerator<KeyValuePair<T, A>> GetEnumerator()
     {
-        return dictionary.GetEnumerator();
+        return _dictionary.GetEnumerator();
     }
 
     IEnumerator IEnumerable.GetEnumerator()
@@ -17,13 +19,13 @@ public class ScriptableDataContainer<T, A> : ScriptableObject, IReadOnlyDictiona
         return GetEnumerator();
     }
 
-    public int Count => dictionary.Count;
-    public bool ContainsKey(T key) => dictionary.ContainsKey(key);
+    public int Count => _dictionary.Count;
+    public bool ContainsKey(T key) => _dictionary.ContainsKey(key);
 
-    public bool TryGetValue(T key, out A value) => dictionary.TryGetValue(key, out value);
+    public bool TryGetValue(T key, out A value) => _dictionary.TryGetValue(key, out value);
 
-    public A this[T key] => dictionary[key];
+    public A this[T key] => _dictionary[key];
 
-    public IEnumerable<T> Keys => dictionary.Keys;
-    public IEnumerable<A> Values => dictionary.Values;
+    public IEnumerable<T> Keys => _dictionary.Keys;
+    public IEnumerable<A> Values => _dictionary.Values;
 }

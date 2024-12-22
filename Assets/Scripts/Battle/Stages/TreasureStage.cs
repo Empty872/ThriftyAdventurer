@@ -5,14 +5,15 @@ using UnityEngine;
 public class TreasureStage : Stage
 {
     [SerializeField] private Chest _chest;
+    [SerializeField] private ChestVisual _chestVisual;
     public Chest Chest => _chest;
 
     public void Start()
     {
-        _chest.OnItemGotten += Chest_OnItemGotten;
+        _chest.OnItemsGotten += ChestOnItemsGotten;
     }
 
-    private void Chest_OnItemGotten()
+    private void ChestOnItemsGotten()
     {
         CompleteStage();
     }
@@ -21,8 +22,17 @@ public class TreasureStage : Stage
     {
     }
 
-    public void Initialize(ItemData itemData)
+    // public void Initialize()
+    // {
+    //     var chestData = DataHolder.Instance.GetRandomChest();
+    //     _chest.Initialize(chestData);
+    //     _chestVisual.Change(chestData.ChestType);
+    // }
+
+    public void InitializeRandom()
     {
-        _chest.SetItem(itemData);
+        var chestData = DataHolder.Instance.GetRandomChest();
+        _chest.Initialize(chestData);
+        _chestVisual.Change(chestData.ChestType);
     }
 }

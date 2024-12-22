@@ -1,20 +1,32 @@
 using System;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class Chest : MonoBehaviour
 {
-    private ItemData _itemData;
-    public event Action OnItemGotten;
+    private List<Item> _items = new();
+    private float _money;
+    public event Action OnItemsGotten;
 
-    public ItemData GetItem()
+    public List<Item> GetItems()
     {
-        OnItemGotten?.Invoke();
-        return _itemData;
+        OnItemsGotten?.Invoke();
+        return _items;
     }
 
-    public void SetItem(ItemData itemData)
+  
+
+    public void Initialize(ChestData chestData)
     {
-        _itemData = itemData;
+        while (_items.Count < chestData.ItemsCount)
+        {
+            var level = chestData.LevelChance.GetRandomElement();
+            var item = ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem(level), level);
+            Debug.Log(item);
+            _items.Add(item);
+        }
+
+        _money = UnityEngine.Random.Range(chestData.MoneyMin, chestData.MoneyMax);
     }
 }

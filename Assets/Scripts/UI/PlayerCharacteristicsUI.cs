@@ -29,13 +29,10 @@ public class PlayerCharacteristicsUI : MonoBehaviour
         _attackSpeedText.text = $"ATKSPD: {_player.Characteristics.AttackSpeed}";
         _speedText.text = $"SPD: {_player.Characteristics.Speed}";
         _attackRangeText.text = $"RNG: {_player.Characteristics.AttackRange}";
-        Debug.Log("CC");
     }
 
     private void PlayerHealthable_OnHealthChanged(float health, float maxHealth)
     {
         _healthText.text = $"HP: {health}/{maxHealth}";
-        Debug.Log("HC");
-
     }
 }

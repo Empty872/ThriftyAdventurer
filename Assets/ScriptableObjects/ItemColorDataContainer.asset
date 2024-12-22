@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4cc23dacf62a4357bf4b1c830679435a, type: 3}
-  m_Name: GridItemColorDataContainer
+  m_Name: ItemColorDataContainer
   m_EditorClassIdentifier: 
   dictionary:
     _serializedList:

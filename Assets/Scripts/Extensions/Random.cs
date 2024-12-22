@@ -6,14 +6,27 @@ using UnityEngine;
 
 public static class Random
 {
-    public static T GetRandomItem<T>(this List<T> list)
+    public static T GetRandomElement<T>(this List<T> list)
     {
         return list[UnityEngine.Random.Range(0, list.Count)];
     }
 
-    public static T GetRandomItem<T>(this Array array)
+    public static T GetRandomElement<T>(this Array array)
     {
         return (T)array.GetValue(UnityEngine.Random.Range(0, array.Length));
+    }
+
+    public static T GetRandomElement<T>(this Dictionary<T, int> dictionary)
+    {
+        var sum = dictionary.Values.Sum();
+        var randomNumber = UnityEngine.Random.Range(0, sum);
+        foreach (var pair in dictionary)
+        {
+            if (pair.Value > randomNumber) return pair.Key;
+            randomNumber -= pair.Value;
+        }
+
+        throw new Exception("Something wrong in random logic");
     }
 
     public static Vector3 GetRandomPoint(this Bounds bounds)

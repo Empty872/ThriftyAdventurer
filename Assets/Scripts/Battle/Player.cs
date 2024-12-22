@@ -96,8 +96,8 @@ public class Player : Unit
                 if (target.TryGetComponent(out Chest chest))
                 {
                     _stateMachine.ChangeState(_stateMachine.UnitIdleState);
-                    LevelGrid.Instance.TemporaryGridSystem.SpawnGridItem(
-                        ItemFactory.Instance.Create(chest.GetItem()));
+                    var items = chest.GetItems();
+                    LevelGrid.Instance.TemporaryGridSystem.SpawnGridItems(items);
                 }
                 else
                 {

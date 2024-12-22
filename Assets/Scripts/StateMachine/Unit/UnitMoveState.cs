@@ -19,7 +19,6 @@ public class UnitMoveState : UnitState
 
     public override void Update()
     {
-        Debug.Log(_mode);
         _unit.MoveToTarget(_target, _mode);
     }
 

@@ -76,7 +76,7 @@ public class GridSystem
 
         item.SetLastGridPosition(this, gridPosition);
         item.transform.position = GetTrueWorldPosition(gridPosition) +
-                                      new Vector3(item.Width - 1, item.Height - 1, 0) * CellSize / 2;
+                                  new Vector3(item.Width - 1, item.Height - 1, 0) * CellSize / 2;
     }
 
     // public bool TryPlaceGridItem(Vector2 mousePosition, GridItem gridItem)
@@ -193,11 +193,23 @@ public class GridSystem
             for (int x = 0; x < Width; x++)
             {
                 var gridPosition = new GridPosition(x, y);
-                if (TryPlaceGridItem(gridPosition, item)) return;
+                if (TryPlaceGridItem(gridPosition, item))
+                {
+                    item.gameObject.SetActive(true);
+                    return;
+                };
             }
         }
 
         throw new Exception($"Grid item wasn't spawned");
+    }
+
+    public void SpawnGridItems(List<Item> items)
+    {
+        foreach (var item in items)
+        {
+            SpawnGridItem(item);
+        }
     }
 
     public void Clear()

@@ -11,6 +11,7 @@ public class ItemFactory : MonoSingleton<ItemFactory>
     {
         var item = Instantiate(_itemPrefab, _itemTransformParent).GetComponent<Item>();
         item.Initialise(itemData, level);
+        item.gameObject.SetActive(false);
         return item;
     }
 }

@@ -8,15 +8,17 @@ using UnityEngine.Serialization;
 public class DataHolder : MonoSingleton<DataHolder>
 {
     [SerializeField] private GridColorDataContainer _gridColorDataContainer;
-    [FormerlySerializedAs("_gridItemColorDataContainer")] [SerializeField] private ItemColorDataContainer itemColorDataContainer;
+    [SerializeField] private ItemColorDataContainer _itemColorDataContainer;
     [SerializeField] private LevelItemContainer _levelItemContainer;
     [SerializeField] private CostEnemyContainer _costEnemyContainer;
+    [SerializeField] private ChestChanceContainer _chestChanceContainer;
     public List<int> EnemiesCosts => _costEnemyContainer.Keys.ToList();
 
     public Color GetGridColor(GridCellState gridCellState) => UniversalGet(_gridColorDataContainer, gridCellState);
-    public Color GetGridItemColor(int level) => UniversalGet(itemColorDataContainer, level);
+    public Color GetGridItemColor(int level) => UniversalGet(_itemColorDataContainer, level);
     public List<ItemData> GetItems(int level) => UniversalGet(_levelItemContainer, level);
     public List<Enemy> GetEnemies(int cost) => UniversalGet(_costEnemyContainer, cost);
+    public ChestData GetRandomChest() => _chestChanceContainer.GetRandomChest();
 
     private T UniversalGet<T, F>(IReadOnlyDictionary<F, T> dictionary, F key)
     {
@@ -36,6 +38,6 @@ public class DataHolder : MonoSingleton<DataHolder>
 
     public ItemData GetRandomItem(int level = 1)
     {
-        return GetItems(level).GetRandomItem();
+        return GetItems(level).GetRandomElement();
     }
 }

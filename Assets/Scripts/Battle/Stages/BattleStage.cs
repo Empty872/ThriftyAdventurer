@@ -25,19 +25,17 @@ public class BattleStage : Stage
 
     public void Initialize(int totalCost)
     {
-        Debug.Log(totalCost);
         var enemiesCosts = DataHolder.Instance.EnemiesCosts;
         while (totalCost > 0)
         {
-            var cost = enemiesCosts.Where(cost => cost <= totalCost).ToList().GetRandomItem();
+            var cost = enemiesCosts.Where(cost => cost <= totalCost).ToList().GetRandomElement();
             var enemy = EnemyFactory.Instance.Create(GetRandomPositionForEnemy(), cost);
-            Debug.Log(enemy);
             _enemies.Add(enemy);
             enemy.OnDied += Enemy_OnDied;
             totalCost -= cost;
         }
     }
 
-
+ 
     private Vector3 GetRandomPositionForEnemy() => _enemiesZone.bounds.GetRandomPoint();
 }
