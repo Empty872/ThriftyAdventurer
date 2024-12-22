@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df41f8c2695e4e31857061366bbb5ae4, type: 3}
+  m_Name: MagicDefenseRingData
+  m_EditorClassIdentifier: 
+  _name: "\u041A\u043E\u043B\u044C\u0446\u043E \u043C\u0430\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u0439
+    \u0437\u0430\u0449\u0438\u0442\u044B"
+  _width: 1
+  _height: 1
+  _grid:
+  - _array: 01
+  _dragSide: 0
+  _image: {fileID: 1563905169154104396, guid: 2eaf63e0dad480e40a6a9dcaccbe283a, type: 3}
+  _equipmentType: 4
+  _weaponType: 4
+  _levelCharacteristics:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 11400000, guid: 7fe7e6c6cae5b4d438e1d7697a0b0920, type: 2}
+    - Key: 2
+      Value: {fileID: 11400000, guid: 2cfbc28317dc89647ae5944a588e87dc, type: 2}
+    - Key: 3
+      Value: {fileID: 11400000, guid: 5f8b01a71589dd94c88d835a3a980f65, type: 2}
+    - Key: 4
+      Value: {fileID: 11400000, guid: 7719fda6a2b995049a0c7200a2026a80, type: 2}
+    - Key: 5
+      Value: {fileID: 11400000, guid: dc805ccf70450d64abe51e2e2df7796f, type: 2}
+    - Key: 6
+      Value: {fileID: 11400000, guid: 05c4f601f9244d6459aad976a16a5fe5, type: 2}

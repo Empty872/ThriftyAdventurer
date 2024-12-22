@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df41f8c2695e4e31857061366bbb5ae4, type: 3}
   m_Name: BowData
   m_EditorClassIdentifier: 
+  _name: "\u041B\u0443\u043A"
   _width: 1
   _height: 2
   _grid:

@@ -34,6 +34,6 @@ public class Enemy : Unit
 
     public void Activate()
     {
-        _stateMachine.Initialize(new UnitMoveState(this, Player.Instance.transform, MovementMode.Attack));
+        _stateMachine.Initialize(new UnitMoveState(this, GameManager.Instance.Player.transform, MovementMode.Attack));
     }
 }

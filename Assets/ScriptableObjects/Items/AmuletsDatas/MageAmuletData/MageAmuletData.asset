@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df41f8c2695e4e31857061366bbb5ae4, type: 3}
+  m_Name: MageAmuletData
+  m_EditorClassIdentifier: 
+  _name: "\u0410\u043C\u0443\u043B\u0435\u0442 \u043C\u0430\u0433\u0430"
+  _width: 1
+  _height: 2
+  _grid:
+  - _array: 0101
+  _dragSide: 0
+  _image: {fileID: 1563905169154104396, guid: 2eaf63e0dad480e40a6a9dcaccbe283a, type: 3}
+  _equipmentType: 4
+  _weaponType: 4
+  _levelCharacteristics:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 11400000, guid: b4a3c37c22c5e674d8305b49f8a852c4, type: 2}
+    - Key: 2
+      Value: {fileID: 11400000, guid: e84d4ea6b7434514dba6d0daa356d468, type: 2}
+    - Key: 3
+      Value: {fileID: 11400000, guid: e3dc9ee0ba54adc4f92bbd0909f93be0, type: 2}
+    - Key: 4
+      Value: {fileID: 11400000, guid: 0cb804a51e4fdfd4fb8cde9488477677, type: 2}
+    - Key: 5
+      Value: {fileID: 11400000, guid: 23e365bb23f40aa4cb01e7ba01d689cd, type: 2}
+    - Key: 6
+      Value: {fileID: 11400000, guid: 2775ee944931de84995cae27fa209a23, type: 2}

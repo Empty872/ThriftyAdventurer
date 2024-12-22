@@ -6,6 +6,8 @@ using UnityEngine.Serialization;
 public class GameManager : MonoSingleton<GameManager>
 {
     // [SerializeField] private List<Stage> _stages;
+    [SerializeField] private Player _player;
+    public Player Player => _player;
     [SerializeField] private NextStageButtonUI _nextStageButton;
     private Vector3 _stageOffset = new(0, 0, 35f);
     public int CurrentStageIndex { get; private set; }
@@ -27,7 +29,7 @@ public class GameManager : MonoSingleton<GameManager>
 
     private void OnEnable()
     {
-        Player.Instance.OnStageStartTriggered += Player_OnStageStartTriggered;
+        Player.OnStageStartTriggered += Player_OnStageStartTriggered;
         _nextStageButton.Button.onClick.AddListener(MoveToNextStage);
     }
 
@@ -40,7 +42,7 @@ public class GameManager : MonoSingleton<GameManager>
     private void MoveToFirstStage()
     {
         CurrentStageIndex++;
-        CurrentStage = StageFactory.Instance.CreateRandomStage(Player.Instance.transform.position + _stageOffset);
+        CurrentStage = StageFactory.Instance.CreateRandomStage(Player.transform.position + _stageOffset);
         CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
         OnStageChanged?.Invoke();
     }

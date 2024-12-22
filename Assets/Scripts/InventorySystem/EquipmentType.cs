@@ -2,7 +2,7 @@
 {
     Helmet,
     Armor,
-    Pants,
+    Boots,
     MainWeapon,
     Accessory
 }

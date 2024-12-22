@@ -8,13 +8,13 @@ using UnityEngine.Serialization;
 public class DataHolder : MonoSingleton<DataHolder>
 {
     [SerializeField] private GridColorDataContainer _gridColorDataContainer;
-    [SerializeField] private GridItemColorDataContainer _gridItemColorDataContainer;
+    [FormerlySerializedAs("_gridItemColorDataContainer")] [SerializeField] private ItemColorDataContainer itemColorDataContainer;
     [SerializeField] private LevelItemContainer _levelItemContainer;
     [SerializeField] private CostEnemyContainer _costEnemyContainer;
     public List<int> EnemiesCosts => _costEnemyContainer.Keys.ToList();
 
     public Color GetGridColor(GridCellState gridCellState) => UniversalGet(_gridColorDataContainer, gridCellState);
-    public Color GetGridItemColor(int level) => UniversalGet(_gridItemColorDataContainer, level);
+    public Color GetGridItemColor(int level) => UniversalGet(itemColorDataContainer, level);
     public List<ItemData> GetItems(int level) => UniversalGet(_levelItemContainer, level);
     public List<Enemy> GetEnemies(int cost) => UniversalGet(_costEnemyContainer, cost);
 

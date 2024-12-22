@@ -7,7 +7,10 @@ namespace DefaultNamespace
     public class MouseController : MonoSingleton<MouseController>
     {
         public Item SelectedItem { get; private set; }
+        public Item HoveredItem { get; private set; }
         public Vector2 MousePosition { get; private set; }
+        public event Action<Item> OnSelectedItemChanged;
+        public event Action<Item> OnHoveredItemChanged;
 
         public void Start()
         {
@@ -73,7 +76,10 @@ namespace DefaultNamespace
                     toGridPosition = SelectedItem.GetStartGridPosition(),
                     itemData = SelectedItem.ItemData
                 });
+                OnSelectedItemChanged?.Invoke(SelectedItem);
             }
+
+            Hover(MousePosition);
         }
 
         // private void Take(GridItem gridItem)
@@ -101,6 +107,41 @@ namespace DefaultNamespace
         //         }
         //     }
         // }
+        private void Hover(Vector2 mousePosition)
+        {
+            var possibleSpecialGridCell = LevelGrid.Instance.GetSpecialGridCell(mousePosition);
+            Item newHoverItem;
+            if (possibleSpecialGridCell is not null)
+            {
+                newHoverItem = possibleSpecialGridCell.Item;
+            }
+            else
+            {
+                var gridSystem = LevelGrid.Instance.GetGridSystem(mousePosition);
+                if (gridSystem is null)
+                {
+                    newHoverItem = null;
+                }
+                else
+                {
+                    var gridPosition = gridSystem.GetGridPosition(mousePosition);
+                    if (!gridSystem.IsValidGridPosition(gridPosition))
+                    {
+                        newHoverItem = null;
+                    }
+                    else
+                    {
+                        newHoverItem = gridSystem.GetGridItem(gridPosition);
+                    }
+                }
+            }
+
+            if (newHoverItem != HoveredItem)
+            {
+                HoveredItem = newHoverItem;
+                OnHoveredItemChanged?.Invoke(HoveredItem);
+            }
+        }
 
         public void Interact(Vector2 mousePosition)
         {
@@ -116,6 +157,7 @@ namespace DefaultNamespace
                     SelectedItem = possibleSpecialGridCell.TryUseGridItem(SelectedItem);
                 }
 
+                OnSelectedItemChanged?.Invoke(SelectedItem);
                 return;
             }
 
@@ -127,12 +169,13 @@ namespace DefaultNamespace
             if (SelectedItem == null)
             {
                 if (possibleGridItem != null) SelectedItem = gridSystem.TakeGridItem(gridPosition);
-                else return;
             }
             else
             {
                 if (gridSystem.TryUseGridItem(SelectedItem)) SelectedItem = null;
             }
+
+            OnSelectedItemChanged?.Invoke(SelectedItem);
         }
     }
 }

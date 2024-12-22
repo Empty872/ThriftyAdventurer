@@ -12,7 +12,7 @@ public class CameraManager : MonoBehaviour
     {
         GameManager.Instance.OnStageChanged += GameManager_OnStageChanged;
         // GameManager.Instance.OnStageStarted += GameManager_OnStageStarted;
-        Player.Instance.OnStageStartTriggered += Player_OnStageStartTriggered;
+        GameManager.Instance.Player.OnStageStartTriggered += Player_OnStageStartTriggered;
     }
 
     private void Player_OnStageStartTriggered()

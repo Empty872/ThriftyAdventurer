@@ -5,6 +5,7 @@ using UnityEngine.Serialization;
 
 public class PlayerCharacteristics : Characteristics
 {
+
     private void OnEnable()
     {
         SpecialGridCell.OnAnyItemUpdated += SpecialGridCell_OnAnyItemUpdated;
@@ -25,6 +26,7 @@ public class PlayerCharacteristics : Characteristics
         Attack = _baseAttack;
         MagicAttack = _baseMagicAttack;
         Defense = _baseDefense;
+        MagicDefense = _baseDefense;
         AttackSpeed = _baseAttackSpeed;
         Speed = _baseSpeed;
         MaxHealth = _baseMaxHealth;
@@ -43,5 +45,7 @@ public class PlayerCharacteristics : Characteristics
             MaxHealth += characteristics.MaxHealth;
             AttackRange += characteristics.AttackRange;
         }
+
+        InvokeOnChanged();
     }
 }

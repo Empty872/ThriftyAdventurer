@@ -5,7 +5,12 @@ using UnityEngine;
 public class Healthable : MonoBehaviour
 {
     private Characteristics _characteristics;
-    public float MaxHealth => _characteristics.MaxHealth;
+    public float MaxHealth
+    {
+        get;
+        private set;
+        // get { return _characteristics.MaxHealth; }
+    }
     private float _health;
     public event Action<float, float> OnHealthChanged;
     public event Action OnDied;
@@ -16,9 +21,32 @@ public class Healthable : MonoBehaviour
         // _health = MaxHealth;
     }
 
+    private void OnEnable()
+    {
+        _characteristics.OnChanged += Characteristics_OnChanged;
+    }
+
+    private void Characteristics_OnChanged()
+    {
+        ChangeMaxHp();
+    }
+
     private void Start()
     {
         _health = MaxHealth;
+    }
+
+    private void ChangeMaxHp()
+    {
+        var dif = _characteristics.MaxHealth - MaxHealth;
+        MaxHealth = _characteristics.MaxHealth;
+        _health += dif;
+        OnHealthChanged?.Invoke(_health, MaxHealth);
+    }
+
+    public bool CanChangeMaxHp(float difHp)
+    {
+        return _health + difHp <= 0;
     }
 
     public void TakeDamage(float damage)

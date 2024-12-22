@@ -3,25 +3,26 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+[RequireComponent(typeof(PlayerCharacteristics))]
 public class Player : Unit
 {
     private List<Enemy> _enemies;
     private float _interactionRange = 1.5f;
     private float _closeRange = 0.1f;
     public event Action OnStageStartTriggered;
-    public static Player Instance;
+    // public static Player Instance;
 
-    private void Awake()
-    {
-        if (Instance is not null)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        Instance = this;
-        OnAwake();
-    }
+    // private void Awake()
+    // {
+    //     if (Instance is not null)
+    //     {
+    //         Destroy(gameObject);
+    //         return;
+    //     }
+    //
+    //     Instance = this;
+    //     OnAwake();
+    // }
 
 
     private void OnEnable()

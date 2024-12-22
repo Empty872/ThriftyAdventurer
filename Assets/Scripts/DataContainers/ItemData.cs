@@ -6,6 +6,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "GridItemData", menuName = "ScriptableObjects/GridItemData")]
 public class ItemData : ScriptableObject
 {
+    [SerializeField] private string _name;
     [SerializeField] private int _width;
     [SerializeField] private int _height;
     [SerializeField] private SerializedArray<bool>[] _grid;
@@ -14,6 +15,7 @@ public class ItemData : ScriptableObject
     [SerializeField] private EquipmentType _equipmentType;
     [SerializeField] private WeaponType _weaponType;
     [SerializeField] private SerializedDictionary<int, ItemCharacteristics> _levelCharacteristics;
+    public string Name => _name;
     public SerializedDictionary<int, ItemCharacteristics> LevelCharacteristics => _levelCharacteristics;
     public EquipmentType EquipmentType => _equipmentType;
     public WeaponType WeaponType => _weaponType;
