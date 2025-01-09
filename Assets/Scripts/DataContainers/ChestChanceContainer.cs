@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 [CreateAssetMenu(fileName = "ChestChanceContainer", menuName = "ScriptableObjects/ChestChanceContainer")]
 public class ChestChanceContainer : ScriptableDataContainer<ChestData, int>

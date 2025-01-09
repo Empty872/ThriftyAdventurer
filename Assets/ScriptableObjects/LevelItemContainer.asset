@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9748a04369740a0b675dcbc50a8b67f, type: 3}
   m_Name: LevelItemContainer
   m_EditorClassIdentifier: 
-  dictionary:
+  _dictionary:
     _serializedList:
     - Key: 1
       Value:
@@ -36,6 +36,7 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 72b383bd2a7a69447b21cdc29f105185, type: 2}
       - {fileID: 11400000, guid: fdf31bb3cf717c742b613ec17f58d4fe, type: 2}
       - {fileID: 11400000, guid: abc5cdbb2d0461847ab572847c15cd3d, type: 2}
+      - {fileID: 11400000, guid: b7fa4aaa02cbeb242b5a8d86ce389396, type: 2}
     - Key: 2
       Value:
       - {fileID: 11400000, guid: 754f6285c9249c84997e51aa89aa94ea, type: 2}
@@ -58,6 +59,7 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 72b383bd2a7a69447b21cdc29f105185, type: 2}
       - {fileID: 11400000, guid: fdf31bb3cf717c742b613ec17f58d4fe, type: 2}
       - {fileID: 11400000, guid: abc5cdbb2d0461847ab572847c15cd3d, type: 2}
+      - {fileID: 11400000, guid: b7fa4aaa02cbeb242b5a8d86ce389396, type: 2}
     - Key: 3
       Value:
       - {fileID: 11400000, guid: 754f6285c9249c84997e51aa89aa94ea, type: 2}
@@ -80,6 +82,7 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 72b383bd2a7a69447b21cdc29f105185, type: 2}
       - {fileID: 11400000, guid: fdf31bb3cf717c742b613ec17f58d4fe, type: 2}
       - {fileID: 11400000, guid: abc5cdbb2d0461847ab572847c15cd3d, type: 2}
+      - {fileID: 11400000, guid: b7fa4aaa02cbeb242b5a8d86ce389396, type: 2}
     - Key: 4
       Value:
       - {fileID: 11400000, guid: 754f6285c9249c84997e51aa89aa94ea, type: 2}
@@ -102,6 +105,7 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 72b383bd2a7a69447b21cdc29f105185, type: 2}
       - {fileID: 11400000, guid: fdf31bb3cf717c742b613ec17f58d4fe, type: 2}
       - {fileID: 11400000, guid: abc5cdbb2d0461847ab572847c15cd3d, type: 2}
+      - {fileID: 11400000, guid: b7fa4aaa02cbeb242b5a8d86ce389396, type: 2}
     - Key: 5
       Value:
       - {fileID: 11400000, guid: 754f6285c9249c84997e51aa89aa94ea, type: 2}
@@ -124,6 +128,7 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 72b383bd2a7a69447b21cdc29f105185, type: 2}
       - {fileID: 11400000, guid: fdf31bb3cf717c742b613ec17f58d4fe, type: 2}
       - {fileID: 11400000, guid: abc5cdbb2d0461847ab572847c15cd3d, type: 2}
+      - {fileID: 11400000, guid: b7fa4aaa02cbeb242b5a8d86ce389396, type: 2}
     - Key: 6
       Value:
       - {fileID: 11400000, guid: 754f6285c9249c84997e51aa89aa94ea, type: 2}
@@ -146,3 +151,4 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 72b383bd2a7a69447b21cdc29f105185, type: 2}
       - {fileID: 11400000, guid: fdf31bb3cf717c742b613ec17f58d4fe, type: 2}
       - {fileID: 11400000, guid: abc5cdbb2d0461847ab572847c15cd3d, type: 2}
+      - {fileID: 11400000, guid: b7fa4aaa02cbeb242b5a8d86ce389396, type: 2}

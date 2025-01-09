@@ -12,7 +12,9 @@ public class DataHolder : MonoSingleton<DataHolder>
     [SerializeField] private LevelItemContainer _levelItemContainer;
     [SerializeField] private CostEnemyContainer _costEnemyContainer;
     [SerializeField] private ChestChanceContainer _chestChanceContainer;
+    [SerializeField] private StageChanceContainer _stageChanceContainer;
     public List<int> EnemiesCosts => _costEnemyContainer.Keys.ToList();
+    public Dictionary<StageType, int> BaseStageChances => _stageChanceContainer.Dictionary;
 
     public Color GetGridColor(GridCellState gridCellState) => UniversalGet(_gridColorDataContainer, gridCellState);
     public Color GetGridItemColor(int level) => UniversalGet(_itemColorDataContainer, level);

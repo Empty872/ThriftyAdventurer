@@ -4,26 +4,20 @@ using UnityEngine;
 [RequireComponent(typeof(Characteristics))]
 public class Healthable : MonoBehaviour
 {
-    private Characteristics _characteristics;
-    public float MaxHealth
-    {
-        get;
-        private set;
-        // get { return _characteristics.MaxHealth; }
-    }
+    public Characteristics Characteristics { get; private set; }
+    public float MaxHealth { get; private set; }
     private float _health;
     public event Action<float, float> OnHealthChanged;
     public event Action OnDied;
 
     private void Awake()
     {
-        _characteristics = GetComponent<Characteristics>();
-        // _health = MaxHealth;
+        Characteristics = GetComponent<Characteristics>();
     }
 
     private void OnEnable()
     {
-        _characteristics.OnChanged += Characteristics_OnChanged;
+        Characteristics.OnChanged += Characteristics_OnChanged;
     }
 
     private void Characteristics_OnChanged()
@@ -34,13 +28,14 @@ public class Healthable : MonoBehaviour
     private void Start()
     {
         _health = MaxHealth;
+        ChangeMaxHp();
     }
 
     private void ChangeMaxHp()
     {
-        var dif = _characteristics.MaxHealth - MaxHealth;
-        MaxHealth = _characteristics.MaxHealth;
-        _health += dif;
+        var modifier = Characteristics.MaxHealth / MaxHealth;
+        MaxHealth = Characteristics.MaxHealth;
+        _health *= modifier;
         OnHealthChanged?.Invoke(_health, MaxHealth);
     }
 

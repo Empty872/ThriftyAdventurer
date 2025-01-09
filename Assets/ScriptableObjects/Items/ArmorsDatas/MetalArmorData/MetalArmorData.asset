@@ -17,10 +17,10 @@ MonoBehaviour:
   _height: 3
   _grid:
   - _array: 010101
-  - _array: 010100
+  - _array: 010101
   - _array: 010101
   _dragSide: 0
-  _image: {fileID: 1563905169154104396, guid: 2eaf63e0dad480e40a6a9dcaccbe283a, type: 3}
+  _image: {fileID: 1283160042, guid: fefdec629c666844587a9d0e2e05c1a1, type: 3}
   _equipmentType: 1
   _weaponType: 4
   _levelCharacteristics:

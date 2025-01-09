@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: FeatherHatData
   m_EditorClassIdentifier: 
   _name: "\u0428\u043B\u044F\u043F\u0430 \u0441 \u043F\u0435\u0440\u043E\u043C"
-  _width: 2
+  _width: 3
   _height: 2
   _grid:
+  - _array: 0100
   - _array: 0101
   - _array: 0101
   _dragSide: 0
-  _image: {fileID: 279537419, guid: 7a18c730345774f4e9b18f69bfe278ff, type: 3}
+  _image: {fileID: -999649016, guid: c7ba3e179f2900547844d9582563f04d, type: 3}
   _equipmentType: 0
   _weaponType: 4
   _levelCharacteristics:

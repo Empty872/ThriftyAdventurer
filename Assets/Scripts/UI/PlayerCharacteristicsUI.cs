@@ -33,6 +33,6 @@ public class PlayerCharacteristicsUI : MonoBehaviour
 
     private void PlayerHealthable_OnHealthChanged(float health, float maxHealth)
     {
-        _healthText.text = $"HP: {health}/{maxHealth}";
+        _healthText.text = $"HP: {(int)health}/{maxHealth}";
     }
 }

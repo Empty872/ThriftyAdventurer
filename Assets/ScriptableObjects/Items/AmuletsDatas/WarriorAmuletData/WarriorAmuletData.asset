@@ -18,7 +18,7 @@ MonoBehaviour:
   _grid:
   - _array: 0101
   _dragSide: 0
-  _image: {fileID: 1563905169154104396, guid: 2eaf63e0dad480e40a6a9dcaccbe283a, type: 3}
+  _image: {fileID: -863635998, guid: 8b2d6ace848e36c49b6ee56fb203a2de, type: 3}
   _equipmentType: 4
   _weaponType: 4
   _levelCharacteristics:
