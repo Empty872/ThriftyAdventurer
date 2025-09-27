@@ -50,8 +50,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4458644474966688806, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
       propertyPath: m_Name
-      value: Player Variant
+      value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7534244501462922697, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
+      propertyPath: _unit
+      value: 
+      objectReference: {fileID: 5477703000880500338}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

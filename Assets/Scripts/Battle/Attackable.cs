@@ -5,13 +5,11 @@ using UnityEngine;
 [RequireComponent(typeof(Characteristics))]
 public class Attackable : MonoBehaviour
 {
+    [SerializeField] private UnitAnimator _unitAnimator;
+    private Healthable _currentTarget;
     private WeaponType _weaponType = WeaponType.Fist;
     private float _timeToAttack;
     private Characteristics _characteristics;
-    private float _bowAttackDelay = 2;
-    private float _swordAttackDelay = 0.85f;
-    private float _fistAttackDelay = 1.25f;
-    private float _staffAttackDelay = 1;
 
     public event Action<WeaponType> OnWeaponChanged;
     public event Action OnSwordAttackStarted;
@@ -27,6 +25,46 @@ public class Attackable : MonoBehaviour
         _characteristics = GetComponent<Characteristics>();
     }
 
+    private void OnEnable()
+    {
+        _unitAnimator.OnBowAnimationEnded += UnitAnimator_OnBowAnimationEnded;
+        _unitAnimator.OnSwordAnimationHitted += UnitAnimator_OnSwordAnimationHitted;
+        _unitAnimator.OnFistAnimationHitted += UnitAnimator_OnSwordAnimationHitted;
+        _unitAnimator.OnSpellAnimationHitted += UnitAnimatorOnSpellAnimationHitted;
+    }
+
+    private void OnDisable()
+    {
+        _unitAnimator.OnBowAnimationEnded -= UnitAnimator_OnBowAnimationEnded;
+        _unitAnimator.OnSwordAnimationHitted -= UnitAnimator_OnSwordAnimationHitted;
+        _unitAnimator.OnFistAnimationHitted -= UnitAnimator_OnFistAnimationHitted;
+        _unitAnimator.OnSpellAnimationHitted -= UnitAnimatorOnSpellAnimationHitted;
+    }
+
+    private void UnitAnimatorOnSpellAnimationHitted()
+    {
+        if (_currentTarget is null) return;
+        OnStaffAttackPerformed?.Invoke(_currentTarget, DealMagicalDamage);
+    }
+
+    private void UnitAnimator_OnFistAnimationHitted()
+    {
+        if (_currentTarget is null) return;
+        DealPhysicalDamage(_currentTarget);
+    }
+
+    private void UnitAnimator_OnSwordAnimationHitted()
+    {
+        if (_currentTarget is null) return;
+        DealPhysicalDamage(_currentTarget);
+    }
+
+    private void UnitAnimator_OnBowAnimationEnded()
+    {
+        if (_currentTarget is null) return;
+        OnBowAttackPerformed?.Invoke(_currentTarget, DealPhysicalDamage);
+    }
+
     private void Update()
     {
         if (_timeToAttack > 0)
@@ -37,6 +75,7 @@ public class Attackable : MonoBehaviour
 
     public void TryAttack(Healthable healthable)
     {
+        _currentTarget = healthable;
         if (_timeToAttack > 0)
         {
             return;
@@ -50,20 +89,25 @@ public class Attackable : MonoBehaviour
         switch (_weaponType)
         {
             case WeaponType.Sword:
-                StartCoroutine(DealDelayedDamage(healthable, _swordAttackDelay));
+                // StartCoroutine(DealDelayedDamage(healthable, _swordAttackDelay));
                 OnSwordAttackStarted?.Invoke();
+                _timeToAttack = _characteristics.AttackCooldown;
                 break;
             case WeaponType.Bow:
-                StartCoroutine(PerformBowAttack(healthable));
+                // StartCoroutine(PerformBowAttack(healthable));
                 OnBowAttackStarted?.Invoke();
+                _timeToAttack = _characteristics.AttackCooldown;
                 break;
             case WeaponType.Staff:
-                StartCoroutine(PerformStaffAttack(healthable));
+                // StartCoroutine(PerformStaffAttack(healthable));
                 OnStaffAttackStarted?.Invoke();
+                _timeToAttack = _characteristics.AttackCooldown;
                 break;
             case WeaponType.Fist:
-                StartCoroutine(DealDelayedDamage(healthable, _fistAttackDelay));
+                // StartCoroutine(DealDelayedDamage(healthable, _fistAttackDelay));
                 OnFistAttackStarted?.Invoke();
+                _timeToAttack = _characteristics.AttackCooldown;
+
                 break;
             case WeaponType.Null:
                 throw new Exception("Weapon type cannot be null");
@@ -78,18 +122,6 @@ public class Attackable : MonoBehaviour
     {
         yield return new WaitForSeconds(delayTime);
         DealDamage(healthable, isMagic);
-    }
-
-    private IEnumerator PerformBowAttack(Healthable healthable)
-    {
-        yield return new WaitForSeconds(_bowAttackDelay);
-        OnBowAttackPerformed?.Invoke(healthable, DealPhysicalDamage);
-    }
-
-    private IEnumerator PerformStaffAttack(Healthable healthable)
-    {
-        yield return new WaitForSeconds(_staffAttackDelay);
-        OnStaffAttackPerformed?.Invoke(healthable, DealMagicalDamage);
     }
 
     private void DealPhysicalDamage(Healthable healthable) => DealDamage(healthable);

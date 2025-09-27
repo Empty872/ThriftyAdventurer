@@ -11,6 +11,7 @@ public class Enemy : Unit
 
     private void OnEnable()
     {
+        Debug.Log(Healthable);
         Healthable.OnDied += Healthable_OnDied;
     }
 

@@ -1,10 +1,11 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class HealthBarUI : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    [SerializeField] private Healthable _healthable;
+    [SerializeField] private Characteristics _characterisctics;
     [SerializeField] private Transform _filler;
 
     private void Start()
@@ -13,21 +14,25 @@ public class HealthBarUI : MonoBehaviour
 
     private void OnEnable()
     {
-        _healthable.OnHealthChanged += Healthable_OnHealthChanged;
-    }
-    private void OnDisable()
-    {
-        _healthable.OnHealthChanged -= Healthable_OnHealthChanged;
+        _characterisctics.OnHealthChanged += CharacteriscticsOnHealthChanged;
     }
 
-    private void Healthable_OnHealthChanged(float health, float maxHealth)
+    private void OnDisable()
+    {
+        _characterisctics.OnHealthChanged -= CharacteriscticsOnHealthChanged;
+    }
+
+    private void CharacteriscticsOnHealthChanged(float health, float maxHealth)
     {
         var fillerScale = _filler.localScale;
-        fillerScale.x = health / maxHealth;
+        if (maxHealth == 0)
+        {
+            fillerScale.x = 1;
+        }
+        else
+        {
+            fillerScale.x = health / maxHealth;
+        }
         _filler.localScale = fillerScale;
-        // var fillerPosition = _filler.localPosition;
-        // fillerPosition.x = _maxFillerLength * (health / maxHealth - 1) / 2;
-        // _filler.localPosition = fillerPosition;
-        
     }
 }

@@ -20,6 +20,10 @@ PrefabInstance:
       propertyPath: _filler
       value: 
       objectReference: {fileID: 2972537312176867203}
+    - target: {fileID: 2641819892764464039, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
+      propertyPath: _characterisctics
+      value: 
+      objectReference: {fileID: 8015213948926357235}
     - target: {fileID: 3483568705518310323, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -76,6 +80,10 @@ PrefabInstance:
       propertyPath: _staffPoint
       value: 
       objectReference: {fileID: 1762384562069624118}
+    - target: {fileID: 7534244501462922697, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
+      propertyPath: _unit
+      value: 
+      objectReference: {fileID: 8825922012224151485}
     - target: {fileID: 7809187172214417230, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
       propertyPath: m_IsActive
       value: 0

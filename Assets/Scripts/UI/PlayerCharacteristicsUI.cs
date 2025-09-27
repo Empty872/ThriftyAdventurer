@@ -17,7 +17,7 @@ public class PlayerCharacteristicsUI : MonoBehaviour
     private void OnEnable()
     {
         _player.Characteristics.OnChanged += PlayerCharacteristics_OnChanged;
-        _player.Healthable.OnHealthChanged += PlayerHealthable_OnHealthChanged;
+        _player.Characteristics.OnHealthChanged += PlayerHealthable_OnHealthChanged;
     }
 
     private void PlayerCharacteristics_OnChanged()

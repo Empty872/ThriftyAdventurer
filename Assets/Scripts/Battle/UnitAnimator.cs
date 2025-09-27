@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class UnitAnimator : MonoBehaviour
 {
+    [SerializeField] private Unit _unit;
+    [SerializeField] private Attackable _attackable;
     [SerializeField] private Animator _animator;
     [SerializeField] private Transform _arrowProjectilePrefab;
     [SerializeField] private Transform _spellProjectilePrefab;
@@ -16,45 +18,37 @@ public class UnitAnimator : MonoBehaviour
     private static readonly int IsWalking = Animator.StringToHash("IsWalking");
     private static readonly int SwordAttack = Animator.StringToHash("SwordAttack");
     private static readonly int FistAttack = Animator.StringToHash("FistAttack");
+    public event Action OnBowAnimationEnded;
+    public event Action OnSwordAnimationHitted;
+    public event Action OnFistAnimationHitted;
+    public event Action OnSpellAnimationHitted;
 
     private void OnEnable()
     {
-        if (TryGetComponent(out Unit unit))
-        {
-            unit.OnStartMoving += Unit_OnStartMoving;
-            unit.OnEndMoving += Unit_OnEndMoving;
-        }
+        _unit.OnStartMoving += Unit_OnStartMoving;
+        _unit.OnEndMoving += Unit_OnEndMoving;
 
-        if (TryGetComponent(out Attackable attackable))
-        {
-            attackable.OnWeaponChanged += Attackable_OnWeaponChanged;
-            attackable.OnBowAttackStarted += Attackable_OnBowAttackStarted;
-            attackable.OnBowAttackPerformed += Attackable_OnBowAttackPerformed;
-            attackable.OnStaffAttackStarted += Attackable_OnStaffAttackStarted;
-            attackable.OnStaffAttackPerformed += Attackable_OnStaffAttackPerformed;
-            attackable.OnSwordAttackStarted += Attackable_OnSwordAttackStarted;
-            attackable.OnFistAttackStarted += Attackable_OnFistAttackStarted;
-        }
+        _attackable.OnWeaponChanged += Attackable_OnWeaponChanged;
+        _attackable.OnBowAttackStarted += Attackable_OnBowAttackStarted;
+        _attackable.OnBowAttackPerformed += Attackable_OnBowAttackPerformed;
+        _attackable.OnStaffAttackStarted += Attackable_OnStaffAttackStarted;
+        _attackable.OnStaffAttackPerformed += Attackable_OnStaffAttackPerformed;
+        _attackable.OnSwordAttackStarted += Attackable_OnSwordAttackStarted;
+        _attackable.OnFistAttackStarted += Attackable_OnFistAttackStarted;
     }
 
- private void OnDisable()
+    private void OnDisable()
     {
-        if (TryGetComponent(out Unit unit))
-        {
-            unit.OnStartMoving -= Unit_OnStartMoving;
-            unit.OnEndMoving -= Unit_OnEndMoving;
-        }
+        _unit.OnStartMoving -= Unit_OnStartMoving;
+        _unit.OnEndMoving -= Unit_OnEndMoving;
 
-        if (TryGetComponent(out Attackable attackable))
-        {
-            attackable.OnWeaponChanged -= Attackable_OnWeaponChanged;
-            attackable.OnBowAttackStarted -= Attackable_OnBowAttackStarted;
-            attackable.OnBowAttackPerformed -= Attackable_OnBowAttackPerformed;
-            attackable.OnStaffAttackStarted -= Attackable_OnStaffAttackStarted;
-            attackable.OnStaffAttackPerformed -= Attackable_OnStaffAttackPerformed;
-            attackable.OnSwordAttackStarted -= Attackable_OnSwordAttackStarted;
-            attackable.OnFistAttackStarted -= Attackable_OnFistAttackStarted;
-        }
+        _attackable.OnWeaponChanged -= Attackable_OnWeaponChanged;
+        _attackable.OnBowAttackStarted -= Attackable_OnBowAttackStarted;
+        _attackable.OnBowAttackPerformed -= Attackable_OnBowAttackPerformed;
+        _attackable.OnStaffAttackStarted -= Attackable_OnStaffAttackStarted;
+        _attackable.OnStaffAttackPerformed -= Attackable_OnStaffAttackPerformed;
+        _attackable.OnSwordAttackStarted -= Attackable_OnSwordAttackStarted;
+        _attackable.OnFistAttackStarted -= Attackable_OnFistAttackStarted;
     }
 
     private void Start()
@@ -66,6 +60,7 @@ public class UnitAnimator : MonoBehaviour
     private void Attackable_OnStaffAttackPerformed(Healthable healthable, Action<Healthable> onHitAffectAction)
     {
         _animator.SetBool(IsCasting, false);
+        if (healthable == null) return;
         var spellTransform =
             Instantiate(_spellProjectilePrefab, _staffPoint.transform.position, _staff.transform.rotation);
         var spellProjectile = spellTransform.GetComponent<Projectile>();
@@ -124,6 +119,7 @@ public class UnitAnimator : MonoBehaviour
     private void Attackable_OnBowAttackPerformed(Healthable healthable, Action<Healthable> onHitAffectAction)
     {
         _animator.SetBool(IsAiming, false);
+        if (healthable == null) return;
         var arrowTransform = Instantiate(_arrowProjectilePrefab, _arrow.transform.position, _arrow.transform.rotation);
         HideArrow();
         var arrow = arrowTransform.GetComponent<Projectile>();
@@ -172,5 +168,25 @@ public class UnitAnimator : MonoBehaviour
     private void EquipStaff()
     {
         _staff.SetActive(true);
+    }
+
+    public void OnBowAnimationEndedInvoke()
+    {
+        OnBowAnimationEnded?.Invoke();
+    }
+
+    public void OnSwordAnimationHittedInvoke()
+    {
+        OnSwordAnimationHitted?.Invoke();
+    }
+
+    public void OnFistAnimationHittedInvoke()
+    {
+        OnFistAnimationHitted?.Invoke();
+    }
+
+    public void OnSpellAnimationHittedInvoke()
+    {
+        OnSpellAnimationHitted?.Invoke();
     }
 }

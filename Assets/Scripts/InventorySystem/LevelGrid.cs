@@ -7,6 +7,7 @@ public class LevelGrid : MonoSingleton<LevelGrid>
 {
     public GridSystem InventoryGridSystem { get; private set; }
     public GridSystem TemporaryGridSystem { get; private set; }
+    [SerializeField] private List<ItemData> _startItems;
     [SerializeField] private GridSystemVisual _inventoryGridSystemVisual;
     [SerializeField] private GridSystemVisual _temporaryGridSystemVisual;
     public GridSystemVisual InventoryGridSystemVisual => _inventoryGridSystemVisual;
@@ -47,6 +48,11 @@ public class LevelGrid : MonoSingleton<LevelGrid>
 
     private void Start()
     {
+        foreach (var item in _startItems)
+        {
+            InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(item));
+        }
+
         InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem()));
         InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem(2), 2));
         InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem(3), 3));

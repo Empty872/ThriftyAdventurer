@@ -1,6 +1,5 @@
 ﻿using System;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 
 public class Characteristics : MonoBehaviour
@@ -21,7 +20,32 @@ public class Characteristics : MonoBehaviour
     public float MagicDefense { get; protected set; }
     public float AttackSpeed { get; protected set; }
     public float Speed { get; protected set; }
-    public float MaxHealth { get; protected set; }
+    private float _health;
+    public float Health
+    {
+        get => _health;
+        set
+        {
+            _health = value;
+            OnHealthChanged?.Invoke(_health, MaxHealth);
+        }
+    }
+
+
+    // public float MaxHealth { get; protected set; }
+    private float _maxHealth;
+    public float MaxHealth
+    {
+        get => _maxHealth;
+        set
+        {
+            var oldMaxHealth = _maxHealth;
+            _maxHealth = value;
+            OnMaxHealthChanged?.Invoke(oldMaxHealth, _maxHealth);
+        }
+    }
+    public event Action<float, float> OnHealthChanged;
+    public event Action<float, float> OnMaxHealthChanged;
     public float AttackRange { get; protected set; }
 
     private readonly float _attackCooldownDividend = 30f;
@@ -29,10 +53,12 @@ public class Characteristics : MonoBehaviour
 
     private void Start()
     {
+        _maxHealth = _baseMaxHealth;
+        Health = MaxHealth;
         UpdateCharacteristics();
     }
 
-    public virtual void UpdateCharacteristics()
+    protected virtual void UpdateCharacteristics()
     {
         Attack = _baseAttack;
         MagicAttack = _baseMagicAttack;
@@ -40,8 +66,11 @@ public class Characteristics : MonoBehaviour
         MagicDefense = _baseMagicDefense;
         AttackSpeed = _baseAttackSpeed;
         Speed = _baseSpeed;
+        var oldMaxHealth = MaxHealth;
         MaxHealth = _baseMaxHealth;
         AttackRange = _baseAttackRange;
+        var modifier = MaxHealth / oldMaxHealth;
+        Health *= modifier;
         InvokeOnChanged();
     }
 

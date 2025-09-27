@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df41f8c2695e4e31857061366bbb5ae4, type: 3}
   m_Name: DefenseRingData
   m_EditorClassIdentifier: 
-  _name: "\u041A\u043E\u043B\u044C\u043A\u0446\u043E \u0437\u0430\u0449\u0438\u0442\u044B"
+  _name: "\u041A\u043E\u043B\u044C\u0446\u043E \u0437\u0430\u0449\u0438\u0442\u044B"
   _width: 1
   _height: 1
   _grid:

@@ -24,7 +24,8 @@ public class StageFactory : MonoSingleton<StageFactory>
 
     public Stage Create(StageType stageType, Vector3 stagePosition)
     {
-        var stage = Instantiate(_stagePrefabs[stageType], stagePosition, Quaternion.identity);
+        var stagePrefab = _stagePrefabs[stageType];
+        var stage = Instantiate(stagePrefab, stagePosition, Quaternion.identity);
         switch (stage)
         {
             case BattleStage battleStage:

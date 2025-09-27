@@ -15,13 +15,9 @@ public class PlayerCharacteristics : Characteristics
     {
         UpdateCharacteristics();
     }
+    
 
-    private void Start()
-    {
-        UpdateCharacteristics();
-    }
-
-    public override void UpdateCharacteristics()
+    protected override void UpdateCharacteristics()
     {
         Attack = _baseAttack;
         MagicAttack = _baseMagicAttack;
@@ -29,6 +25,7 @@ public class PlayerCharacteristics : Characteristics
         MagicDefense = _baseDefense;
         AttackSpeed = _baseAttackSpeed;
         Speed = _baseSpeed;
+        var oldMaxHealth = MaxHealth;
         MaxHealth = _baseMaxHealth;
         var weaponGridCell = LevelGrid.Instance.MainWeaponGridCell;
         AttackRange = weaponGridCell.Item is null ? _baseAttackRange : 0;
@@ -45,7 +42,8 @@ public class PlayerCharacteristics : Characteristics
             MaxHealth += characteristics.MaxHealth;
             AttackRange += characteristics.AttackRange;
         }
-
+        var modifier = MaxHealth / oldMaxHealth;
+        Health *= modifier;
         InvokeOnChanged();
     }
 }

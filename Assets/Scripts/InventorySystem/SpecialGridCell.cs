@@ -29,6 +29,7 @@ public class SpecialGridCell : MonoBehaviour
     {
         CellWidth = _gridCell.GetComponent<RectTransform>().sizeDelta.x;
         CellHeight = _gridCell.GetComponent<RectTransform>().sizeDelta.y;
+        _itemImage.preserveAspect = true;
     }
 
     public Item TryUseGridItem(Item item)
@@ -70,6 +71,7 @@ public class SpecialGridCell : MonoBehaviour
         Item = item;
         Item.gameObject.SetActive(false);
         placedGridItem.gameObject.SetActive(true);
+        // _itemImage.rectTransform.rect.
         UpdateItem();
         return placedGridItem;
     }
