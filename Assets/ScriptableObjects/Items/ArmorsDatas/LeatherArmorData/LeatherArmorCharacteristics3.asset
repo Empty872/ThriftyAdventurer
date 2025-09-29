@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9b39b83b9674914dafe573742f35f37, type: 3}
   m_Name: LeatherArmorCharacteristics3
   m_EditorClassIdentifier: 
-  _attack: 3
+  _attack: 2
   _magicAttack: 0
   _defense: 5
   _magicDefense: 0

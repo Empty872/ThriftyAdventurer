@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: DefenseRingData
   m_EditorClassIdentifier: 
   _name: "\u041A\u043E\u043B\u044C\u0446\u043E \u0437\u0430\u0449\u0438\u0442\u044B"
-  _width: 1
-  _height: 1
-  _grid:
-  - _array: 01
+  boolMatrix:
+    _width: 1
+    _height: 1
+    _matrix:
+    - _column: 01
   _dragSide: 0
   _image: {fileID: 1211213202, guid: c2f096114b57c9e4fb9a79e33813e51a, type: 3}
   _equipmentType: 4

@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: SwordData
   m_EditorClassIdentifier: 
   _name: "\u041C\u0435\u0447"
-  _width: 1
-  _height: 2
-  _grid:
-  - _array: 0101
+  boolMatrix:
+    _width: 1
+    _height: 3
+    _matrix:
+    - _column: 010101
   _dragSide: 0
   _image: {fileID: 1563905169154104396, guid: 2eaf63e0dad480e40a6a9dcaccbe283a, type: 3}
   _equipmentType: 3

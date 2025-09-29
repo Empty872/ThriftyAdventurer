@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: MagicalSandalsData
   m_EditorClassIdentifier: 
   _name: "\u0421\u0430\u043D\u0434\u0430\u043B\u0438 \u043C\u0430\u0433\u0430"
-  _width: 2
-  _height: 2
-  _grid:
-  - _array: 0101
-  - _array: 0101
+  boolMatrix:
+    _width: 2
+    _height: 2
+    _matrix:
+    - _column: 0101
+    - _column: 0101
   _dragSide: 0
   _image: {fileID: 1563905169154104396, guid: 2eaf63e0dad480e40a6a9dcaccbe283a, type: 3}
   _equipmentType: 2

@@ -1,5 +1,4 @@
-﻿using System;
-using AYellowpaper.SerializedCollections;
+﻿using AYellowpaper.SerializedCollections;
 using DefaultNamespace;
 using UnityEngine;
 
@@ -7,9 +6,7 @@ using UnityEngine;
 public class ItemData : ScriptableObject
 {
     [SerializeField] private string _name;
-    [SerializeField] private int _width;
-    [SerializeField] private int _height;
-    [SerializeField] private SerializedArray<bool>[] _grid;
+    [SerializeField] private BoolMatrix boolMatrix;
     [SerializeField] private Side _dragSide;
     [SerializeField] private Sprite _image;
     [SerializeField] private EquipmentType _equipmentType;
@@ -20,20 +17,9 @@ public class ItemData : ScriptableObject
     public EquipmentType EquipmentType => _equipmentType;
     public WeaponType WeaponType => _weaponType;
 
-    // [SerializeField] private Color _color;
     public Side DragSide => _dragSide;
-    public int Width => _width;
-    public int Height => _height;
-    public SerializedArray<bool>[] Grid => _grid;
+    public int Width => boolMatrix.Width;
+    public int Height => boolMatrix.Height;
+    public BoolMatrix Grid => boolMatrix;
     public Sprite Image => _image;
-    // public Color Color => _color;
-}
-
-[Serializable]
-public class SerializedArray<T>
-{
-    [SerializeField] private T[] _array;
-    public int Length => _array.Length;
-
-    public T this[int i] => _array[i];
 }

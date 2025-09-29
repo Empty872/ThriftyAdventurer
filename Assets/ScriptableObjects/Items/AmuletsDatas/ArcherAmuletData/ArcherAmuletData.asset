@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: ArcherAmuletData
   m_EditorClassIdentifier: 
   _name: "\u0410\u043C\u0443\u043B\u0435\u0442 \u043B\u0443\u0447\u043D\u0438\u043A\u0430"
-  _width: 1
-  _height: 2
-  _grid:
-  - _array: 0101
+  boolMatrix:
+    _width: 1
+    _height: 2
+    _matrix:
+    - _column: 0101
   _dragSide: 0
   _image: {fileID: 389216293, guid: 02dc382792f844d4eb5f804a39b5f161, type: 3}
   _equipmentType: 4

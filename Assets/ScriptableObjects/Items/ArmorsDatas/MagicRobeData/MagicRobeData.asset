@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: MagicRobeData
   m_EditorClassIdentifier: 
   _name: "\u0420\u043E\u0431\u0430 \u0432\u043E\u043B\u0448\u0435\u0431\u043D\u0438\u043A\u0430"
-  _width: 4
-  _height: 3
-  _grid:
-  - _array: 000001
-  - _array: 010101
-  - _array: 010101
-  - _array: 000001
+  boolMatrix:
+    _width: 4
+    _height: 3
+    _matrix:
+    - _column: 000001
+    - _column: 010101
+    - _column: 010101
+    - _column: 000001
   _dragSide: 0
   _image: {fileID: 1563905169154104396, guid: 2eaf63e0dad480e40a6a9dcaccbe283a, type: 3}
   _equipmentType: 1

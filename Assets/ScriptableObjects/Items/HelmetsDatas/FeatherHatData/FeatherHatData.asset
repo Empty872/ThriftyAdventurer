@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: FeatherHatData
   m_EditorClassIdentifier: 
   _name: "\u0428\u043B\u044F\u043F\u0430 \u0441 \u043F\u0435\u0440\u043E\u043C"
-  _width: 3
-  _height: 2
-  _grid:
-  - _array: 0100
-  - _array: 0101
-  - _array: 0101
+  boolMatrix:
+    _width: 3
+    _height: 2
+    _matrix:
+    - _column: 0100
+    - _column: 0101
+    - _column: 0101
   _dragSide: 0
   _image: {fileID: -999649016, guid: c7ba3e179f2900547844d9582563f04d, type: 3}
   _equipmentType: 0

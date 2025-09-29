@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: BowData
   m_EditorClassIdentifier: 
   _name: "\u041B\u0443\u043A"
-  _width: 1
-  _height: 2
-  _grid:
-  - _array: 0101
+  boolMatrix:
+    _width: 1
+    _height: 2
+    _matrix:
+    - _column: 0101
   _dragSide: 0
   _image: {fileID: 21300000, guid: 3fce7f2216a43ad45a7fe00d109828f1, type: 3}
   _equipmentType: 3

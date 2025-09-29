@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: MetalHelmetData
   m_EditorClassIdentifier: 
   _name: "\u0421\u0442\u0430\u043B\u044C\u043D\u043E\u0439 \u0448\u043B\u0435\u043C"
-  _width: 2
-  _height: 2
-  _grid:
-  - _array: 0101
-  - _array: 0101
+  boolMatrix:
+    _width: 2
+    _height: 2
+    _matrix:
+    - _column: 0101
+    - _column: 0101
   _dragSide: 0
   _image: {fileID: -938433685, guid: 001e25707321191488ff84e03bc07c3e, type: 3}
   _equipmentType: 0

@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: StaffData
   m_EditorClassIdentifier: 
   _name: "\u041F\u043E\u0441\u043E\u0445"
-  _width: 1
-  _height: 3
-  _grid:
-  - _array: 010101
+  boolMatrix:
+    _width: 1
+    _height: 3
+    _matrix:
+    - _column: 010101
   _dragSide: 0
   _image: {fileID: -1473914555, guid: 78cfb4db35ae04943a848bc3159ceb9b, type: 3}
   _equipmentType: 3

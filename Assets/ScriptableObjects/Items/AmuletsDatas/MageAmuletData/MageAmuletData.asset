@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: MageAmuletData
   m_EditorClassIdentifier: 
   _name: "\u0410\u043C\u0443\u043B\u0435\u0442 \u043C\u0430\u0433\u0430"
-  _width: 1
-  _height: 2
-  _grid:
-  - _array: 0101
+  boolMatrix:
+    _width: 1
+    _height: 2
+    _matrix:
+    - _column: 0101
   _dragSide: 0
   _image: {fileID: 770962155, guid: ccc679ba882d5d24aaa40ae4db71fdf7, type: 3}
   _equipmentType: 4

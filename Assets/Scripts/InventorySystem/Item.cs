@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using DefaultNamespace;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,7 +8,6 @@ using UnityEngine.UI;
 public class Item : MonoBehaviour
 {
     [SerializeField] private Transform _gridSystemVisualSinglePrefab;
-    // [SerializeField] private GridItemData _gridItemData;
     private ItemData _itemData;
     [SerializeField] private Image _image;
     // private int _width = 2;
@@ -25,7 +23,7 @@ public class Item : MonoBehaviour
     public ItemData ItemData => _itemData;
     public int Width => _itemData.Width;
     public int Height => _itemData.Height;
-    public SerializedArray<bool>[] Grid => _itemData.Grid;
+    public BoolMatrix Grid => _itemData.Grid;
     public bool IsSelected { get; private set; }
     public Image Image => _image;
     public ItemCharacteristics Characteristics => _itemData.LevelCharacteristics[Level];
@@ -61,16 +59,6 @@ public class Item : MonoBehaviour
                 image.color = DataHolder.Instance.GetGridItemColor(1);
                 _cellsImages.Add(image);
             }
-        }
-    }
-
-
-    private void CheckData()
-    {
-        if (_itemData.Grid.Length != _itemData.Width ||
-            _itemData.Grid.Any(column => column.Length != _itemData.Height))
-        {
-            throw new Exception("Wrong data");
         }
     }
 
@@ -138,7 +126,6 @@ public class Item : MonoBehaviour
     public void Initialise(ItemData itemData)
     {
         _itemData = itemData;
-        CheckData();
         Visualize();
 
         _image.sprite = _itemData.Image;

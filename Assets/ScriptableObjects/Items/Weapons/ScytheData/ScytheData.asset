@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: ScytheData
   m_EditorClassIdentifier: 
   _name: "\u041A\u043E\u0441\u0430"
-  _width: 2
-  _height: 3
-  _grid:
-  - _array: 010101
-  - _array: 000001
+  boolMatrix:
+    _width: 2
+    _height: 3
+    _matrix:
+    - _column: 010101
+    - _column: 000001
   _dragSide: 1
   _image: {fileID: -1732614693181172840, guid: 4444548302c28c749ad52662b47ec12c, type: 3}
   _equipmentType: 3

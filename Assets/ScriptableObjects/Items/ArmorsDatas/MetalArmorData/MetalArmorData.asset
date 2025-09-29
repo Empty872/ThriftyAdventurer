@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: MetalArmorData
   m_EditorClassIdentifier: 
   _name: "\u0421\u0442\u0430\u043B\u044C\u043D\u044B\u0435 \u043B\u0430\u0442\u044B"
-  _width: 3
-  _height: 3
-  _grid:
-  - _array: 010101
-  - _array: 010101
-  - _array: 010101
+  boolMatrix:
+    _width: 3
+    _height: 3
+    _matrix:
+    - _column: 010101
+    - _column: 010101
+    - _column: 010101
   _dragSide: 0
   _image: {fileID: 1283160042, guid: fefdec629c666844587a9d0e2e05c1a1, type: 3}
   _equipmentType: 1

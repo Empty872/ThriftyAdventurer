@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: MetalBootsData
   m_EditorClassIdentifier: 
   _name: "\u0421\u0442\u0430\u043B\u044C\u043D\u044B\u0435 \u043F\u043E\u043D\u043E\u0436\u0438"
-  _width: 2
-  _height: 2
-  _grid:
-  - _array: 0101
-  - _array: 0101
+  boolMatrix:
+    _width: 2
+    _height: 2
+    _matrix:
+    - _column: 0101
+    - _column: 0101
   _dragSide: 0
   _image: {fileID: -1155928407, guid: b613c80d3808ca040a39d2d4d74605ea, type: 3}
   _equipmentType: 2

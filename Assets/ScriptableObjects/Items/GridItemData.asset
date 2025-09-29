@@ -12,10 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df41f8c2695e4e31857061366bbb5ae4, type: 3}
   m_Name: GridItemData
   m_EditorClassIdentifier: 
-  _width: 3
-  _height: 3
-  _grid:
-  - _array: 000001
-  - _array: 000101
-  - _array: 010101
+  _name: 
+  boolMatrix:
+    _width: 3
+    _height: 3
+    _matrix:
+    - _column: 000000
+    - _column: 000000
+    - _column: 000000
   _dragSide: 2
+  _image: {fileID: 0}
+  _equipmentType: 0
+  _weaponType: 0
+  _levelCharacteristics:
+    _serializedList: []

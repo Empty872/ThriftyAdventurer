@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: LeatherBootsData
   m_EditorClassIdentifier: 
   _name: "\u041A\u043E\u0436\u0430\u043D\u044B\u0435 \u0431\u043E\u0442\u0438\u043D\u043A\u0438"
-  _width: 2
-  _height: 2
-  _grid:
-  - _array: 0101
-  - _array: 0101
+  boolMatrix:
+    _width: 2
+    _height: 2
+    _matrix:
+    - _column: 0101
+    - _column: 0101
   _dragSide: 0
   _image: {fileID: 1748156157, guid: 75f5c785783711b429745e8896c65f5b, type: 3}
   _equipmentType: 2
