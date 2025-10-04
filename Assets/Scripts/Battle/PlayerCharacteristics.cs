@@ -1,21 +1,57 @@
-﻿using System;
+﻿using DefaultNamespace.Battle;
 using UnityEngine;
-using UnityEngine.Serialization;
 
-
+[RequireComponent(typeof(PlayerUnit))]
 public class PlayerCharacteristics : Characteristics
 {
+    private PlayerUnit _playerUnit;
+
+    private void Awake()
+    {
+        _playerUnit = GetComponent<PlayerUnit>();
+    }
 
     private void OnEnable()
     {
-        SpecialGridCell.OnAnyItemUpdated += SpecialGridCell_OnAnyItemUpdated;
+        foreach (var equipmentSlot in _playerUnit.Equipment.EquipmentSlots)
+        {
+            equipmentSlot.OnItemChanged += EquipmentSlot_OnItemChanged;
+        }
     }
 
-    private void SpecialGridCell_OnAnyItemUpdated()
+    private void EquipmentSlot_OnItemChanged(EquipmentSlot equipmentSlot, Item oldItem, Item newItem)
     {
-        UpdateCharacteristics();
+        var oldMaxHealth = MaxHealth;
+
+        if (oldItem is not null)
+        {
+            Attack -= oldItem.Characteristics.Attack;
+            MagicAttack -= oldItem.Characteristics.MagicAttack;
+            Defense -= oldItem.Characteristics.Defense;
+            MagicDefense -= oldItem.Characteristics.MagicDefense;
+            AttackSpeed -= oldItem.Characteristics.AttackSpeed;
+            Speed -= oldItem.Characteristics.Speed;
+            MaxHealth -= oldItem.Characteristics.MaxHealth;
+            AttackRange -= oldItem.Characteristics.AttackRange;
+            // weaponGridCell.Item is null ? _baseAttackRange : 0;
+        }
+
+        if (newItem is not null)
+        {
+            Attack += newItem.Characteristics.Attack;
+            MagicAttack += newItem.Characteristics.MagicAttack;
+            Defense += newItem.Characteristics.Defense;
+            MagicDefense += newItem.Characteristics.MagicDefense;
+            AttackSpeed += newItem.Characteristics.AttackSpeed;
+            Speed += newItem.Characteristics.Speed;
+            MaxHealth += newItem.Characteristics.MaxHealth;
+            AttackRange += newItem.Characteristics.AttackRange;
+        }
+
+        var modifier = MaxHealth / oldMaxHealth;
+        Health *= modifier;
+        InvokeOnChanged();
     }
-    
 
     protected override void UpdateCharacteristics()
     {
@@ -27,11 +63,10 @@ public class PlayerCharacteristics : Characteristics
         Speed = _baseSpeed;
         var oldMaxHealth = MaxHealth;
         MaxHealth = _baseMaxHealth;
-        var weaponGridCell = LevelGrid.Instance.MainWeaponGridCell;
-        AttackRange = weaponGridCell.Item is null ? _baseAttackRange : 0;
-        foreach (var specialGridCell in LevelGrid.Instance.SpecialGridCells)
+        AttackRange = _playerUnit.Equipment.Weapon.Item is null ? _baseAttackRange : 0;
+        foreach (var equipmentSlot in _playerUnit.Equipment.EquipmentSlots)
         {
-            var item = specialGridCell.Item;
+            var item = equipmentSlot.Item;
             if (item is null) continue;
             var characteristics = item.Characteristics;
             Attack += characteristics.Attack;
@@ -42,6 +77,7 @@ public class PlayerCharacteristics : Characteristics
             MaxHealth += characteristics.MaxHealth;
             AttackRange += characteristics.AttackRange;
         }
+
         var modifier = MaxHealth / oldMaxHealth;
         Health *= modifier;
         InvokeOnChanged();

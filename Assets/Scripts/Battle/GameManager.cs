@@ -1,13 +1,12 @@
 ﻿using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class GameManager : MonoSingleton<GameManager>
 {
     // [SerializeField] private List<Stage> _stages;
-    [SerializeField] private Player _player;
-    public Player Player => _player;
+    [SerializeField] private PlayerUnit playerUnit;
+    public PlayerUnit PlayerUnit => playerUnit;
     [SerializeField] private NextStageButtonUI _nextStageButton;
     private Vector3 _stageOffset = new(0, 0, 35f);
     public int CurrentStageIndex { get; private set; }
@@ -18,9 +17,6 @@ public class GameManager : MonoSingleton<GameManager>
     public event Action OnStageStarted;
     public event Action OnStageCompleted;
 
-    private void Awake()
-    {
-    }
 
     private void Start()
     {
@@ -29,11 +25,11 @@ public class GameManager : MonoSingleton<GameManager>
 
     private void OnEnable()
     {
-        Player.OnStageStartTriggered += Player_OnStageStartTriggered;
+        PlayerUnit.OnStageStartTriggered += PlayerUnitOnStageStartTriggered;
         _nextStageButton.Button.onClick.AddListener(MoveToNextStage);
     }
 
-    private void Player_OnStageStartTriggered()
+    private void PlayerUnitOnStageStartTriggered()
     {
         StartCoroutine(StartStageDelayed());
     }
@@ -42,7 +38,7 @@ public class GameManager : MonoSingleton<GameManager>
     private void MoveToFirstStage()
     {
         CurrentStageIndex++;
-        CurrentStage = StageFactory.Instance.CreateRandomStage(Player.transform.position + _stageOffset);
+        CurrentStage = StageFactory.Instance.CreateRandomStage(PlayerUnit.transform.position + _stageOffset);
         CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
         OnStageChanged?.Invoke();
     }

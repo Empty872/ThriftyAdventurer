@@ -32,7 +32,7 @@ public class MonoSingleton<T> : MonoBehaviour
         }
     }
 
-    private void Awake()
+    protected virtual void Awake()
     {
         if (instance == null)
         {

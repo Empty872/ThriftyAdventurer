@@ -1,10 +1,9 @@
-using System;
 using TMPro;
 using UnityEngine;
 
 public class PlayerCharacteristicsUI : MonoBehaviour
 {
-    [SerializeField] private Player _player;
+    [SerializeField] private PlayerUnit playerUnit;
     [SerializeField] private TextMeshProUGUI _healthText;
     [SerializeField] private TextMeshProUGUI _AttackText;
     [SerializeField] private TextMeshProUGUI _magicAttackText;
@@ -16,19 +15,19 @@ public class PlayerCharacteristicsUI : MonoBehaviour
 
     private void OnEnable()
     {
-        _player.Characteristics.OnChanged += PlayerCharacteristics_OnChanged;
-        _player.Characteristics.OnHealthChanged += PlayerHealthable_OnHealthChanged;
+        playerUnit.Characteristics.OnChanged += PlayerCharacteristics_OnChanged;
+        playerUnit.Characteristics.OnHealthChanged += PlayerHealthable_OnHealthChanged;
     }
 
     private void PlayerCharacteristics_OnChanged()
     {
-        _AttackText.text = $"ATK: {_player.Characteristics.Attack}";
-        _magicAttackText.text = $"MATK: {_player.Characteristics.MagicAttack}";
-        _defenseText.text = $"DEF: {_player.Characteristics.Defense}";
-        _magicDefenseText.text = $"MDEF: {_player.Characteristics.MagicDefense}";
-        _attackSpeedText.text = $"ATKSPD: {_player.Characteristics.AttackSpeed}";
-        _speedText.text = $"SPD: {_player.Characteristics.Speed}";
-        _attackRangeText.text = $"RNG: {_player.Characteristics.AttackRange}";
+        _AttackText.text = $"ATK: {playerUnit.Characteristics.Attack}";
+        _magicAttackText.text = $"MATK: {playerUnit.Characteristics.MagicAttack}";
+        _defenseText.text = $"DEF: {playerUnit.Characteristics.Defense}";
+        _magicDefenseText.text = $"MDEF: {playerUnit.Characteristics.MagicDefense}";
+        _attackSpeedText.text = $"ATKSPD: {playerUnit.Characteristics.AttackSpeed}";
+        _speedText.text = $"SPD: {playerUnit.Characteristics.Speed}";
+        _attackRangeText.text = $"RNG: {playerUnit.Characteristics.AttackRange}";
     }
 
     private void PlayerHealthable_OnHealthChanged(float health, float maxHealth)

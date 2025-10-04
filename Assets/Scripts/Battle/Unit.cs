@@ -14,9 +14,14 @@ public abstract class Unit : MonoBehaviour
     public Healthable Healthable { get; private set; }
     protected Attackable _attackable;
 
-    private void Awake()
+    // private void Awake()
+    protected virtual void Awake()
     {
-        OnAwake();
+        _stateMachine = new UnitStateMachine(this);
+        _stateMachine.Initialize(_stateMachine.UnitIdleState);
+        Healthable = GetComponent<Healthable>();
+        _attackable = GetComponent<Attackable>();
+        Characteristics = GetComponent<Characteristics>();
     }
 
     private void Update()
@@ -92,15 +97,6 @@ public abstract class Unit : MonoBehaviour
             default:
                 throw new Exception("Cannot use such mode");
         }
-    }
-
-    protected void OnAwake()
-    {
-        _stateMachine = new UnitStateMachine(this);
-        _stateMachine.Initialize(_stateMachine.UnitIdleState);
-        Healthable = GetComponent<Healthable>();
-        _attackable = GetComponent<Attackable>();
-        Characteristics = GetComponent<Characteristics>();
     }
 
     public abstract void ChangeBehaviorAfterKill();

@@ -90,6 +90,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1127389480680916693, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
+    - {fileID: 4431104854413105569, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
     m_RemovedGameObjects:
     - {fileID: 4596942607662158509, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
     - {fileID: 1740051769003072277, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}

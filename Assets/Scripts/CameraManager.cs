@@ -1,7 +1,5 @@
-using System;
 using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class CameraManager : MonoBehaviour
 {
@@ -11,11 +9,10 @@ public class CameraManager : MonoBehaviour
     private void OnEnable()
     {
         GameManager.Instance.OnStageChanged += GameManager_OnStageChanged;
-        // GameManager.Instance.OnStageStarted += GameManager_OnStageStarted;
-        GameManager.Instance.Player.OnStageStartTriggered += Player_OnStageStartTriggered;
+        GameManager.Instance.PlayerUnit.OnStageStartTriggered += PlayerUnitOnStageStartTriggered;
     }
 
-    private void Player_OnStageStartTriggered()
+    private void PlayerUnitOnStageStartTriggered()
     {
         SetToStage(GameManager.Instance.CurrentStage);
         _playerCamera.gameObject.SetActive(false);

@@ -1,5 +1,4 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Button))]
@@ -14,7 +13,6 @@ public class NextStageButtonUI : MonoBehaviour
 
     private void OnEnable()
     {
-        Button.onClick.AddListener(() => Debug.Log("Clicked"));
         GameManager.Instance.OnStageChanged += GameManager_OnStageChanged;
         GameManager.Instance.OnStageCompleted += GameManager_OnStageCompleted;
     }
@@ -26,7 +24,6 @@ public class NextStageButtonUI : MonoBehaviour
 
     private void GameManager_OnStageCompleted()
     {
-        Debug.Log("StaeCOmpleted");
         gameObject.SetActive(true);
     }
 }

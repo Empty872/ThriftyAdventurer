@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class LevelGrid : MonoSingleton<LevelGrid>
 {
@@ -75,7 +73,7 @@ public class LevelGrid : MonoSingleton<LevelGrid>
         EnableTemporaryGridSystem();
     }
 
-    public Item TryTakeGridItemFromSpecialCell(SpecialGridCell specialGridCell) => specialGridCell.TakeGridItem();
+    // public Item TryTakeGridItemFromSpecialCell(SpecialGridCell specialGridCell) => specialGridCell.TakeGridItem();
 
     public SpecialGridCell GetSpecialGridCell(Vector2 worldPosition)
     {

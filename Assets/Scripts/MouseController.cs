@@ -113,7 +113,7 @@ namespace DefaultNamespace
             Item newHoverItem;
             if (possibleSpecialGridCell is not null)
             {
-                newHoverItem = possibleSpecialGridCell.Item;
+                newHoverItem = possibleSpecialGridCell.EquipmentSlot.Item;
             }
             else
             {
@@ -148,15 +148,7 @@ namespace DefaultNamespace
             var possibleSpecialGridCell = LevelGrid.Instance.GetSpecialGridCell(mousePosition);
             if (possibleSpecialGridCell is not null)
             {
-                if (SelectedItem == null)
-                {
-                    SelectedItem = possibleSpecialGridCell.TakeGridItem();
-                }
-                else
-                {
-                    SelectedItem = possibleSpecialGridCell.TryUseGridItem(SelectedItem);
-                }
-
+                SelectedItem = possibleSpecialGridCell.TryInteract(SelectedItem);
                 OnSelectedItemChanged?.Invoke(SelectedItem);
                 return;
             }

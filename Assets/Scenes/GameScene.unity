@@ -1424,7 +1424,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51f43a81d1fd417eb958fe9120ef66b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _player: {fileID: 405959273484899886}
+  playerUnit: {fileID: 405959273484899886}
   _nextStageButton: {fileID: 1329446751}
 --- !u!4 &223543250
 Transform:
@@ -1729,6 +1729,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 344252692}
   m_CullTransparentMesh: 0
+--- !u!1 &357330575
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 357330577}
+  - component: {fileID: 357330576}
+  m_Layer: 0
+  m_Name: PlayerUnitsController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &357330576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 357330575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3324ceee504b2b9b981ff8b5a986c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _playerUnits:
+  - {fileID: 405959273484899886}
+--- !u!4 &357330577
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 357330575}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1136.6222, y: 617.69354, z: 2.5078523}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &383588151
 GameObject:
   m_ObjectHideFlags: 0
@@ -2033,7 +2079,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 596f308a42873704c95fe52761418073, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _player: {fileID: 405959273484899886}
+  playerUnit: {fileID: 405959273484899886}
   _healthText: {fileID: 31506152}
   _AttackText: {fileID: 2091192741}
   _magicAttackText: {fileID: 132936923}
@@ -5426,6 +5472,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 754f6285c9249c84997e51aa89aa94ea, type: 2}
   _inventoryGridSystemVisual: {fileID: 484294599}
   _temporaryGridSystemVisual: {fileID: 680986843}
+  _equipmentDrawer: {fileID: 1705143783}
   _helmetGridCell: {fileID: 1638809824}
   _armorGridCell: {fileID: 1648946088}
   _mainWeaponGridCell: {fileID: 1033407783}
@@ -6515,8 +6562,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1705143782}
+  - component: {fileID: 1705143783}
   m_Layer: 5
-  m_Name: SpecialGridCells
+  m_Name: EquipmentDrawer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6547,6 +6595,25 @@ RectTransform:
   m_AnchoredPosition: {x: 792, y: 216}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1705143783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1705143781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9df25afd90274b3bbfc833144a766567, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _playerUnitsController: {fileID: 357330576}
+  _helmet: {fileID: 1638809824}
+  _armor: {fileID: 1648946088}
+  _boots: {fileID: 11919659}
+  _weapon: {fileID: 1033407783}
+  _accessory1: {fileID: 36625850}
+  _accessory2: {fileID: 506552268}
 --- !u!1 &1713243087
 GameObject:
   m_ObjectHideFlags: 0
@@ -8022,3 +8089,4 @@ SceneRoots:
   - {fileID: 685713188}
   - {fileID: 1637335373}
   - {fileID: 120994989}
+  - {fileID: 357330577}

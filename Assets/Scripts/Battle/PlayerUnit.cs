@@ -1,42 +1,55 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DefaultNamespace.Battle;
 using UnityEngine;
 
-[RequireComponent(typeof(PlayerCharacteristics))]
-public class Player : Unit
+public class PlayerUnit : Unit
 {
     private List<Enemy> _enemies;
     private float _interactionRange = 1.5f;
     private float _closeRange = 0.1f;
+    private Equipment _equipment;
+    public Equipment Equipment => _equipment;
     public event Action OnStageStartTriggered;
-    // public static Player Instance;
 
-    // private void Awake()
-    // {
-    //     if (Instance is not null)
-    //     {
-    //         Destroy(gameObject);
-    //         return;
-    //     }
-    //
-    //     Instance = this;
-    //     OnAwake();
-    // }
+    protected override void Awake()
+    {
+        base.Awake();
+        Init();
+    }
+
+    public void Init()
+    {
+        _equipment = new Equipment();
+    }
 
 
     private void OnEnable()
     {
         GameManager.Instance.OnStageChanged += GameManager_OnStageChanged;
         GameManager.Instance.OnStageStarted += GameManager_OnStageStarted;
-        LevelGrid.Instance.MainWeaponGridCell.OnItemUpdated += MainWeaponGridCell_OnItemUpdated;
+        foreach (var equipmentSlot in _equipment.EquipmentSlots)
+        {
+            equipmentSlot.OnItemChanged+= EquipmentSlot_OnItemChanged;
+        }
     }
 
-    private void MainWeaponGridCell_OnItemUpdated()
+    private void EquipmentSlot_OnItemChanged(EquipmentSlot equipmentSlot, Item oldItem, Item newItem)
     {
-        var item = LevelGrid.Instance.MainWeaponGridCell.Item;
-        if (item is null) _attackable.ChangeWeaponType(WeaponType.Fist);
-        else _attackable.ChangeWeaponType(LevelGrid.Instance.MainWeaponGridCell.Item.ItemData.WeaponType);
+        if (equipmentSlot.EquipmentType is not EquipmentType.MainWeapon)
+        {
+            return;
+        }
+
+        if (newItem is null)
+        {
+            _attackable.ChangeWeaponType(WeaponType.Fist);
+        }
+        else
+        {
+            _attackable.ChangeWeaponType(newItem.ItemData.WeaponType);
+        }
     }
 
     private void GameManager_OnStageChanged()
