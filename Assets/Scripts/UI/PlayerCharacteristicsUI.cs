@@ -1,9 +1,9 @@
+using DefaultNamespace;
 using TMPro;
 using UnityEngine;
 
 public class PlayerCharacteristicsUI : MonoBehaviour
 {
-    [SerializeField] private PlayerUnit playerUnit;
     [SerializeField] private TextMeshProUGUI _healthText;
     [SerializeField] private TextMeshProUGUI _AttackText;
     [SerializeField] private TextMeshProUGUI _magicAttackText;
@@ -12,22 +12,45 @@ public class PlayerCharacteristicsUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _attackSpeedText;
     [SerializeField] private TextMeshProUGUI _speedText;
     [SerializeField] private TextMeshProUGUI _attackRangeText;
+    public PlayerUnit CurrentUnit => PlayerUnitsController.Instance.CurrentUnit;
 
     private void OnEnable()
     {
-        playerUnit.Characteristics.OnChanged += PlayerCharacteristics_OnChanged;
-        playerUnit.Characteristics.OnHealthChanged += PlayerHealthable_OnHealthChanged;
+        PlayerUnitsController.Instance.OnCurrentUnitChanged += OnCurrentUnitChanged;
+        if (CurrentUnit is not null)
+        {
+            CurrentUnit.Characteristics.OnChanged += PlayerCharacteristics_OnChanged;
+            CurrentUnit.Characteristics.OnHealthChanged +=
+                PlayerHealthable_OnHealthChanged;
+        }
+    }
+
+    private void OnDisable()
+    {
+        PlayerUnitsController.Instance.OnCurrentUnitChanged -= OnCurrentUnitChanged;
+    }
+
+    private void OnCurrentUnitChanged(PlayerUnit oldUnit, PlayerUnit newUnit)
+    {
+        if (oldUnit is not null)
+        {
+            oldUnit.Characteristics.OnChanged -= PlayerCharacteristics_OnChanged;
+            oldUnit.Characteristics.OnHealthChanged -= PlayerHealthable_OnHealthChanged;
+        }
+
+        newUnit.Characteristics.OnChanged += PlayerCharacteristics_OnChanged;
+        newUnit.Characteristics.OnHealthChanged += PlayerHealthable_OnHealthChanged;
     }
 
     private void PlayerCharacteristics_OnChanged()
     {
-        _AttackText.text = $"ATK: {playerUnit.Characteristics.Attack}";
-        _magicAttackText.text = $"MATK: {playerUnit.Characteristics.MagicAttack}";
-        _defenseText.text = $"DEF: {playerUnit.Characteristics.Defense}";
-        _magicDefenseText.text = $"MDEF: {playerUnit.Characteristics.MagicDefense}";
-        _attackSpeedText.text = $"ATKSPD: {playerUnit.Characteristics.AttackSpeed}";
-        _speedText.text = $"SPD: {playerUnit.Characteristics.Speed}";
-        _attackRangeText.text = $"RNG: {playerUnit.Characteristics.AttackRange}";
+        _AttackText.text = $"ATK: {CurrentUnit.Characteristics.Attack}";
+        _magicAttackText.text = $"MATK: {CurrentUnit.Characteristics.MagicAttack}";
+        _defenseText.text = $"DEF: {CurrentUnit.Characteristics.Defense}";
+        _magicDefenseText.text = $"MDEF: {CurrentUnit.Characteristics.MagicDefense}";
+        _attackSpeedText.text = $"ATKSPD: {CurrentUnit.Characteristics.AttackSpeed}";
+        _speedText.text = $"SPD: {CurrentUnit.Characteristics.Speed}";
+        _attackRangeText.text = $"RNG: {CurrentUnit.Characteristics.AttackRange}";
     }
 
     private void PlayerHealthable_OnHealthChanged(float health, float maxHealth)

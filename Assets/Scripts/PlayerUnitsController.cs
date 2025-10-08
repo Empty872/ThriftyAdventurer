@@ -8,6 +8,7 @@ namespace DefaultNamespace
     {
         [SerializeField] private List<PlayerUnit> _playerUnits;
         private PlayerUnit _currentUnit;
+        public List<PlayerUnit> PlayerUnits => _playerUnits;
         public PlayerUnit CurrentUnit
         {
             get => _currentUnit;

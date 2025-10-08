@@ -1,29 +1,48 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
-public class UnitMoveState : UnitState
+public abstract class UnitMoveState : UnitState
 {
-    private Transform _target;
-    private MovementMode _mode;
+    protected const float ROTATION_SPEED = 10f;
+    protected float _speed;
+    protected float _stopDistance;
+    protected Action _onReachTargetAction;
 
-    public UnitMoveState(Unit unit, Transform target, MovementMode mode)
-    {
-        _unit = unit;
-        _target = target;
-        _mode = mode;
-    }
 
     public override void Enter()
     {
         _unit.StartMove();
     }
 
-    public override void Update()
-    {
-        _unit.MoveToTarget(_target, _mode);
-    }
-
     public override void Exit()
     {
         _unit.EndMove();
+    }
+
+    protected UnitMoveState(Unit unit, float speed, float stopDistance, Action onReachTargetAction) : base(unit)
+    {
+        _speed = speed;
+        _stopDistance = stopDistance;
+        _onReachTargetAction = onReachTargetAction;
+    }
+
+    protected void MoveToTarget(Vector3 targetPoint)
+    {
+        var moveDirection = (targetPoint - _unit.transform.position).normalized;
+        if (Vector3.Distance(_unit.transform.position, targetPoint) > _stopDistance)
+        {
+            RotateToTarget(moveDirection);
+            _unit.transform.position += moveDirection * (_speed * Time.deltaTime);
+        }
+        else
+        {
+            _onReachTargetAction?.Invoke();
+        }
+    }
+
+    protected void RotateToTarget(Vector3 moveDirection)
+    {
+        _unit.transform.forward =
+            Vector3.Slerp(_unit.transform.forward, moveDirection, ROTATION_SPEED * Time.deltaTime);
     }
 }

@@ -8,11 +8,11 @@ public class StageIndexUI : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.Instance.OnStageStarted += GameManager_OnStageStarted;
+        GameController.Instance.OnStageStarted += GameManager_OnStageStarted;
     }
 
     private void GameManager_OnStageStarted()
     {
-        _text.text = GameManager.Instance.CurrentStageIndex.ToString();
+        _text.text = GameController.Instance.CurrentStageIndex.ToString();
     }
 }

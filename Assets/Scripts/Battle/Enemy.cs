@@ -1,4 +1,6 @@
 using System;
+using System.Linq;
+using DefaultNamespace;
 using UnityEngine;
 
 public class Enemy : Unit
@@ -17,7 +19,7 @@ public class Enemy : Unit
 
     private void Start()
     {
-        _attackable.ChangeWeaponType(_weaponType);
+        Attackable.ChangeWeaponType(_weaponType);
     }
 
     private void Healthable_OnDied()
@@ -35,6 +37,7 @@ public class Enemy : Unit
 
     public void Activate()
     {
-        _stateMachine.Initialize(new UnitMoveState(this, GameManager.Instance.PlayerUnit.transform, MovementMode.Attack));
+        var closestEnemy = GetClosestEnemy(PlayerUnitsController.Instance.PlayerUnits.Cast<Unit>().ToList());
+        StateMachine.Initialize(UnitDynamicMoveState.DefaultCreate(this, closestEnemy.transform));
     }
 }

@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -22,6 +21,8 @@ public class BattleStage : Stage
             enemy.Activate();
         }
     }
+
+    public override StageType GetStageType() => StageType.Battle;
 
     public void Initialize(int totalCost)
     {

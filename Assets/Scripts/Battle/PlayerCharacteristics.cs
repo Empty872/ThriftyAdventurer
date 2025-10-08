@@ -18,6 +18,13 @@ public class PlayerCharacteristics : Characteristics
             equipmentSlot.OnItemChanged += EquipmentSlot_OnItemChanged;
         }
     }
+    private void OnDisable()
+    {
+        foreach (var equipmentSlot in _playerUnit.Equipment.EquipmentSlots)
+        {
+            equipmentSlot.OnItemChanged -= EquipmentSlot_OnItemChanged;
+        }
+    }
 
     private void EquipmentSlot_OnItemChanged(EquipmentSlot equipmentSlot, Item oldItem, Item newItem)
     {

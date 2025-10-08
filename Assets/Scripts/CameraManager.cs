@@ -3,30 +3,25 @@ using UnityEngine;
 
 public class CameraManager : MonoBehaviour
 {
+    [SerializeField] private Group _group;
     [SerializeField] private CinemachineCamera _stageCamera;
     [SerializeField] private CinemachineCamera _playerCamera;
 
     private void OnEnable()
     {
-        GameManager.Instance.OnStageChanged += GameManager_OnStageChanged;
-        GameManager.Instance.PlayerUnit.OnStageStartTriggered += PlayerUnitOnStageStartTriggered;
+        GameController.Instance.OnStageChanged += GameManager_OnStageChanged;
+        _group.OnStageStartTriggered += Group_OnStageStartTriggered;
     }
 
-    private void PlayerUnitOnStageStartTriggered()
+    private void Group_OnStageStartTriggered()
     {
-        SetToStage(GameManager.Instance.CurrentStage);
+        SetToStage(GameController.Instance.CurrentStage);
         _playerCamera.gameObject.SetActive(false);
     }
-
-    // private void GameManager_OnStageStarted()
-    // {
-    //     _playerCamera.gameObject.SetActive(false);
-    // }
 
     private void GameManager_OnStageChanged()
     {
         _playerCamera.gameObject.SetActive(true);
-        // SetToStage(GameManager.Instance.CurrentStage);
     }
 
 

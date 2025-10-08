@@ -13,8 +13,8 @@ public class NextStageButtonUI : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.Instance.OnStageChanged += GameManager_OnStageChanged;
-        GameManager.Instance.OnStageCompleted += GameManager_OnStageCompleted;
+        GameController.Instance.OnStageChanged += GameManager_OnStageChanged;
+        GameController.Instance.OnStageCompleted += GameManager_OnStageCompleted;
     }
 
     private void GameManager_OnStageChanged()

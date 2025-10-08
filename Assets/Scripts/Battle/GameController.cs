@@ -2,17 +2,14 @@
 using System.Collections;
 using UnityEngine;
 
-public class GameManager : MonoSingleton<GameManager>
+public class GameController : MonoSingleton<GameController>
 {
-    // [SerializeField] private List<Stage> _stages;
-    [SerializeField] private PlayerUnit playerUnit;
-    public PlayerUnit PlayerUnit => playerUnit;
     [SerializeField] private NextStageButtonUI _nextStageButton;
+    [SerializeField] private Group _group;
     private Vector3 _stageOffset = new(0, 0, 35f);
     public int CurrentStageIndex { get; private set; }
     private float _startStageDelay = 1f;
     public Stage CurrentStage { get; private set; }
-    // public Stage _сurrentStage => _stages[CurrentStageIndex];
     public event Action OnStageChanged;
     public event Action OnStageStarted;
     public event Action OnStageCompleted;
@@ -25,11 +22,11 @@ public class GameManager : MonoSingleton<GameManager>
 
     private void OnEnable()
     {
-        PlayerUnit.OnStageStartTriggered += PlayerUnitOnStageStartTriggered;
+        _group.OnStageStartTriggered+= Group_OnStageStartTriggered;
         _nextStageButton.Button.onClick.AddListener(MoveToNextStage);
     }
 
-    private void PlayerUnitOnStageStartTriggered()
+    private void Group_OnStageStartTriggered()
     {
         StartCoroutine(StartStageDelayed());
     }
@@ -38,7 +35,7 @@ public class GameManager : MonoSingleton<GameManager>
     private void MoveToFirstStage()
     {
         CurrentStageIndex++;
-        CurrentStage = StageFactory.Instance.CreateRandomStage(PlayerUnit.transform.position + _stageOffset);
+        CurrentStage = StageFactory.Instance.CreateRandomStage(_group.GroupPoint.transform.position + _stageOffset);
         CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
         OnStageChanged?.Invoke();
     }
@@ -51,12 +48,6 @@ public class GameManager : MonoSingleton<GameManager>
         CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
         OnStageChanged?.Invoke();
     }
-
-    // private void StartStage()
-    // {
-    //     CurrentStage.StartStage();
-    //     OnStageStarted?.Invoke();
-    // }
     private IEnumerator StartStageDelayed()
     {
         yield return new WaitForSeconds(_startStageDelay);

@@ -1,8 +1,7 @@
 ﻿
 public class UnitIdleState : UnitState
 {
-    public UnitIdleState(Unit unit)
+    public UnitIdleState(Unit unit) : base(unit)
     {
-        _unit = unit;
     }
 }

@@ -17,11 +17,6 @@ public class StageFactory : MonoSingleton<StageFactory>
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-    }
-
     public Stage Create(StageType stageType, Vector3 stagePosition)
     {
         var stagePrefab = _stagePrefabs[stageType];
@@ -29,7 +24,7 @@ public class StageFactory : MonoSingleton<StageFactory>
         switch (stage)
         {
             case BattleStage battleStage:
-                battleStage.Initialize(GameManager.Instance.CurrentStageIndex);
+                battleStage.Initialize(GameController.Instance.CurrentStageIndex);
                 break;
             case TreasureStage treasureStage:
                 treasureStage.InitializeRandom();
