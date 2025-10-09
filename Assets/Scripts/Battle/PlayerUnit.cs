@@ -54,4 +54,19 @@ public class PlayerUnit : Unit
     {
         StateMachine.ChangeState(StateMachine.UnitIdleState);
     }
+
+    public override Unit GetClosestEnemy()
+    {
+        var currentStage = GameController.Instance.CurrentStage;
+        switch (currentStage.GetStageType())
+        {
+            case StageType.Battle:
+                var enemies = ((BattleStage)currentStage).Enemies.Cast<Unit>().ToList();
+                return GetClosestEnemy(enemies);
+            case StageType.Treasure:
+                return null;
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
+    }
 }

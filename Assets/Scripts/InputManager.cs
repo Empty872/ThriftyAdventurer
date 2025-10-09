@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 public class InputManager : MonoSingleton<InputManager>
 {
@@ -23,4 +20,14 @@ public class InputManager : MonoSingleton<InputManager>
 
     public InputAction Click => _inputSystem.UI.Click;
     public InputAction RightClick => _inputSystem.UI.RightClick;
+
+    public bool IsLeftMouseButtonDownThisFrame()
+    {
+        return _inputSystem.UI.Click.WasPerformedThisFrame();
+    }
+
+    public bool IsRightMouseButtonDownThisFrame()
+    {
+        return _inputSystem.UI.RightClick.WasPerformedThisFrame();
+    }
 }

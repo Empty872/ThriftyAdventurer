@@ -1,0 +1,18 @@
+using DefaultNamespace;
+using UnityEngine;
+
+public class UnitSelectedVisual : MonoBehaviour
+{
+    [SerializeField] private Unit _unit;
+
+    private void Start()
+    {
+        PlayerUnitsController.Instance.OnCurrentUnitChanged += OnCurrentUnitChanged;
+        gameObject.SetActive(_unit == PlayerUnitsController.Instance.CurrentUnit);
+    }
+
+    private void OnCurrentUnitChanged(PlayerUnit ondUnit, PlayerUnit newUnit)
+    {
+        gameObject.SetActive(newUnit == _unit);
+    }
+}

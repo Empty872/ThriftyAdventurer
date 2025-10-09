@@ -1,24 +1,22 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using AYellowpaper.SerializedCollections;
 using DefaultNamespace.Battle;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class Group : MonoBehaviour
 {
     [SerializeField] private Transform _groupPoint;
     [SerializeField] private List<PlayerUnit> _playerUnits;
     [SerializeField] private PlayerUnit _mainPlayerUnit;
-    [SerializeField] private List<Transform> _unitPoints;
-    [SerializeField] private SerializedDictionary<PlayerUnit, Transform> _unitsToPoints;
+    [SerializeField] private List<GroupSlot> _groupSlots;
+    [SerializeField] private SerializedDictionary<PlayerUnit, GroupSlot> _unitsToGroupSlots;
     private float _interactionRange = 1.5f;
     private float _closeRange = 0.1f;
     private GroupStateMachine _stateMachine;
     public Transform GroupPoint => _groupPoint;
     public List<PlayerUnit> PlayerUnits => _playerUnits;
-    public SerializedDictionary<PlayerUnit, Transform> UnitsToPoints => _unitsToPoints;
+    public SerializedDictionary<PlayerUnit, GroupSlot> UnitsToGroupSlots => _unitsToGroupSlots;
     public event Action OnStageStartTriggered;
 
     private void Awake()

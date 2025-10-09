@@ -1,7 +1,4 @@
-﻿using System.Linq;
-using UnityEngine;
-
-namespace DefaultNamespace.Battle
+﻿namespace DefaultNamespace.Battle
 {
     public class FightingGroupState : GroupState
     {
@@ -21,25 +18,7 @@ namespace DefaultNamespace.Battle
                     continue;
                 }
 
-                var closestEnemy = playerUnit.GetClosestEnemy(_stage.Enemies.Cast<Unit>().ToList());
-                if (Vector3.Distance(playerUnit.transform.position, closestEnemy.transform.position) >
-                    playerUnit.Characteristics.AttackRange)
-                {
-                    playerUnit.StateMachine.ChangeState(
-                        UnitDynamicMoveState.DefaultCreate(playerUnit, closestEnemy.transform));
-                }
-                else
-                {
-                    playerUnit.StateMachine.ChangeState(UnitAttackState.DefaultCreate(playerUnit, closestEnemy.Healthable));
-                }
-            }
-        }
-
-        public override void Exit()
-        {
-            foreach (var playerUnit in Group.PlayerUnits)
-            {
-                playerUnit.EndMove();
+                playerUnit.StateMachine.ChangeState(UnitClosestEnemyDynamicMoveState.DefaultCreate(playerUnit));
             }
         }
 

@@ -39,6 +39,7 @@ public class EquipmentSlotDrawer : MonoBehaviour
         }
 
         newUnit.Equipment.GetEquipmentSlot(_equipmentSlotType).OnItemChanged += OnItemChanged;
+        UpdateVisual(newUnit.Equipment.GetEquipmentSlot(_equipmentSlotType).Item);
     }
 
     private void OnItemChanged(EquipmentSlot equipmentSlot, Item oldItem, Item newItem)

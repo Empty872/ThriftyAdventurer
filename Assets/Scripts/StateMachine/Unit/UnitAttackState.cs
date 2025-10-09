@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Linq;
-using DefaultNamespace;
 using UnityEngine;
 
 public class UnitAttackState : UnitState
@@ -41,42 +39,26 @@ public class UnitAttackState : UnitState
 
     public static UnitAttackState DefaultCreate(Unit unit)
     {
-        // Action onEnemyDeathAction = GetStateAfterEnemyDeath;
-        var target = GetClosestEnemy(unit).Healthable;
+        var target = unit.GetClosestEnemy().Healthable;
         return DefaultCreate(unit, target);
     }
+
     public static UnitAttackState DefaultCreate(Unit unit, Healthable target)
     {
-        Action onEnemyDeathAction = GetStateAfterEnemyDeath;
+        Action onEnemyDeathAction = GetOnEnemyDeathAction;
         return new UnitAttackState(unit, target, onEnemyDeathAction);
 
-        void GetStateAfterEnemyDeath()
+        void GetOnEnemyDeathAction()
         {
-            var enemies = ((BattleStage)GameController.Instance.CurrentStage).Enemies.Count;
-            if (enemies == 0)
+            var closestEnemy = unit.GetClosestEnemy();
+            if (closestEnemy is null)
             {
                 unit.StateMachine.ChangeState(unit.StateMachine.UnitIdleState);
             }
             else
             {
-                unit.StateMachine.ChangeState(UnitDynamicMoveState.DefaultCreate(unit, GetClosestEnemy(unit).transform));
+                unit.StateMachine.ChangeState(UnitClosestEnemyDynamicMoveState.DefaultCreate(unit));
             }
         }
-    }
-    private static Unit GetClosestEnemy(Unit unit)
-    {
-        var type = unit.GetType();
-        if (type == typeof(PlayerUnit))
-        {
-            return unit.GetClosestEnemy(
-                ((BattleStage)(GameController.Instance.CurrentStage)).Enemies.Cast<Unit>().ToList());
-        }
-
-        if (type == typeof(Enemy))
-        {
-            return unit.GetClosestEnemy(PlayerUnitsController.Instance.PlayerUnits.Cast<Unit>().ToList());
-        }
-
-        throw new Exception($"There is no logic for {type}");
     }
 }

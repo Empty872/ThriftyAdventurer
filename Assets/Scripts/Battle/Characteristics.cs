@@ -70,7 +70,7 @@ public class Characteristics : MonoBehaviour
         MaxHealth = _baseMaxHealth;
         AttackRange = _baseAttackRange;
         var modifier = MaxHealth / oldMaxHealth;
-        Health *= modifier;
+        _health *= modifier;
         InvokeOnChanged();
     }
 

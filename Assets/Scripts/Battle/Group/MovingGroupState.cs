@@ -21,17 +21,17 @@ namespace DefaultNamespace.Battle
             }
 
             var groupDistanceToTarget = _targetTransform.position - Group.GroupPoint.position;
-            foreach (var tuple in Group.UnitsToPoints)
+            foreach (var tuple in Group.UnitsToGroupSlots)
             {
                 tuple.Key.StateMachine.ChangeState(new UnitStaticMoveState(tuple.Key,
-                    tuple.Value.position + groupDistanceToTarget, _speed, STOP_DISTANCE,
+                    tuple.Value.transform.position + groupDistanceToTarget, _speed, STOP_DISTANCE,
                     () => tuple.Key.StateMachine.ChangeState(tuple.Key.StateMachine.UnitIdleState)));
-                _unitsTargetTransform.Add(tuple.Key, tuple.Value.position + groupDistanceToTarget);
+                _unitsTargetTransform.Add(tuple.Key, tuple.Value.transform.position + groupDistanceToTarget);
             }
         }
 
 
-        public override void Update()
+        public override void Update() 
         {
             var groupPosition = Group.GroupPoint.position;
             var targetPosition = _targetTransform.position;

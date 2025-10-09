@@ -6,7 +6,10 @@ namespace DefaultNamespace
 {
     public class PlayerUnitsController : MonoSingleton<PlayerUnitsController>
     {
+        [SerializeField] private Group _group;
         [SerializeField] private List<PlayerUnit> _playerUnits;
+        [SerializeField] private LayerMask _unitLayerMask;
+
         private PlayerUnit _currentUnit;
         public List<PlayerUnit> PlayerUnits => _playerUnits;
         public PlayerUnit CurrentUnit
@@ -31,6 +34,40 @@ namespace DefaultNamespace
             }
 
             CurrentUnit = _playerUnits[0];
+        }
+
+        private void Update()
+        {
+            TrySelectUnit();
+        }
+
+        private void TrySelectUnit()
+        {
+            if (!InputManager.Instance.IsLeftMouseButtonDownThisFrame())
+            {
+                return;
+            }
+
+
+            var ray = CameraManager.Instance.MainCamera.ScreenPointToRay(InputManager.Instance
+                .GetMouseScreenPosition());
+
+            if (!Physics.Raycast(ray, out RaycastHit raycastHit, float.MaxValue, _unitLayerMask))
+            {
+                return;
+            }
+
+            if (!raycastHit.transform.TryGetComponent(out PlayerUnit unit))
+            {
+                return;
+            }
+
+            if (CurrentUnit == unit)
+            {
+                return;
+            }
+
+            CurrentUnit = unit;
         }
     }
 }

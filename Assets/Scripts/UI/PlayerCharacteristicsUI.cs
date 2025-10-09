@@ -38,12 +38,25 @@ public class PlayerCharacteristicsUI : MonoBehaviour
             oldUnit.Characteristics.OnHealthChanged -= PlayerHealthable_OnHealthChanged;
         }
 
+        UpdateCharacteristics();
         newUnit.Characteristics.OnChanged += PlayerCharacteristics_OnChanged;
         newUnit.Characteristics.OnHealthChanged += PlayerHealthable_OnHealthChanged;
     }
 
     private void PlayerCharacteristics_OnChanged()
     {
+        UpdateCharacteristics();
+    }
+
+    private void PlayerHealthable_OnHealthChanged(float health, float maxHealth)
+    {
+        _healthText.text = $"HP: {(int)health}/{maxHealth}";
+    }
+
+    private void UpdateCharacteristics()
+    {
+        _healthText.text = $"HP: {(int)CurrentUnit.Characteristics.Health}/{CurrentUnit.Characteristics.MaxHealth}";
+        _AttackText.text = $"ATK: {CurrentUnit.Characteristics.Attack}";
         _AttackText.text = $"ATK: {CurrentUnit.Characteristics.Attack}";
         _magicAttackText.text = $"MATK: {CurrentUnit.Characteristics.MagicAttack}";
         _defenseText.text = $"DEF: {CurrentUnit.Characteristics.Defense}";
@@ -51,10 +64,5 @@ public class PlayerCharacteristicsUI : MonoBehaviour
         _attackSpeedText.text = $"ATKSPD: {CurrentUnit.Characteristics.AttackSpeed}";
         _speedText.text = $"SPD: {CurrentUnit.Characteristics.Speed}";
         _attackRangeText.text = $"RNG: {CurrentUnit.Characteristics.AttackRange}";
-    }
-
-    private void PlayerHealthable_OnHealthChanged(float health, float maxHealth)
-    {
-        _healthText.text = $"HP: {(int)health}/{maxHealth}";
     }
 }

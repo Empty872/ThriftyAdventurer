@@ -35,9 +35,14 @@ public class Enemy : Unit
         Debug.Log("You have been defeated");
     }
 
+    public override Unit GetClosestEnemy()
+    {
+        return GetClosestEnemy(PlayerUnitsController.Instance.PlayerUnits.Where(unit => unit != null).Cast<Unit>()
+            .ToList());
+    }
+
     public void Activate()
     {
-        var closestEnemy = GetClosestEnemy(PlayerUnitsController.Instance.PlayerUnits.Cast<Unit>().ToList());
-        StateMachine.Initialize(UnitDynamicMoveState.DefaultCreate(this, closestEnemy.transform));
+        StateMachine.Initialize(UnitClosestEnemyDynamicMoveState.DefaultCreate(this));
     }
 }

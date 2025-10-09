@@ -1,11 +1,13 @@
 using Unity.Cinemachine;
 using UnityEngine;
 
-public class CameraManager : MonoBehaviour
+public class CameraManager : MonoSingleton<CameraManager>
 {
     [SerializeField] private Group _group;
     [SerializeField] private CinemachineCamera _stageCamera;
     [SerializeField] private CinemachineCamera _playerCamera;
+    [SerializeField] private Camera _mainCamera;
+    public Camera MainCamera => _mainCamera;
 
     private void OnEnable()
     {

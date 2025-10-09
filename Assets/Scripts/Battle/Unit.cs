@@ -48,11 +48,12 @@ public abstract class Unit : MonoBehaviour
     }
 
     public abstract void ChangeBehaviorAfterKill();
+
     public Unit GetClosestEnemy(List<Unit> enemies)
     {
         if (enemies.Count == 0)
         {
-            throw new NullReferenceException($"There must be at least 1 enemy in {enemies}");
+            return null;
         }
 
         var closestEnemy = enemies.First();
@@ -69,4 +70,6 @@ public abstract class Unit : MonoBehaviour
 
         return closestEnemy;
     }
+
+    public abstract Unit GetClosestEnemy();
 }
