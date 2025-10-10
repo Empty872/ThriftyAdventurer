@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class Stage : MonoBehaviour
@@ -16,4 +15,5 @@ public abstract class Stage : MonoBehaviour
 
     public abstract void StartStage();
     public abstract StageType GetStageType();
+    public abstract void Initialize();
 }

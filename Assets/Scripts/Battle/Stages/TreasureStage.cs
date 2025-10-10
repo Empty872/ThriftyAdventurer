@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.Serialization;
+﻿using UnityEngine;
 
 public class TreasureStage : Stage
 {
@@ -10,11 +7,17 @@ public class TreasureStage : Stage
     [SerializeField] private ChestVisual _chestVisual;
     public Transform UnitLootPoint => _unitLootPoint;
     public Chest Chest => _chest;
-    public override void StartStage() 
+
+    public override void StartStage()
     {
     }
 
     public override StageType GetStageType() => StageType.Treasure;
+
+    public override void Initialize()
+    {
+        InitializeRandom();
+    }
 
     public void InitializeRandom()
     {
@@ -22,6 +25,7 @@ public class TreasureStage : Stage
         _chest.Initialize(chestData);
         _chestVisual.Change(chestData.ChestType);
     }
+
     public void Loot()
     {
         var items = _chest.GetItems();

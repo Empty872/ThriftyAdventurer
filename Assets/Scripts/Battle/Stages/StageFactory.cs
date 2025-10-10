@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using AYellowpaper.SerializedCollections;
@@ -21,18 +20,7 @@ public class StageFactory : MonoSingleton<StageFactory>
     {
         var stagePrefab = _stagePrefabs[stageType];
         var stage = Instantiate(stagePrefab, stagePosition, Quaternion.identity);
-        switch (stage)
-        {
-            case BattleStage battleStage:
-                battleStage.Initialize(GameController.Instance.CurrentStageIndex);
-                break;
-            case TreasureStage treasureStage:
-                treasureStage.InitializeRandom();
-                break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(stageType), stageType, null);
-        }
-
+        stage.Initialize();
         return stage;
     }
 

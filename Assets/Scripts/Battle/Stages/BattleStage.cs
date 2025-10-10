@@ -24,6 +24,11 @@ public class BattleStage : Stage
 
     public override StageType GetStageType() => StageType.Battle;
 
+    public override void Initialize()
+    {
+        Initialize(GameController.Instance.CurrentStageIndex);
+    }
+
     public void Initialize(int totalCost)
     {
         var enemiesCosts = DataHolder.Instance.EnemiesCosts;
@@ -37,6 +42,6 @@ public class BattleStage : Stage
         }
     }
 
- 
+
     private Vector3 GetRandomPositionForEnemy() => _enemiesZone.bounds.GetRandomPoint();
 }

@@ -88,6 +88,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8366912601874782695, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
+      propertyPath: _unit
+      value: 
+      objectReference: {fileID: 8825922012224151485}
     m_RemovedComponents:
     - {fileID: 1127389480680916693, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
     - {fileID: 4431104854413105569, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}

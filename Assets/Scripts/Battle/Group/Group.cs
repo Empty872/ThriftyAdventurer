@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using AYellowpaper.SerializedCollections;
 using DefaultNamespace.Battle;
 using UnityEngine;
@@ -59,5 +60,18 @@ public class Group : MonoBehaviour
                     treasureStage.UnitLootPoint, treasureStage.Loot));
                 break;
         }
+    }
+
+    public bool CanAddNewUnit() => _groupSlots.Any(slot => slot.PlayerUnit is null);
+
+    public void AddUnit(PlayerUnit unit)
+    {
+        var emptySlot = _groupSlots.FirstOrDefault(slot => slot.PlayerUnit is null);
+        if (emptySlot is null)
+        {
+            throw new NullReferenceException("There is no empty slot");
+        }
+        _playerUnits.Add(unit);
+        emptySlot.PlayerUnit = unit;
     }
 }

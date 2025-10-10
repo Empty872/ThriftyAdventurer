@@ -7,11 +7,12 @@ namespace DefaultNamespace
     public class PlayerUnitsController : MonoSingleton<PlayerUnitsController>
     {
         [SerializeField] private Group _group;
-        [SerializeField] private List<PlayerUnit> _playerUnits;
+        // [SerializeField] private List<PlayerUnit> _playerUnits;
         [SerializeField] private LayerMask _unitLayerMask;
+        public Group Group => _group;
 
         private PlayerUnit _currentUnit;
-        public List<PlayerUnit> PlayerUnits => _playerUnits;
+        public List<PlayerUnit> PlayerUnits => Group.PlayerUnits;
         public PlayerUnit CurrentUnit
         {
             get => _currentUnit;
@@ -19,6 +20,7 @@ namespace DefaultNamespace
             {
                 var oldUnit = _currentUnit;
                 _currentUnit = value;
+                Debug.Log("Current Unit changed");
                 OnCurrentUnitChanged?.Invoke(oldUnit, _currentUnit);
             }
         }
@@ -28,12 +30,12 @@ namespace DefaultNamespace
         {
             base.Awake();
 
-            if (_playerUnits.Count == 0)
+            if (PlayerUnits.Count == 0)
             {
-                throw new Exception($"Place at least one player unit in {_playerUnits}");
+                throw new Exception($"Place at least one player unit in {PlayerUnits}");
             }
 
-            CurrentUnit = _playerUnits[0];
+            CurrentUnit = PlayerUnits[0];
         }
 
         private void Update()

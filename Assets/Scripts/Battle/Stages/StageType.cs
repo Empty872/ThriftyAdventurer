@@ -1,5 +1,6 @@
 ﻿public enum StageType
 {
     Battle,
-    Treasure
+    Treasure,
+    Mercenary
 }

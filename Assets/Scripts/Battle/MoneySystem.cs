@@ -2,15 +2,21 @@
 
 public class MoneySystem : MonoSingleton<MoneySystem>
 {
-    public int Money { get; private set; }
-    public event Action OnMoneyChanged;
-
-    public bool TryChangeMoney(int addedMoney)
+    private int _money;
+    public int Money
     {
-        var newMoney = Money + addedMoney;
-        if (newMoney < 0) return false;
-        Money = newMoney;
-        OnMoneyChanged?.Invoke();
-        return true;
+        get => _money;
+        set
+        {
+            if (value < 0)
+            {
+                throw new Exception(
+                    $"You have only {_money} money, but try to spend {_money - value}. Check count of money before spending");
+            }
+
+            _money = value;
+            OnMoneyChanged?.Invoke();
+        }
     }
+    public event Action OnMoneyChanged;
 }

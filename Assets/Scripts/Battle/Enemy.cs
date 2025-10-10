@@ -25,7 +25,7 @@ public class Enemy : Unit
     private void Healthable_OnDied()
     {
         var moneyForDeath = UnityEngine.Random.Range(_moneyForDeathMin, _moneyForDeathMax + 1);
-        MoneySystem.Instance.TryChangeMoney(moneyForDeath);
+        MoneySystem.Instance.Money += moneyForDeath;
         OnDied?.Invoke(this);
         OnAnyEnemyDied?.Invoke(this);
     }
