@@ -48,7 +48,7 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     {
         foreach (var item in _startItems)
         {
-            InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(item));
+            InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(item, 5));
         }
 
         InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem()));

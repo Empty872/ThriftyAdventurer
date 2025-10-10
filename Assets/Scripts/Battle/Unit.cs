@@ -18,7 +18,6 @@ public abstract class Unit : MonoBehaviour
 
     protected virtual void Awake()
     {
-        Debug.Log("Awake");
         StateMachine = new UnitStateMachine(this);
         StateMachine.Initialize(StateMachine.UnitIdleState);
         Healthable = GetComponent<Healthable>();
@@ -72,4 +71,11 @@ public abstract class Unit : MonoBehaviour
     }
 
     public abstract Unit GetClosestEnemy();
+    public abstract UnitType GetUnitType();
+}
+
+public enum UnitType
+{
+    Player,
+    Enemy
 }

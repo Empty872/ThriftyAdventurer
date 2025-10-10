@@ -61,9 +61,8 @@ public class UnitAnimator : MonoBehaviour
     {
         _animator.SetBool(IsCasting, false);
         if (healthable == null) return;
-        var spellTransform =
-            Instantiate(_spellProjectilePrefab, _staffPoint.transform.position, _staff.transform.rotation);
-        var spellProjectile = spellTransform.GetComponent<Projectile>();
+        var spellProjectile = GeneralObjectPool.Instance.GetProjectile(ProjectileType.Fireball);
+        spellProjectile.SetTransform(_arrow.transform);
         spellProjectile.Setup(healthable, onHitAffectAction);
     }
 
@@ -120,10 +119,10 @@ public class UnitAnimator : MonoBehaviour
     {
         _animator.SetBool(IsAiming, false);
         if (healthable == null) return;
-        var arrowTransform = Instantiate(_arrowProjectilePrefab, _arrow.transform.position, _arrow.transform.rotation);
+        var arrowProjectile = GeneralObjectPool.Instance.GetProjectile(ProjectileType.Arrow);
+        arrowProjectile.SetTransform(_arrow.transform);
         HideArrow();
-        var arrow = arrowTransform.GetComponent<Projectile>();
-        arrow.Setup(healthable, onHitAffectAction);
+        arrowProjectile.Setup(healthable, onHitAffectAction);
     }
 
     private void Attackable_OnBowAttackStarted()

@@ -1805,6 +1805,7 @@ GameObject:
   - component: {fileID: 8970116090327910148}
   - component: {fileID: 6752730248020692436}
   - component: {fileID: 1127389480680916693}
+  - component: {fileID: 4509423751466708148}
   m_Layer: 6
   m_Name: Unit
   m_TagString: Unit
@@ -1887,6 +1888,27 @@ MonoBehaviour:
   _baseSpeed: 4
   _baseMaxHealth: 100
   _baseAttackRange: 0.5
+--- !u!65 &4509423751466708148
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4458644474966688806}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.56487876, y: 1.925706, z: 0.54464054}
+  m_Center: {x: 0.0050590336, y: 0.8979748, z: -0.01517868}
 --- !u!1 &4492545269616988614
 GameObject:
   m_ObjectHideFlags: 0

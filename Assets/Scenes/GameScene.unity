@@ -6358,6 +6358,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _startItems:
   - {fileID: 11400000, guid: 754f6285c9249c84997e51aa89aa94ea, type: 2}
+  - {fileID: 11400000, guid: 754f6285c9249c84997e51aa89aa94ea, type: 2}
+  - {fileID: 11400000, guid: 754f6285c9249c84997e51aa89aa94ea, type: 2}
   _inventoryGridSystemVisual: {fileID: 484294599}
   _temporaryGridSystemVisual: {fileID: 680986843}
   _helmetGridCell: {fileID: 1638809824}
@@ -8514,6 +8516,52 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ed38538ded2303149b04bd9a15c6c093, type: 3}
+--- !u!1 &1978567539
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1978567541}
+  - component: {fileID: 1978567540}
+  m_Layer: 0
+  m_Name: GeneralObjectPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1978567540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1978567539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c91e17d6c31ca1b41826f3681b1e09ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _arrowPrefab: {fileID: 2073056471434252816, guid: d337ec9aeb91b584bba0880db73571c4, type: 3}
+  _fireballPrefab: {fileID: 4831764680597604747, guid: 6eec3647af070cc4b8056ed1d063c849, type: 3}
+--- !u!4 &1978567541
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1978567539}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.0050590336, y: 0.8979748, z: 103.54518}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2000931567
 GameObject:
   m_ObjectHideFlags: 0
@@ -9677,3 +9725,4 @@ SceneRoots:
   - {fileID: 120994989}
   - {fileID: 357330577}
   - {fileID: 778535622}
+  - {fileID: 1978567541}

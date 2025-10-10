@@ -20,7 +20,6 @@ namespace DefaultNamespace
             {
                 var oldUnit = _currentUnit;
                 _currentUnit = value;
-                Debug.Log("Current Unit changed");
                 OnCurrentUnitChanged?.Invoke(oldUnit, _currentUnit);
             }
         }

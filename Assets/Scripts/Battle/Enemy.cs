@@ -13,7 +13,6 @@ public class Enemy : Unit
 
     private void OnEnable()
     {
-        Debug.Log(Healthable);
         Healthable.OnDied += Healthable_OnDied;
     }
 
@@ -45,4 +44,6 @@ public class Enemy : Unit
     {
         StateMachine.Initialize(UnitClosestEnemyDynamicMoveState.DefaultCreate(this));
     }
+
+    public override UnitType GetUnitType() => UnitType.Enemy;
 }

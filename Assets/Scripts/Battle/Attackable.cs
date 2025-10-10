@@ -55,7 +55,10 @@ public class Attackable : MonoBehaviour
 
     private void UnitAnimator_OnSwordAnimationHitted()
     {
-        if (_currentTarget is null) return;
+        if (_currentTarget == null)
+        {
+            return;
+        }
         DealPhysicalDamage(_currentTarget);
     }
 
@@ -81,33 +84,24 @@ public class Attackable : MonoBehaviour
             return;
         }
 
-        StartAttack(healthable);
+        StartAttack();
     }
 
-    private void StartAttack(Healthable healthable)
+    private void StartAttack()
     {
         switch (_weaponType)
         {
             case WeaponType.Sword:
-                // StartCoroutine(DealDelayedDamage(healthable, _swordAttackDelay));
                 OnSwordAttackStarted?.Invoke();
-                _timeToAttack = _characteristics.AttackCooldown;
                 break;
             case WeaponType.Bow:
-                // StartCoroutine(PerformBowAttack(healthable));
                 OnBowAttackStarted?.Invoke();
-                _timeToAttack = _characteristics.AttackCooldown;
                 break;
             case WeaponType.Staff:
-                // StartCoroutine(PerformStaffAttack(healthable));
                 OnStaffAttackStarted?.Invoke();
-                _timeToAttack = _characteristics.AttackCooldown;
                 break;
             case WeaponType.Fist:
-                // StartCoroutine(DealDelayedDamage(healthable, _fistAttackDelay));
                 OnFistAttackStarted?.Invoke();
-                _timeToAttack = _characteristics.AttackCooldown;
-
                 break;
             case WeaponType.Null:
                 throw new Exception("Weapon type cannot be null");

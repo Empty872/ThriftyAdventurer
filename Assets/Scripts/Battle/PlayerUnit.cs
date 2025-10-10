@@ -69,4 +69,6 @@ public class PlayerUnit : Unit
                 throw new ArgumentOutOfRangeException();
         }
     }
+
+    public override UnitType GetUnitType() => UnitType.Player;
 }

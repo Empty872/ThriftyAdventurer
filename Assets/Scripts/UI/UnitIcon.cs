@@ -18,7 +18,6 @@ namespace DefaultNamespace.UI
         private void Start()
         {
             StartCoroutine(SetStartPosition());
-            Debug.Log(_startPosition);
             _image.enabled = false;
         }
 

@@ -48,8 +48,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _hitPoint: {fileID: 6494243828062500809}
+  _trailHolder: {fileID: 0}
   _trail: {fileID: 0}
   _hitVfxPrefab: {fileID: 3108613952624452008, guid: 9a218edacac2d264389c84c30c6fea85, type: 3}
+  _hitVfx: {fileID: 7909761641022677442, guid: 9a218edacac2d264389c84c30c6fea85, type: 3}
+  _projectileType: 1
   _speed: 15
 --- !u!1 &1682915368135762662
 GameObject:

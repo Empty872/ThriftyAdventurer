@@ -71,7 +71,9 @@ public class Group : MonoBehaviour
         {
             throw new NullReferenceException("There is no empty slot");
         }
+
         _playerUnits.Add(unit);
         emptySlot.PlayerUnit = unit;
+        unit.transform.SetParent(transform);
     }
 }
