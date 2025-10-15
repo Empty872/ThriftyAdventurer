@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using DefaultNamespace;
+using DefaultNamespace.Battle;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -13,13 +14,26 @@ public class DataHolder : MonoSingleton<DataHolder>
     [SerializeField] private CostEnemyContainer _costEnemyContainer;
     [SerializeField] private ChestChanceContainer _chestChanceContainer;
     [SerializeField] private StageChanceContainer _stageChanceContainer;
-    public List<int> EnemiesCosts => _costEnemyContainer.Keys.ToList();
+    public CostEnemyContainer CostEnemyContainer => _costEnemyContainer;
+
+
+    public List<int> GetEnemiesCosts(BiomeType biomeType)
+    {
+        return UniversalGet(_costEnemyContainer, biomeType).Keys.ToList();
+    }
+
     public Dictionary<StageType, int> BaseStageChances => _stageChanceContainer.Dictionary;
 
     public Color GetGridColor(GridCellState gridCellState) => UniversalGet(_gridColorDataContainer, gridCellState);
     public Color GetGridItemColor(int level) => UniversalGet(_itemColorDataContainer, level);
     public List<ItemData> GetItems(int level) => UniversalGet(_levelItemContainer, level);
-    public List<Enemy> GetEnemies(int cost) => UniversalGet(_costEnemyContainer, cost);
+
+    public List<Enemy> GetEnemies(BiomeType biomeType, int cost)
+    {
+        var dictionary = UniversalGet(_costEnemyContainer, biomeType);
+        return UniversalGet(dictionary, cost);
+    }
+
     public ChestData GetRandomChest() => _chestChanceContainer.GetRandomChest();
 
     private T UniversalGet<T, F>(IReadOnlyDictionary<F, T> dictionary, F key)

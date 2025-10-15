@@ -87,8 +87,11 @@ public class Projectile : MonoBehaviour
             _trailTransform.position = _trailHolder.position;
         }
 
-        _hitVfx.Clear();
-        _hitVfx.transform.parent = transform;
+        if (_hitVfx != null)
+        {
+            _hitVfx.Clear();
+            _hitVfx.transform.parent = transform;
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -135,7 +138,7 @@ public class Projectile : MonoBehaviour
         }
 
         _hitVfx.transform.parent = GeneralObjectPool.Instance.transform;
-        _hitVfx.transform.position = healthable.transform.position;
+        // _hitVfx.transform.position = healthable.transform.position;
         _hitVfx.Play();
         _onHitAffectAction.Invoke(healthable);
         GeneralObjectPool.Instance.ReleaseProjectileDelayedInvoke(this, TIME_TO_RELEASE);
@@ -145,7 +148,8 @@ public class Projectile : MonoBehaviour
 public enum ProjectileType
 {
     Arrow,
-    Fireball
+    Fireball,
+    Stone,
 }
 
 public enum AttackType

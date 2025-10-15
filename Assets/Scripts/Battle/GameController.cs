@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections;
+using System.Linq;
+using DefaultNamespace.Battle;
 using UnityEngine;
 
 public class GameController : MonoSingleton<GameController>
@@ -9,11 +11,17 @@ public class GameController : MonoSingleton<GameController>
     private Vector3 _stageOffset = new(0, 0, 35f);
     public int CurrentStageIndex { get; private set; }
     private float _startStageDelay = 1f;
+    public BiomeType BiomeType { get; private set; }
     public Stage CurrentStage { get; private set; }
     public event Action OnStageChanged;
     public event Action OnStageStarted;
     public event Action OnStageCompleted;
 
+
+    protected override void Awake()
+    {
+        BiomeType = DataHolder.Instance.CostEnemyContainer.Keys.ToList().GetRandomElement();
+    }
 
     private void Start()
     {
@@ -22,7 +30,7 @@ public class GameController : MonoSingleton<GameController>
 
     private void OnEnable()
     {
-        _group.OnStageStartTriggered+= Group_OnStageStartTriggered;
+        _group.OnStageStartTriggered += Group_OnStageStartTriggered;
         _nextStageButton.Button.onClick.AddListener(MoveToNextStage);
     }
 
@@ -48,6 +56,7 @@ public class GameController : MonoSingleton<GameController>
         CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
         OnStageChanged?.Invoke();
     }
+
     private IEnumerator StartStageDelayed()
     {
         yield return new WaitForSeconds(_startStageDelay);

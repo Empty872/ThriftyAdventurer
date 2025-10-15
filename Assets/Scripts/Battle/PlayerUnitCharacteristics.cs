@@ -1,0 +1,29 @@
+﻿using DefaultNamespace;
+public class PlayerUnitCharacteristics : UnitCharacteristics
+{
+    private PlayerUnit _playerUnit;
+
+    public void UpdateInfo(Item oldItem, Item newItem)
+    {
+        var oldMaxHealth = MaxHealth;
+
+        if (oldItem is not null)
+        {
+            _universalCharacteristicsStruct -= oldItem.Characteristics.CharacteristicsStruct;
+        }
+
+        if (newItem is not null)
+        {
+            _universalCharacteristicsStruct += newItem.Characteristics.CharacteristicsStruct;
+        }
+
+        var modifier = MaxHealth / oldMaxHealth;
+        Health *= modifier;
+        InvokeOnChanged();
+    }
+
+    public PlayerUnitCharacteristics(UniversalCharacteristicsStruct universalCharacteristicsStruct) : base(
+        universalCharacteristicsStruct)
+    {
+    }
+}

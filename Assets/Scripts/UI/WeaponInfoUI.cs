@@ -39,7 +39,7 @@ public class WeaponInfoUI : MonoBehaviour
         var isFirst = true;
         foreach (var levelCharacteristics in itemData.LevelCharacteristics)
         {
-            var characteristics = levelCharacteristics.Value;
+            var characteristics = levelCharacteristics.Value.CharacteristicsStruct;
             var needColor = levelCharacteristics.Key == item.Level;
             SetStringBuilder(ref healthText, characteristics.MaxHealth, isFirst, needColor, ref needShowHealthText);
             SetStringBuilder(ref attackText, characteristics.Attack, isFirst, needColor, ref needShowAttackText);

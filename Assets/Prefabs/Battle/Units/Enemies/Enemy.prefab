@@ -8,6 +8,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1569425715626191533, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
+      propertyPath: _unit
+      value: 
+      objectReference: {fileID: 8825922012224151485}
+    - target: {fileID: 2410313530521518746, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2413397580885798056, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -16,14 +24,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2617066908216482198, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
+      propertyPath: _unit
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2641819892764464039, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
+      propertyPath: _unit
+      value: 
+      objectReference: {fileID: 8825922012224151485}
     - target: {fileID: 2641819892764464039, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
       propertyPath: _filler
       value: 
       objectReference: {fileID: 2972537312176867203}
-    - target: {fileID: 2641819892764464039, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
-      propertyPath: _characterisctics
+    - target: {fileID: 2667332343023449831, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
+      propertyPath: _unit
       value: 
-      objectReference: {fileID: 8015213948926357235}
+      objectReference: {fileID: 8825922012224151485}
     - target: {fileID: 3483568705518310323, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -72,6 +88,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 5894086237464210719, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
+      propertyPath: _unit
+      value: 
+      objectReference: {fileID: 8825922012224151485}
+    - target: {fileID: 5997726292436302957, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
+      propertyPath: _unit
+      value: 
+      objectReference: {fileID: 8825922012224151485}
     - target: {fileID: 7496350311834750775, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
       propertyPath: _staff
       value: 
@@ -85,6 +109,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8825922012224151485}
     - target: {fileID: 7809187172214417230, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7914526262548786105, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
@@ -103,9 +131,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4458644474966688806, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
       insertIndex: 1
       addedObject: {fileID: 8825922012224151485}
-    - targetCorrespondingSourceObject: {fileID: 4458644474966688806, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
-      insertIndex: 3
-      addedObject: {fileID: 8015213948926357235}
   m_SourcePrefab: {fileID: 100100000, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}
 --- !u!1 &484825330083427831 stripped
 GameObject:
@@ -124,29 +149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 876a2919bee5489d8ba776ef42263d97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _weaponType: 1
-  _moneyForDeathMin: 1
-  _moneyForDeathMax: 3
---- !u!114 &8015213948926357235
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 484825330083427831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f47d5f9fd9f943bcba747d47c602bf6e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _baseAttack: 5
-  _baseMagicAttack: 5
-  _baseDefense: 5
-  _baseMagicDefense: 5
-  _baseAttackSpeed: 10
-  _baseSpeed: 1
-  _baseMaxHealth: 10
-  _baseAttackRange: 15
+  _enemyData: {fileID: 11400000, guid: 3085988fae57079489b3f0d46b98a5bc, type: 2}
 --- !u!1 &1762384562069624118 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2535250598636610791, guid: 879e03573d628ce4b9a6ecd3c23fefaf, type: 3}

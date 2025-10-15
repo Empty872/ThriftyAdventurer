@@ -19,6 +19,7 @@ public class PlayerCharacteristicsUI : MonoBehaviour
         PlayerUnitsController.Instance.OnCurrentUnitChanged += OnCurrentUnitChanged;
         if (CurrentUnit is not null)
         {
+            UpdateCharacteristics();
             CurrentUnit.Characteristics.OnChanged += PlayerCharacteristics_OnChanged;
             CurrentUnit.Characteristics.OnHealthChanged +=
                 PlayerHealthable_OnHealthChanged;
@@ -56,7 +57,6 @@ public class PlayerCharacteristicsUI : MonoBehaviour
     private void UpdateCharacteristics()
     {
         _healthText.text = $"HP: {(int)CurrentUnit.Characteristics.Health}/{CurrentUnit.Characteristics.MaxHealth}";
-        _AttackText.text = $"ATK: {CurrentUnit.Characteristics.Attack}";
         _AttackText.text = $"ATK: {CurrentUnit.Characteristics.Attack}";
         _magicAttackText.text = $"MATK: {CurrentUnit.Characteristics.MagicAttack}";
         _defenseText.text = $"DEF: {CurrentUnit.Characteristics.Defense}";

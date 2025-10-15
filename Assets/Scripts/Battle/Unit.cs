@@ -1,15 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using DefaultNamespace;
 using UnityEngine;
 
 [RequireComponent(typeof(Healthable))]
 [RequireComponent(typeof(Attackable))]
-[RequireComponent(typeof(Characteristics))]
 public abstract class Unit : MonoBehaviour
 {
     public UnitStateMachine StateMachine { get; private set; }
-    public Characteristics Characteristics { get; private set; }
+    public UnitCharacteristics Characteristics { get; private set; }
     public event Action OnStartMoving;
     public event Action OnEndMoving;
     private float _rotationSpeed = 10f;
@@ -22,7 +22,7 @@ public abstract class Unit : MonoBehaviour
         StateMachine.Initialize(StateMachine.UnitIdleState);
         Healthable = GetComponent<Healthable>();
         Attackable = GetComponent<Attackable>();
-        Characteristics = GetComponent<Characteristics>();
+        Characteristics = GetStartCharacteristics();
     }
 
     private void Update()
@@ -72,6 +72,7 @@ public abstract class Unit : MonoBehaviour
 
     public abstract Unit GetClosestEnemy();
     public abstract UnitType GetUnitType();
+    protected abstract UnitCharacteristics GetStartCharacteristics();
 }
 
 public enum UnitType

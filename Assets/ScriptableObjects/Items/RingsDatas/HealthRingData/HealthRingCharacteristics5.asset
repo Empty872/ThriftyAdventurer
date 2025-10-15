@@ -12,6 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9b39b83b9674914dafe573742f35f37, type: 3}
   m_Name: HealthRingCharacteristics5
   m_EditorClassIdentifier: 
+  characteristicsStruct:
+    _maxHealth: 45
+    _attack: 0
+    _magicAttack: 0
+    _defense: 0
+    _magicDefense: 0
+    _attackSpeed: 0
+    _speed: 0
+    _attackRange: 0
   _attack: 0
   _magicAttack: 0
   _defense: 0

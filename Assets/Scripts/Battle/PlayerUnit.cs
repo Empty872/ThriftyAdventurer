@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DefaultNamespace;
 using DefaultNamespace.Battle;
 using UnityEngine;
 
 public class PlayerUnit : Unit
 {
+    [SerializeField] private UniversalCharacteristicsStruct _startCharacteristicsStruct;
     private List<Enemy> _enemies;
     private float _interactionRange = 1.5f;
     private float _closeRange = 0.1f;
@@ -18,6 +20,10 @@ public class PlayerUnit : Unit
         _equipment = new Equipment();
     }
 
+    private void Start()
+    {
+        Attackable.ChangeWeaponType(WeaponType.Fist);
+    }
 
     private void OnEnable()
     {
@@ -27,8 +33,17 @@ public class PlayerUnit : Unit
         }
     }
 
+    private void OnDisable()
+    {
+        foreach (var equipmentSlot in _equipment.EquipmentSlots)
+        {
+            equipmentSlot.OnItemChanged -= EquipmentSlot_OnItemChanged;
+        }
+    }
+
     private void EquipmentSlot_OnItemChanged(EquipmentSlot equipmentSlot, Item oldItem, Item newItem)
     {
+        ((PlayerUnitCharacteristics)Characteristics).UpdateInfo(oldItem, newItem);
         if (equipmentSlot.EquipmentType is not EquipmentType.MainWeapon)
         {
             return;
@@ -71,4 +86,7 @@ public class PlayerUnit : Unit
     }
 
     public override UnitType GetUnitType() => UnitType.Player;
+
+    protected override UnitCharacteristics GetStartCharacteristics() =>
+        new PlayerUnitCharacteristics(_startCharacteristicsStruct);
 }

@@ -1,8 +1,11 @@
 ﻿public enum WeaponType
 {
-    Sword,
+    OneArmMelee,
     Bow,
     Staff,
     Fist,
-    Null
+    Throwing,
+    Stomping,
+    Null,
+    Unique
 }

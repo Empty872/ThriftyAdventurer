@@ -13,15 +13,20 @@ public class UnitAnimator : MonoBehaviour
     [SerializeField] private GameObject _arrow;
     [SerializeField] private GameObject _staff;
     [SerializeField] private GameObject _staffPoint;
+    [SerializeField] private GameObject _throwingPoint;
     private static readonly int IsAiming = Animator.StringToHash("IsAiming");
     private static readonly int IsCasting = Animator.StringToHash("IsCasting");
     private static readonly int IsWalking = Animator.StringToHash("IsWalking");
     private static readonly int SwordAttack = Animator.StringToHash("SwordAttack");
     private static readonly int FistAttack = Animator.StringToHash("FistAttack");
+    private static readonly int StompAttack = Animator.StringToHash("StompAttack");
+    private static readonly int ThrowingAttack = Animator.StringToHash("ThrowingAttack");
     public event Action OnBowAnimationEnded;
     public event Action OnSwordAnimationHitted;
+    public event Action OnStompAnimationHitted;
     public event Action OnFistAnimationHitted;
     public event Action OnSpellAnimationHitted;
+    public event Action OnThrowingAnimationHitted;
 
     private void OnEnable()
     {
@@ -35,7 +40,11 @@ public class UnitAnimator : MonoBehaviour
         _attackable.OnStaffAttackPerformed += Attackable_OnStaffAttackPerformed;
         _attackable.OnSwordAttackStarted += Attackable_OnSwordAttackStarted;
         _attackable.OnFistAttackStarted += Attackable_OnFistAttackStarted;
+        _attackable.OnStompAttackStarted += Attackable_StompAttackStarted;
+        _attackable.OnThrowingAttackStarted += Attackable_OnThrowingAttackStarted;
+        _attackable.OnThrowingAttackPerformed += Attackable_OnThrowingAttackPerformed;
     }
+
 
     private void OnDisable()
     {
@@ -49,12 +58,12 @@ public class UnitAnimator : MonoBehaviour
         _attackable.OnStaffAttackPerformed -= Attackable_OnStaffAttackPerformed;
         _attackable.OnSwordAttackStarted -= Attackable_OnSwordAttackStarted;
         _attackable.OnFistAttackStarted -= Attackable_OnFistAttackStarted;
+        _attackable.OnStompAttackStarted -= Attackable_StompAttackStarted;
+        _attackable.OnThrowingAttackStarted -= Attackable_OnThrowingAttackStarted;
+        _attackable.OnThrowingAttackPerformed -= Attackable_OnThrowingAttackPerformed;
     }
 
-    private void Start()
-    {
-        EquipNothing();
-    }
+   
 
 
     private void Attackable_OnStaffAttackPerformed(Healthable healthable, Action<Healthable> onHitAffectAction)
@@ -77,6 +86,24 @@ public class UnitAnimator : MonoBehaviour
         _animator.SetTrigger(FistAttack);
     }
 
+    private void Attackable_StompAttackStarted()
+    {
+        _animator.SetTrigger(StompAttack);
+    }
+
+    private void Attackable_OnThrowingAttackStarted()
+    {
+        _animator.SetTrigger(ThrowingAttack);
+    }
+
+    private void Attackable_OnThrowingAttackPerformed(Healthable healthable, Action<Healthable> onHitAffectAction)
+    {
+        if (healthable == null) return;
+        var spellProjectile = GeneralObjectPool.Instance.GetProjectile(ProjectileType.Stone);
+        spellProjectile.SetTransform(_throwingPoint.transform);
+        spellProjectile.Setup(healthable, onHitAffectAction);
+    }
+
     private void Attackable_OnSwordAttackStarted()
     {
         _animator.SetTrigger(SwordAttack);
@@ -84,10 +111,20 @@ public class UnitAnimator : MonoBehaviour
 
     private void Attackable_OnWeaponChanged(WeaponType weaponType)
     {
+        ChangeWeapon(weaponType);
+    }
+
+    private void ChangeWeapon(WeaponType weaponType)
+    {
+        if (weaponType is WeaponType.Unique)
+        {
+            return;
+        }
+
         EquipNothing();
         switch (weaponType)
         {
-            case WeaponType.Sword:
+            case WeaponType.OneArmMelee:
                 EquipSword();
                 break;
             case WeaponType.Bow:
@@ -100,6 +137,12 @@ public class UnitAnimator : MonoBehaviour
                 break;
             case WeaponType.Null:
                 throw new Exception("Weapon cannot be null");
+            case WeaponType.Throwing:
+                break;
+            case WeaponType.Stomping:
+                break;
+            case WeaponType.Unique:
+                break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(weaponType), weaponType, null);
         }
@@ -138,7 +181,6 @@ public class UnitAnimator : MonoBehaviour
 
     private void StartCastingSpell()
     {
-        // TODO
     }
 
     private void HideArrow()
@@ -146,7 +188,7 @@ public class UnitAnimator : MonoBehaviour
         _arrow.SetActive(false);
     }
 
-    private void EquipNothing()
+    public void EquipNothing()
     {
         _sword.SetActive(false);
         _bow.SetActive(false);
@@ -187,5 +229,15 @@ public class UnitAnimator : MonoBehaviour
     public void OnSpellAnimationHittedInvoke()
     {
         OnSpellAnimationHitted?.Invoke();
+    }
+
+    public void OnStompAnimationHittedInvoke()
+    {
+        OnStompAnimationHitted?.Invoke();
+    }
+
+    public void OnThrowingAnimationHittedInvoke()
+    {
+        OnThrowingAnimationHitted?.Invoke();
     }
 }

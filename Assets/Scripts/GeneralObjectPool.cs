@@ -1,24 +1,29 @@
-using System;
 using System.Collections;
+using System.Collections.Generic;
+using AYellowpaper.SerializedCollections;
 using UnityEngine;
 using UnityEngine.Pool;
 
 public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
 {
-    [SerializeField] private Projectile _arrowPrefab;
-    [SerializeField] private Projectile _fireballPrefab;
-    private ObjectPool<Projectile> _arrowObjectPool;
-    private ObjectPool<Projectile> _fireballObjectPool;
+    [SerializeField] private SerializedDictionary<ProjectileType, Projectile> _projetilePrefabs;
+    private Dictionary<ProjectileType, ObjectPool<Projectile>> _projetileObjectPools;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public Projectile GetProjectile(ProjectileType type)
     {
-        return type switch
+        if (!_projetileObjectPools.ContainsKey(type))
         {
-            ProjectileType.Arrow => _arrowObjectPool.Get(),
-            ProjectileType.Fireball => _fireballObjectPool.Get(),
-            _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
-        };
+            if (!_projetilePrefabs.TryGetValue(type, out var prefab))
+            {
+                throw new KeyNotFoundException($"Add prefab for {type} in {nameof(_projetilePrefabs)} dictionary");
+            }
+
+            _projetileObjectPools.Add(type, new ObjectPool<Projectile>(() => (Projectile)CreateObject(prefab),
+                OnGetObject, OnReleaseObject, OnDestroyObject));
+        }
+
+        return _projetileObjectPools[type].Get();
     }
 
     public void ReleaseProjectileDelayedInvoke(Projectile projectile, float time)
@@ -36,27 +41,13 @@ public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
 
     private void ReleaseProjectile(Projectile projectile)
     {
-        switch (projectile.ProjectileType)
-        {
-            case ProjectileType.Arrow:
-                _arrowObjectPool.Release(projectile);
-                break;
-            case ProjectileType.Fireball:
-                _fireballObjectPool.Release(projectile);
-                break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(projectile.ProjectileType), projectile.ProjectileType,
-                    null);
-        }
+        _projetileObjectPools[projectile.ProjectileType].Release(projectile);
     }
 
     protected override void Awake()
     {
         base.Awake();
-        _arrowObjectPool = new ObjectPool<Projectile>(() => (Projectile)CreateObject(_arrowPrefab),
-            OnGetObject, OnReleaseObject, OnDestroyObject);
-        _fireballObjectPool = new ObjectPool<Projectile>(() => (Projectile)CreateObject(_fireballPrefab),
-            OnGetObject, OnReleaseObject, OnDestroyObject);
+        _projetileObjectPools = new Dictionary<ProjectileType, ObjectPool<Projectile>>();
     }
 
     private MonoBehaviour CreateObject(MonoBehaviour prefab)

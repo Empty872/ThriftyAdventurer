@@ -5,9 +5,7 @@ using UnityEngine;
 
 public class Enemy : Unit
 {
-    [SerializeField] private WeaponType _weaponType;
-    [SerializeField] private int _moneyForDeathMin;
-    [SerializeField] private int _moneyForDeathMax;
+    [SerializeField] private EnemyData _enemyData;
     public event Action<Enemy> OnDied;
     public static event Action<Enemy> OnAnyEnemyDied;
 
@@ -18,12 +16,12 @@ public class Enemy : Unit
 
     private void Start()
     {
-        Attackable.ChangeWeaponType(_weaponType);
+        Attackable.ChangeWeaponType(_enemyData.WeaponType);
     }
 
     private void Healthable_OnDied()
     {
-        var moneyForDeath = UnityEngine.Random.Range(_moneyForDeathMin, _moneyForDeathMax + 1);
+        var moneyForDeath = UnityEngine.Random.Range(_enemyData.MinMoney, _enemyData.MaxMoney + 1);
         MoneySystem.Instance.Money += moneyForDeath;
         OnDied?.Invoke(this);
         OnAnyEnemyDied?.Invoke(this);
@@ -46,4 +44,6 @@ public class Enemy : Unit
     }
 
     public override UnitType GetUnitType() => UnitType.Enemy;
+
+    protected override UnitCharacteristics GetStartCharacteristics() => new(_enemyData.CharacteristicsStruct);
 }
