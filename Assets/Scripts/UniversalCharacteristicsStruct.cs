@@ -1,0 +1,83 @@
+﻿using System;
+using UnityEngine;
+
+namespace DefaultNamespace
+{
+    [Serializable]
+    public struct UniversalCharacteristicsStruct
+    {
+        [SerializeField] private float _maxHealth;
+        [SerializeField] private float _attack;
+        [SerializeField] private float _magicAttack;
+        [SerializeField] private float _defense;
+        [SerializeField] private float _magicDefense;
+        [SerializeField] private float _attackSpeed;
+        [SerializeField] private float _speed;
+        [SerializeField] private float _attackRange;
+
+
+        public float MaxHealth
+        {
+            get => _maxHealth;
+            set => _maxHealth = value;
+        }
+
+        public float Attack => _attack;
+        public float MagicAttack => _magicAttack;
+        public float Defense => _defense;
+        public float MagicDefense => _magicDefense;
+        public float AttackSpeed => _attackSpeed;
+        public float Speed => _speed;
+        public float AttackRange => _attackRange;
+
+
+        public static bool operator ==(UniversalCharacteristicsStruct a, UniversalCharacteristicsStruct b)
+        {
+            return Math.Abs(a.Attack - b.Attack) < 0.0001f &&
+                   Math.Abs(a.MagicAttack - b.MagicAttack) < 0.0001f &&
+                   Math.Abs(a.Defense - b.Defense) < 0.0001f &&
+                   Math.Abs(a.MagicDefense - b.MagicDefense) < 0.0001f &&
+                   Math.Abs(a.AttackSpeed - b.AttackSpeed) < 0.0001f &&
+                   Math.Abs(a.Speed - b.Speed) < 0.0001f &&
+                   Math.Abs(a.MaxHealth - b.MaxHealth) < 0.0001f &&
+                   Math.Abs(a.AttackRange - b.AttackRange) < 0.0001f;
+        }
+
+        public static bool operator !=(UniversalCharacteristicsStruct a, UniversalCharacteristicsStruct b)
+        {
+            return !(a == b);
+        }
+
+        public static UniversalCharacteristicsStruct operator +(UniversalCharacteristicsStruct a,
+            UniversalCharacteristicsStruct b)
+        {
+            return new UniversalCharacteristicsStruct
+            {
+                _attack = a._attack + b._attack,
+                _magicAttack = a._magicAttack + b._magicAttack,
+                _defense = a._defense + b._defense,
+                _magicDefense = a._magicDefense + b._magicDefense,
+                _attackSpeed = a._attackSpeed + b._attackSpeed,
+                _speed = a._speed + b._speed,
+                _maxHealth = a._maxHealth + b._maxHealth,
+                _attackRange = a._attackRange + b._attackRange,
+            };
+        }
+
+        public static UniversalCharacteristicsStruct operator -(UniversalCharacteristicsStruct a,
+            UniversalCharacteristicsStruct b)
+        {
+            return new UniversalCharacteristicsStruct
+            {
+                _attack = a._attack - b._attack,
+                _magicAttack = a._magicAttack - b._magicAttack,
+                _defense = a._defense - b._defense,
+                _magicDefense = a._magicDefense - b._magicDefense,
+                _attackSpeed = a._attackSpeed - b._attackSpeed,
+                _speed = a._speed - b._speed,
+                _maxHealth = a._maxHealth - b._maxHealth,
+                _attackRange = a._attackRange - b._attackRange,
+            };
+        }
+    }
+}
