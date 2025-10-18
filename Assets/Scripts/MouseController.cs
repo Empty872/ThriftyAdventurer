@@ -17,23 +17,35 @@ namespace DefaultNamespace
                 OnSelectedItemChanged?.Invoke(value);
             }
         }
-        public Item HoveredItem
-        {
-            get => _hoveredItem;
-            private set
-            {
-                if (_hoveredItem == value)
-                {
-                    return;
-                }
-
-                _hoveredItem = value;
-                OnHoveredItemChanged?.Invoke(value);
-            }
-        }
+        public Item HoveredItem { get; private set; }
+        // {
+        //     get => _hoveredItem;
+        //     private set
+        //     {
+        //         if (_hoveredItem == value)
+        //         {
+        //             return;
+        //         }
+        //
+        //         _hoveredItem = value;
+        //         OnHoveredItemChanged?.Invoke(value);
+        //     }
+        // }
         public Vector2 MousePosition { get; private set; }
         public event Action<Item> OnSelectedItemChanged;
-        public event Action<Item> OnHoveredItemChanged;
+        public event Action<OnHoveredItemChangedEventArgs> OnHoveredItemChanged;
+
+        public class OnHoveredItemChangedEventArgs : EventArgs
+        {
+            public Item Item { get; private set; }
+            public bool IsSpecialGridCell { get; private set; }
+
+            public OnHoveredItemChangedEventArgs(Item item, bool isSpecialGridCell)
+            {
+                Item = item;
+                IsSpecialGridCell = isSpecialGridCell;
+            }
+        }
 
         public void Start()
         {
@@ -99,7 +111,7 @@ namespace DefaultNamespace
                     toGridPosition = SelectedItem.GetStartGridPosition(),
                     itemData = SelectedItem.ItemData
                 });
-                OnSelectedItemChanged?.Invoke(SelectedItem);
+                // OnSelectedItemChanged?.Invoke(SelectedItem);
             }
 
             Hover(MousePosition);
@@ -136,7 +148,9 @@ namespace DefaultNamespace
             Item newHoverItem;
             if (possibleSpecialGridCell is not null)
             {
-                newHoverItem = possibleSpecialGridCell.EquipmentSlot.Item;
+                HoveredItem = possibleSpecialGridCell.EquipmentSlot.Item;
+                OnHoveredItemChanged.Invoke(new OnHoveredItemChangedEventArgs(HoveredItem, true));
+                return;
             }
             else
             {
@@ -160,6 +174,7 @@ namespace DefaultNamespace
             }
 
             HoveredItem = newHoverItem;
+            OnHoveredItemChanged?.Invoke(new OnHoveredItemChangedEventArgs(HoveredItem, false));
         }
 
         public void Interact(Vector2 mousePosition)
@@ -184,6 +199,16 @@ namespace DefaultNamespace
             {
                 if (gridSystem.TryUseGridItem(SelectedItem)) SelectedItem = null;
             }
+        }
+
+        public Item GetActiveItem()
+        {
+            if (SelectedItem is not null)
+            {
+                return SelectedItem;
+            }
+
+            return HoveredItem;
         }
     }
 }

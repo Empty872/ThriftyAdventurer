@@ -86,7 +86,6 @@ namespace DefaultNamespace.Battle
 
         private Item TryPlaceGridItem(Item item)
         {
-            Debug.Log($"{item.ItemData.EquipmentType}, {EquipmentType}");
             if (BlockedBy is not null || item.ItemData.EquipmentType != EquipmentType)
             {
                 return item;

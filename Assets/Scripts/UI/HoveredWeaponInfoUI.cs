@@ -7,8 +7,8 @@ public class HoveredWeaponInfoUI : WeaponInfoUI
         MouseController.Instance.OnHoveredItemChanged += MouseController_OnHoveredItemChanged;
     }
 
-    private void MouseController_OnHoveredItemChanged(Item item)
+    private void MouseController_OnHoveredItemChanged(MouseController.OnHoveredItemChangedEventArgs obj)
     {
-        SetInfo(item);
+        SetInfo(obj.Item);
     }
 }

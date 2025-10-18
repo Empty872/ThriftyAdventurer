@@ -69,5 +69,20 @@ namespace DefaultNamespace.Battle
                 _ => throw new ArgumentOutOfRangeException(nameof(slotType), slotType, null)
             };
         }
+
+        public static List<EquipmentSlotType> GetEquipmentSlotTypes(EquipmentType equipmentType)
+        {
+            return equipmentType switch
+            {
+                EquipmentType.Helmet => new List<EquipmentSlotType> { EquipmentSlotType.Helmet },
+                EquipmentType.Armor => new List<EquipmentSlotType> { EquipmentSlotType.Armor },
+                EquipmentType.Boots => new List<EquipmentSlotType> { EquipmentSlotType.Boots },
+                EquipmentType.MainWeapon => new List<EquipmentSlotType> { EquipmentSlotType.MainWeapon },
+                EquipmentType.SecondaryWeapon => new List<EquipmentSlotType> { EquipmentSlotType.SecondaryWeapon },
+                EquipmentType.Accessory => new List<EquipmentSlotType>
+                    { EquipmentSlotType.Accessory1, EquipmentSlotType.Accessory2 },
+                _ => throw new ArgumentOutOfRangeException(nameof(equipmentType), equipmentType, null)
+            };
+        }
     }
 }

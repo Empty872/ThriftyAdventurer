@@ -10,6 +10,7 @@ public class SelectedHoveredWeaponInfoUI : WeaponInfoUI
         MouseController.Instance.OnSelectedItemChanged += MouseController_OnSelectedItemChanged;
         MouseController.Instance.OnHoveredItemChanged += MouseController_OnHoveredItemChanged;
     }
+
     private void OnDisable()
     {
         MouseController.Instance.OnSelectedItemChanged -= MouseController_OnSelectedItemChanged;
@@ -27,13 +28,13 @@ public class SelectedHoveredWeaponInfoUI : WeaponInfoUI
         SetInfo(SelectedItem);
     }
 
-    private void MouseController_OnHoveredItemChanged(Item item)
+    private void MouseController_OnHoveredItemChanged(MouseController.OnHoveredItemChangedEventArgs obj)
     {
         if (SelectedItem is not null)
         {
             return;
         }
 
-        SetInfo(item);
+        SetInfo(obj.Item);
     }
 }

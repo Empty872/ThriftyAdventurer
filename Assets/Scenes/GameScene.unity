@@ -1608,7 +1608,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _healthText: {fileID: 527492031}
-  _AttackText: {fileID: 1209500163}
+  _attackText: {fileID: 1209500163}
   _magicAttackText: {fileID: 1493482106}
   _defenseText: {fileID: 1052689444}
   _magicDefenseText: {fileID: 1819764968}
