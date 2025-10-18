@@ -20,6 +20,7 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     [SerializeField] private SpecialGridCell _helmetGridCell;
     [SerializeField] private SpecialGridCell _armorGridCell;
     [SerializeField] private SpecialGridCell _mainWeaponGridCell;
+    [SerializeField] private SpecialGridCell _secondaryWeaponGridCell;
     [SerializeField] private SpecialGridCell _pantsGridCell;
     [SerializeField] private SpecialGridCell _firstAccessoryGridCell;
     [SerializeField] private SpecialGridCell _secondAccessoryGridCell;
@@ -28,8 +29,8 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     // public List<SpecialGridCell> SpecialGridCells => _specialGridCells;
     public List<SpecialGridCell> SpecialGridCells => new()
     {
-        _helmetGridCell, _armorGridCell, _mainWeaponGridCell, _pantsGridCell, _firstAccessoryGridCell,
-        _secondAccessoryGridCell
+        _helmetGridCell, _armorGridCell, _mainWeaponGridCell, _secondaryWeaponGridCell, _pantsGridCell,
+        _firstAccessoryGridCell, _secondAccessoryGridCell
     };
     // public GridItem gridItem1;
     // public GridItem gridItem2;

@@ -11,13 +11,25 @@ public class GroupSlot : MonoBehaviour
         get => _playerUnit;
         set
         {
+            if (_playerUnit is not null)
+            {
+                _playerUnit.Healthable.OnDied -= Unit_OnDied;
+            }
+
             _playerUnit = value;
             OnUnitChanged?.Invoke(_playerUnit);
             if (_playerUnit is not null)
             {
+                _playerUnit.Healthable.OnDied += Unit_OnDied;
                 _group.UnitsToGroupSlots[_playerUnit] = this;
             }
         }
     }
+
+    private void Unit_OnDied()
+    {
+        PlayerUnit = null;
+    }
+
     public event Action<PlayerUnit> OnUnitChanged;
 }

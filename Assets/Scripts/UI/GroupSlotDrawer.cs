@@ -41,7 +41,7 @@ namespace DefaultNamespace.UI
         private void GroupSlot_OnUnitChanged(PlayerUnit unit)
         {
             _icon.Visualize(unit);
-            _icon.enabled = _groupSlot.PlayerUnit is not null;
+            _icon.enabled = unit is not null;
             _selectedIndicator.SetActive(PlayerUnitsController.Instance.CurrentUnit == _groupSlot.PlayerUnit);
         }
 

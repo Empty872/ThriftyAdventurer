@@ -1,10 +1,13 @@
 ﻿using System;
+using UnityEngine;
 
 namespace DefaultNamespace.Battle
 {
     public class EquipmentSlot
     {
+        private Equipment _equipment;
         private Item _item;
+        private EquipmentSlot _blockedBy;
         public Item Item
         {
             get => _item;
@@ -15,23 +18,26 @@ namespace DefaultNamespace.Battle
                 OnItemChanged?.Invoke(this, oldItem, _item);
             }
         }
+        public EquipmentSlot BlockedBy
+        {
+            get => _blockedBy;
+            private set
+            {
+                _blockedBy = value;
+                OnBlocked?.Invoke(this, _blockedBy);
+            }
+        }
+
         public EquipmentType EquipmentType { get; private set; }
         public EquipmentSlotType EquipmentSlotType { get; private set; }
         public event Action<EquipmentSlot, Item, Item> OnItemChanged;
+        public event Action<EquipmentSlot, EquipmentSlot> OnBlocked;
 
-        public EquipmentSlot(EquipmentSlotType equipmentSlotType)
+        public EquipmentSlot(Equipment equipment, EquipmentSlotType equipmentSlotType)
         {
+            _equipment = equipment;
             EquipmentSlotType = equipmentSlotType;
-            EquipmentType = equipmentSlotType switch
-            {
-                EquipmentSlotType.Helmet => EquipmentType.Helmet,
-                EquipmentSlotType.Armor => EquipmentType.Armor,
-                EquipmentSlotType.Boots => EquipmentType.Boots,
-                EquipmentSlotType.MainWeapon => EquipmentType.MainWeapon,
-                EquipmentSlotType.Accessory1 => EquipmentType.Accessory,
-                EquipmentSlotType.Accessory2 => EquipmentType.Accessory,
-                _ => throw new ArgumentOutOfRangeException(nameof(equipmentSlotType), equipmentSlotType, null)
-            };
+            EquipmentType = Equipment.GetEquipmentType(equipmentSlotType);
         }
 
 
@@ -51,6 +57,7 @@ namespace DefaultNamespace.Battle
             {
                 return null;
             }
+
             var gridItem = Item;
             Item = null;
             gridItem.gameObject.SetActive(true);
@@ -59,41 +66,75 @@ namespace DefaultNamespace.Battle
 
         private Item TryUseItem(Item item)
         {
+            if (item.ItemData.EquipmentType != EquipmentType)
+            {
+                return item;
+            }
+
             if (Item is null)
             {
-                if (!TryPlaceGridItem(item)) return item;
+                return TryPlaceGridItem(item);
             }
-            else
+
+            if (!TryMergeGridItem(item))
             {
-                if (!TryMergeGridItem(item))
-                {
-                    return ChangeGridItem(item);
-                }
+                return TryPlaceGridItem(item);
             }
 
             return null;
         }
 
-        private bool TryPlaceGridItem(Item item)
+        private Item TryPlaceGridItem(Item item)
         {
-            if (item.ItemData.EquipmentType != EquipmentType)
+            Debug.Log($"{item.ItemData.EquipmentType}, {EquipmentType}");
+            if (BlockedBy is not null || item.ItemData.EquipmentType != EquipmentType)
             {
-                return false;
+                return item;
             }
-            Item = item;
-            item.gameObject.SetActive(false);
-            return true;
-        }
 
-        private bool TryMergeGridItem(Item item) =>Item.TryMerge(item);
-
-        private Item ChangeGridItem(Item item)
-        {
-            var placedGridItem = Item;
+            var oldItem = Item;
             Item = item;
             Item.gameObject.SetActive(false);
-            placedGridItem.gameObject.SetActive(true);
-            return placedGridItem;
+            if (oldItem is not null)
+            {
+                oldItem.gameObject.SetActive(true);
+            }
+
+            foreach (var slotType in item.ItemData.ExtraSlots)
+            {
+                _equipment.GetEquipmentSlot(slotType).Block(this);
+            }
+
+            return oldItem;
+        }
+
+        private bool TryMergeGridItem(Item item) => Item.TryMerge(item);
+
+        public void RemoveItemToInventory()
+        {
+            var item = TryTakeGridItem();
+            Debug.Log($"{item} must be removed");
+            if (item is not null)
+            {
+                LevelGrid.Instance.InventoryGridSystem.SpawnGridItem(item);
+            }
+        }
+
+        public void Block(EquipmentSlot slot)
+        {
+            BlockedBy = slot;
+            slot.OnItemChanged += OtherSlot_OnItemChanged;
+            RemoveItemToInventory();
+        }
+
+        private void OtherSlot_OnItemChanged(EquipmentSlot slot, Item oldItem, Item newItem)
+        {
+            if (newItem is null || !newItem.ItemData.ExtraSlots.Contains(EquipmentSlotType))
+            {
+                BlockedBy = null;
+            }
+
+            slot.OnItemChanged -= OtherSlot_OnItemChanged;
         }
     }
 }

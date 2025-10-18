@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class WeaponInfoUI : MonoBehaviour
 {
+    [SerializeField] private GameObject _backgroundImage;
     [SerializeField] private TextMeshProUGUI _nameText;
     [SerializeField] private TextMeshProUGUI _healthText;
     [SerializeField] private TextMeshProUGUI _attackText;
@@ -13,6 +14,11 @@ public class WeaponInfoUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _attackSpeedText;
     [SerializeField] private TextMeshProUGUI _speedText;
     [SerializeField] private TextMeshProUGUI _attackRangeText;
+
+    private void Awake()
+    {
+        HideInfo();
+    }
 
     protected void SetInfo(Item item)
     {
@@ -57,6 +63,7 @@ public class WeaponInfoUI : MonoBehaviour
         }
 
         _nameText.gameObject.SetActive(true);
+        _backgroundImage.SetActive(true);
         if (needShowHealthText) ShowParameter(ref _healthText, ref healthText);
         if (needShowAttackText) ShowParameter(ref _attackText, ref attackText);
         if (needShowMagicAttackText) ShowParameter(ref _magicAttackText, ref magicAttackText);
@@ -69,6 +76,7 @@ public class WeaponInfoUI : MonoBehaviour
 
     private void HideInfo()
     {
+        _backgroundImage.SetActive(false);
         _nameText.gameObject.SetActive(false);
         _healthText.gameObject.SetActive(false);
         _attackText.gameObject.SetActive(false);

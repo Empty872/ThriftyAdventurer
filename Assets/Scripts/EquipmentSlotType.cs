@@ -4,6 +4,7 @@
     Armor,
     Boots,
     MainWeapon,
+    SecondaryWeapon,
     Accessory1,
     Accessory2
 }

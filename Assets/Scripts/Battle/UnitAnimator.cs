@@ -9,6 +9,7 @@ public class UnitAnimator : MonoBehaviour
     [SerializeField] private Transform _arrowProjectilePrefab;
     [SerializeField] private Transform _spellProjectilePrefab;
     [SerializeField] private GameObject _sword;
+    [SerializeField] private GameObject _shield;
     [SerializeField] private GameObject _bow;
     [SerializeField] private GameObject _arrow;
     [SerializeField] private GameObject _staff;

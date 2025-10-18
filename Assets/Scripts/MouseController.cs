@@ -6,8 +6,31 @@ namespace DefaultNamespace
 {
     public class MouseController : MonoSingleton<MouseController>
     {
-        public Item SelectedItem { get; private set; }
-        public Item HoveredItem { get; private set; }
+        private Item _selectedItem;
+        private Item _hoveredItem;
+        public Item SelectedItem
+        {
+            get => _selectedItem;
+            private set
+            {
+                _selectedItem = value;
+                OnSelectedItemChanged?.Invoke(value);
+            }
+        }
+        public Item HoveredItem
+        {
+            get => _hoveredItem;
+            private set
+            {
+                if (_hoveredItem == value)
+                {
+                    return;
+                }
+
+                _hoveredItem = value;
+                OnHoveredItemChanged?.Invoke(value);
+            }
+        }
         public Vector2 MousePosition { get; private set; }
         public event Action<Item> OnSelectedItemChanged;
         public event Action<Item> OnHoveredItemChanged;
@@ -136,11 +159,7 @@ namespace DefaultNamespace
                 }
             }
 
-            if (newHoverItem != HoveredItem)
-            {
-                HoveredItem = newHoverItem;
-                OnHoveredItemChanged?.Invoke(HoveredItem);
-            }
+            HoveredItem = newHoverItem;
         }
 
         public void Interact(Vector2 mousePosition)
@@ -149,7 +168,6 @@ namespace DefaultNamespace
             if (possibleSpecialGridCell is not null)
             {
                 SelectedItem = possibleSpecialGridCell.TryInteract(SelectedItem);
-                OnSelectedItemChanged?.Invoke(SelectedItem);
                 return;
             }
 
@@ -166,8 +184,6 @@ namespace DefaultNamespace
             {
                 if (gridSystem.TryUseGridItem(SelectedItem)) SelectedItem = null;
             }
-
-            OnSelectedItemChanged?.Invoke(SelectedItem);
         }
     }
 }

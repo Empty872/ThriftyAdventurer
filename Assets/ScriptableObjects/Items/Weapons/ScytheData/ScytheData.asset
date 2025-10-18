@@ -22,6 +22,7 @@ MonoBehaviour:
   _dragSide: 1
   _image: {fileID: -1732614693181172840, guid: 4444548302c28c749ad52662b47ec12c, type: 3}
   _equipmentType: 3
+  _extraSlots: 04000000
   _weaponType: 0
   _levelCharacteristics:
     _serializedList:

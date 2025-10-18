@@ -20,7 +20,8 @@ MonoBehaviour:
     - _column: 01
   _dragSide: 0
   _image: {fileID: 1211213202, guid: c2f096114b57c9e4fb9a79e33813e51a, type: 3}
-  _equipmentType: 4
+  _equipmentType: 5
+  _extraEquipmentTypes: 
   _weaponType: 4
   _levelCharacteristics:
     _serializedList:
