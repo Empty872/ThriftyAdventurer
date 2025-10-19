@@ -7,5 +7,6 @@
     Throwing,
     Stomping,
     Null,
-    Unique
+    Unique,
+    Shield
 }

@@ -18,11 +18,12 @@ public class PlayerUnit : Unit
     {
         base.Awake();
         _equipment = new Equipment();
+        
     }
 
     private void Start()
     {
-        Attackable.ChangeWeaponType(WeaponType.Fist);
+        Attackable.SetWeaponType(WeaponType.Fist);
     }
 
     private void OnEnable()
@@ -44,18 +45,13 @@ public class PlayerUnit : Unit
     private void EquipmentSlot_OnItemChanged(EquipmentSlot equipmentSlot, Item oldItem, Item newItem)
     {
         ((PlayerUnitCharacteristics)Characteristics).UpdateInfo(oldItem, newItem);
-        if (equipmentSlot.EquipmentType is not EquipmentType.MainWeapon)
+        if (equipmentSlot.EquipmentType is EquipmentType.MainWeapon)
         {
-            return;
+            Attackable.ChangeMainWeapon(newItem);
         }
-
-        if (newItem is null)
+        else if (equipmentSlot.EquipmentType is EquipmentType.SecondaryWeapon)
         {
-            Attackable.ChangeWeaponType(WeaponType.Fist);
-        }
-        else
-        {
-            Attackable.ChangeWeaponType(newItem.ItemData.WeaponType);
+            Attackable.ChangeSecondaryWeapon(newItem);
         }
     }
 

@@ -16,7 +16,7 @@ public class Enemy : Unit
 
     private void Start()
     {
-        Attackable.ChangeWeaponType(_enemyData.WeaponType);
+        Attackable.SetWeaponType(_enemyData.WeaponType);
     }
 
     private void Healthable_OnDied()

@@ -1,0 +1,31 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using AYellowpaper.SerializedCollections;
+using DefaultNamespace.Battle.Weapons;
+using UnityEngine;
+
+public class BowsCollector : WeaponsCollector
+{
+    [SerializeField] private SerializedDictionary<ItemData, Bow> _weapons;
+    [SerializeField] private Bow _defaultWeapon;
+    private Bow _currentWeapon;
+
+
+    protected override Dictionary<ItemData, GameObject> GetWeapons() =>
+        _weapons.ToDictionary(pair => pair.Key, pair => pair.Value.gameObject);
+
+    protected override GameObject GetDefaultWeapon() => _defaultWeapon.gameObject;
+
+    public override GameObject GetCurrentWeapon()
+    {
+        if (_currentWeapon is not null)
+        {
+            return _currentWeapon.gameObject;
+        }
+
+        return _defaultWeapon.gameObject;
+    }
+
+    protected override WeaponType GetWeaponType() => WeaponType.Bow;
+}

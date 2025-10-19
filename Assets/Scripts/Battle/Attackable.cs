@@ -11,7 +11,8 @@ public class Attackable : MonoBehaviour
     private float _timeToAttack;
     private Unit _unit;
 
-    public event Action<WeaponType> OnWeaponChanged;
+    public event Action<Item> OnMainWeaponChanged;
+    public event Action<Item> OnSecondaryWeaponChanged;
     public event Action OnSwordAttackStarted;
     public event Action OnFistAttackStarted;
     public event Action OnStompAttackStarted;
@@ -47,6 +48,11 @@ public class Attackable : MonoBehaviour
         _unitAnimator.OnSpellAnimationHitted -= UnitAnimatorOnSpellAnimationHitted;
         _unitAnimator.OnThrowingAnimationHitted -= UnitAnimator_OnThrowingAnimationHitted;
         _unitAnimator.OnStompAnimationHitted -= UnitAnimator_OnStompAnimationHitted;
+    }
+
+    public void SetWeaponType(WeaponType weaponType)
+    {
+        _weaponType = weaponType;
     }
 
     private void UnitAnimator_OnStompAnimationHitted()
@@ -156,10 +162,23 @@ public class Attackable : MonoBehaviour
         var finalDamage = damage / (1 + defense / 30);
         healthable.TakeDamage(finalDamage);
     }
-
-    public void ChangeWeaponType(WeaponType weaponType)
+    public void ChangeMainWeapon(Item weapon)
     {
-        _weaponType = weaponType;
-        OnWeaponChanged?.Invoke(weaponType);
+        if (weapon is not null && weapon.ItemData.EquipmentType is not EquipmentType.MainWeapon)
+        {
+            throw new Exception($"{weapon} must be {EquipmentType.MainWeapon}");
+        }
+
+        _weaponType = weapon is null ? WeaponType.Fist : weapon.ItemData.WeaponType;
+        OnMainWeaponChanged?.Invoke(weapon);
+    }
+
+    public void ChangeSecondaryWeapon(Item weapon)
+    {
+        if (weapon is not null && weapon.ItemData.EquipmentType is not EquipmentType.SecondaryWeapon)
+        {
+            throw new Exception($"{weapon} must be {EquipmentType.SecondaryWeapon}");
+        }
+        OnSecondaryWeaponChanged?.Invoke(weapon);
     }
 }

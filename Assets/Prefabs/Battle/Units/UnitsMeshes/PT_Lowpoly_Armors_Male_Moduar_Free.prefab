@@ -2385,7 +2385,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &3284268412616955120
 Transform:
   m_ObjectHideFlags: 0
@@ -2467,10 +2467,11 @@ MonoBehaviour:
   _animator: {fileID: 8895801602618429066}
   _arrowProjectilePrefab: {fileID: 1878869396004225948, guid: d337ec9aeb91b584bba0880db73571c4, type: 3}
   _spellProjectilePrefab: {fileID: 8211079391070890983, guid: 6eec3647af070cc4b8056ed1d063c849, type: 3}
-  _sword: {fileID: 6432571335933278493}
-  _bow: {fileID: 133297131767231687}
-  _arrow: {fileID: 8472035368436342823}
-  _staff: {fileID: 5340822491634187183}
+  _oneArmMeleeCollector: {fileID: 0}
+  _shieldsCollector: {fileID: 0}
+  _bowsCollector: {fileID: 0}
+  _arrowsCollector: {fileID: 0}
+  _magicStaffsCollector: {fileID: 0}
   _staffPoint: {fileID: 1015640990492065010}
   _throwingPoint: {fileID: 471915800371429065}
 --- !u!1 &2929265442452449964

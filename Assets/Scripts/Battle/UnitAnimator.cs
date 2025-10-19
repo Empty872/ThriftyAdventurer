@@ -1,4 +1,6 @@
 using System;
+using AYellowpaper.SerializedCollections;
+using DefaultNamespace.Battle.Weapons;
 using UnityEngine;
 
 public class UnitAnimator : MonoBehaviour
@@ -8,11 +10,16 @@ public class UnitAnimator : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private Transform _arrowProjectilePrefab;
     [SerializeField] private Transform _spellProjectilePrefab;
-    [SerializeField] private GameObject _sword;
-    [SerializeField] private GameObject _shield;
-    [SerializeField] private GameObject _bow;
-    [SerializeField] private GameObject _arrow;
-    [SerializeField] private GameObject _staff;
+    [SerializeField] private OneArmMeleeCollector _oneArmMeleeCollector;
+    [SerializeField] private ShieldsCollector _shieldsCollector;
+    [SerializeField] private BowsCollector _bowsCollector;
+    [SerializeField] private ArrowsCollector _arrowsCollector;
+    [SerializeField] private MagicStaffsCollector _magicStaffsCollector;
+    // [SerializeField] private GameObject _sword;
+    // [SerializeField] private GameObject _shield;
+    // [SerializeField] private GameObject _bow;
+    // [SerializeField] private GameObject _arrow;
+    // [SerializeField] private GameObject _staff;
     [SerializeField] private GameObject _staffPoint;
     [SerializeField] private GameObject _throwingPoint;
     private static readonly int IsAiming = Animator.StringToHash("IsAiming");
@@ -29,12 +36,19 @@ public class UnitAnimator : MonoBehaviour
     public event Action OnSpellAnimationHitted;
     public event Action OnThrowingAnimationHitted;
 
+    private void Awake()
+    {
+        HideMainWeapon();
+        HideSecondaryWeapon();
+    }
+
     private void OnEnable()
     {
         _unit.OnStartMoving += Unit_OnStartMoving;
         _unit.OnEndMoving += Unit_OnEndMoving;
 
-        _attackable.OnWeaponChanged += Attackable_OnWeaponChanged;
+        _attackable.OnMainWeaponChanged += Attackable_OnMainWeaponChanged;
+        _attackable.OnSecondaryWeaponChanged += Attackable_OnSecondaryWeaponChanged;
         _attackable.OnBowAttackStarted += Attackable_OnBowAttackStarted;
         _attackable.OnBowAttackPerformed += Attackable_OnBowAttackPerformed;
         _attackable.OnStaffAttackStarted += Attackable_OnStaffAttackStarted;
@@ -52,7 +66,7 @@ public class UnitAnimator : MonoBehaviour
         _unit.OnStartMoving -= Unit_OnStartMoving;
         _unit.OnEndMoving -= Unit_OnEndMoving;
 
-        _attackable.OnWeaponChanged -= Attackable_OnWeaponChanged;
+        _attackable.OnMainWeaponChanged -= Attackable_OnMainWeaponChanged;
         _attackable.OnBowAttackStarted -= Attackable_OnBowAttackStarted;
         _attackable.OnBowAttackPerformed -= Attackable_OnBowAttackPerformed;
         _attackable.OnStaffAttackStarted -= Attackable_OnStaffAttackStarted;
@@ -64,15 +78,13 @@ public class UnitAnimator : MonoBehaviour
         _attackable.OnThrowingAttackPerformed -= Attackable_OnThrowingAttackPerformed;
     }
 
-   
-
 
     private void Attackable_OnStaffAttackPerformed(Healthable healthable, Action<Healthable> onHitAffectAction)
     {
         _animator.SetBool(IsCasting, false);
         if (healthable == null) return;
         var spellProjectile = GeneralObjectPool.Instance.GetProjectile(ProjectileType.Fireball);
-        spellProjectile.SetTransform(_arrow.transform);
+        spellProjectile.SetTransform(_staffPoint.transform);
         spellProjectile.Setup(healthable, onHitAffectAction);
     }
 
@@ -110,29 +122,41 @@ public class UnitAnimator : MonoBehaviour
         _animator.SetTrigger(SwordAttack);
     }
 
-    private void Attackable_OnWeaponChanged(WeaponType weaponType)
+    // private void Attackable_OnWeaponChanged(WeaponType weaponType)
+    // {
+    //     ChangeWeapon(weaponType);
+    // }
+    private void Attackable_OnMainWeaponChanged(Item weapon)
     {
-        ChangeWeapon(weaponType);
+        ChangeMainWeapon(weapon);
     }
 
-    private void ChangeWeapon(WeaponType weaponType)
+    private void Attackable_OnSecondaryWeaponChanged(Item weapon)
     {
-        if (weaponType is WeaponType.Unique)
+        ChangeSecondaryWeapon(weapon);
+    }
+
+    private void ChangeMainWeapon(Item weapon)
+    {
+        HideMainWeapon();
+
+        if (weapon is null || weapon.ItemData.WeaponType is WeaponType.Unique)
         {
             return;
         }
 
-        EquipNothing();
-        switch (weaponType)
+
+        switch (weapon.ItemData.WeaponType)
         {
             case WeaponType.OneArmMelee:
-                EquipSword();
+                EquipOneArmMelee(weapon);
                 break;
             case WeaponType.Bow:
-                EquipBow();
+                EquipBow(weapon);
+                EquipArrow(weapon);
                 break;
             case WeaponType.Staff:
-                EquipStaff();
+                EquipStaff(weapon);
                 break;
             case WeaponType.Fist:
                 break;
@@ -145,7 +169,28 @@ public class UnitAnimator : MonoBehaviour
             case WeaponType.Unique:
                 break;
             default:
-                throw new ArgumentOutOfRangeException(nameof(weaponType), weaponType, null);
+                throw new ArgumentOutOfRangeException(nameof(weapon.ItemData.WeaponType), weapon.ItemData.WeaponType,
+                    null);
+        }
+    }
+
+    private void ChangeSecondaryWeapon(Item weapon)
+    {
+        HideSecondaryWeapon();
+
+        if (weapon is null || weapon.ItemData.WeaponType is WeaponType.Unique)
+        {
+            return;
+        }
+
+        switch (weapon.ItemData.WeaponType)
+        {
+            case WeaponType.Shield:
+                EquipShield(weapon);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(weapon.ItemData.WeaponType), weapon.ItemData.WeaponType,
+                    null);
         }
     }
 
@@ -164,7 +209,8 @@ public class UnitAnimator : MonoBehaviour
         _animator.SetBool(IsAiming, false);
         if (healthable == null) return;
         var arrowProjectile = GeneralObjectPool.Instance.GetProjectile(ProjectileType.Arrow);
-        arrowProjectile.SetTransform(_arrow.transform);
+        var arrow = _arrowsCollector.GetCurrentWeapon();
+        arrowProjectile.SetTransform(arrow.transform);
         HideArrow();
         arrowProjectile.Setup(healthable, onHitAffectAction);
     }
@@ -175,41 +221,63 @@ public class UnitAnimator : MonoBehaviour
         ShowArrow();
     }
 
-    private void ShowArrow()
-    {
-        _arrow.SetActive(true);
-    }
 
     private void StartCastingSpell()
     {
     }
 
+    private void ShowArrow()
+    {
+        _arrowsCollector.GetCurrentWeapon().SetActive(true);
+        // _arrow.SetActive(false);
+    }
+
     private void HideArrow()
     {
-        _arrow.SetActive(false);
+        _arrowsCollector.HideWeapon();
+        // _arrow.SetActive(false);
     }
 
-    public void EquipNothing()
+    public void HideMainWeapon()
     {
-        _sword.SetActive(false);
-        _bow.SetActive(false);
-        _arrow.SetActive(false);
-        _staff.SetActive(false);
+        _oneArmMeleeCollector.HideWeapon();
+        _bowsCollector.HideWeapon();
+        _arrowsCollector.HideWeapon();
+        _magicStaffsCollector.HideWeapon();
     }
 
-    private void EquipSword()
+    public void HideSecondaryWeapon()
     {
-        _sword.SetActive(true);
+        _arrowsCollector.HideWeapon();
+        _shieldsCollector.HideWeapon();
     }
 
-    private void EquipBow()
+    private void EquipOneArmMelee(Item weapon)
     {
-        _bow.SetActive(true);
+        _oneArmMeleeCollector.ShowWeapon(weapon);
+        // _sword.SetActive(true);
     }
 
-    private void EquipStaff()
+    private void EquipBow(Item weapon)
     {
-        _staff.SetActive(true);
+        _bowsCollector.ShowWeapon(weapon);
+        // _bow.SetActive(true);
+    }
+
+    private void EquipStaff(Item weapon)
+    {
+        _magicStaffsCollector.ShowWeapon(weapon);
+        // _staff.SetActive(true);
+    }
+
+    private void EquipArrow(Item weapon)
+    {
+        _arrowsCollector.ShowWeapon(weapon);
+    }
+
+    private void EquipShield(Item weapon)
+    {
+        _shieldsCollector.ShowWeapon(weapon);
     }
 
     public void OnBowAnimationEndedInvoke()

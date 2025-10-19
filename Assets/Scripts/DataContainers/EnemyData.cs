@@ -10,12 +10,12 @@ public class EnemyData : ScriptableObject
     [SerializeField] private int _minMoney;
     [SerializeField] private int _maxMoney;
     [SerializeField] private WeaponType _weaponType;
-    [FormerlySerializedAs("_characteristics")] [SerializeField] private UniversalCharacteristicsStruct characteristicsStruct;
+    [SerializeField] private UniversalCharacteristicsStruct _characteristics;
     public string Name => _name;
     public int Cost => _cost;
     public int MinMoney => _minMoney;
     public int MaxMoney => _maxMoney;
     public WeaponType WeaponType => _weaponType;
 
-    public UniversalCharacteristicsStruct CharacteristicsStruct => characteristicsStruct;
+    public UniversalCharacteristicsStruct CharacteristicsStruct => _characteristics;
 }

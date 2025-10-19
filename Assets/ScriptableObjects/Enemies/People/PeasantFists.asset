@@ -17,7 +17,7 @@ MonoBehaviour:
   _minMoney: 1
   _maxMoney: 3
   _weaponType: 3
-  characteristicsStruct:
+  _characteristics:
     _maxHealth: 10
     _attack: 5
     _magicAttack: 0

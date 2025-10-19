@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5207800152912128858
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2589341804770321769}
+  - component: {fileID: 7767289906255992769}
+  m_Layer: 0
+  m_Name: ShieldsCollector
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2589341804770321769
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5207800152912128858}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.00000021606674, y: 0.00000005215404, z: -0.000000029802308, w: 1}
+  m_LocalPosition: {x: -0.00003566014, y: 0.0000031211493, z: -0.000022662938}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3741228192949754161}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: -69.779, y: -226.481, z: -133.289}
+--- !u!114 &7767289906255992769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5207800152912128858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47893d5717fd421ea32d90666ef67184, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _weapons:
+    _serializedList: []
+  _defaultWeapon: {fileID: 3741228192949978385}
+--- !u!1001 &5759212900860438819
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2589341804770321769}
+    m_Modifications:
+    - target: {fileID: 8937207259152281618, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937207259152281618, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.4999999
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937207259152281618, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937207259152281618, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937207259152281618, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937207259152281618, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937207259152281618, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937207259152281618, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937207259152281618, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 6.106173e-16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937207259152281618, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937207259152281618, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937207259152281618, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937207259152772146, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+      propertyPath: m_Name
+      value: SmallMetalRoundShield (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+--- !u!4 &3741228192949754161 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8937207259152281618, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+  m_PrefabInstance: {fileID: 5759212900860438819}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3741228192949978385 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8937207259152772146, guid: fde512a1f913ecc4892ee2b68999364b, type: 3}
+  m_PrefabInstance: {fileID: 5759212900860438819}
+  m_PrefabAsset: {fileID: 0}

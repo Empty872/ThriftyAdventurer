@@ -23,7 +23,7 @@ MonoBehaviour:
   _image: {fileID: 1563905169154104396, guid: 2eaf63e0dad480e40a6a9dcaccbe283a, type: 3}
   _equipmentType: 4
   _extraSlots: 
-  _weaponType: 0
+  _weaponType: 8
   _levelCharacteristics:
     _serializedList:
     - Key: 1
