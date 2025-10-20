@@ -23,6 +23,7 @@ public class Projectile : MonoBehaviour
     private const float REACHED_TARGET_DISTANCE = 0.2f;
     private const float TARGET_POSITION_Y = 1.3f;
     private const float TIME_TO_RELEASE = 1.3f;
+    public ItemData ItemData { get; private set; }
 
     private void Awake()
     {
@@ -142,6 +143,11 @@ public class Projectile : MonoBehaviour
         _hitVfx.Play();
         _onHitAffectAction.Invoke(healthable);
         GeneralObjectPool.Instance.ReleaseProjectileDelayedInvoke(this, TIME_TO_RELEASE);
+    }
+
+    public void SetItemData(ItemData itemData)
+    {
+        ItemData = itemData;
     }
 }
 

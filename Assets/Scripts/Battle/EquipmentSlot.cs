@@ -112,7 +112,6 @@ namespace DefaultNamespace.Battle
         public void RemoveItemToInventory()
         {
             var item = TryTakeGridItem();
-            Debug.Log($"{item} must be removed");
             if (item is not null)
             {
                 LevelGrid.Instance.InventoryGridSystem.SpawnGridItem(item);

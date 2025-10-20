@@ -16,15 +16,17 @@ public class MagicStaffsCollector : WeaponsCollector
 
     protected override GameObject GetDefaultWeapon() => _defaultWeapon.gameObject;
 
-    public override GameObject GetCurrentWeapon()
+    public override GameObject GetCurrentWeapon() => GetCurrentMagicStaff().gameObject;
+
+    protected override WeaponType GetWeaponType() => WeaponType.Bow;
+
+    public MagicStaff GetCurrentMagicStaff()
     {
         if (_currentWeapon is not null)
         {
-            return _currentWeapon.gameObject;
+            return _currentWeapon;
         }
 
-        return _defaultWeapon.gameObject;
+        return _defaultWeapon;
     }
-
-    protected override WeaponType GetWeaponType() => WeaponType.Bow;
 }

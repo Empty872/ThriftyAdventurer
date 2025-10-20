@@ -9579,7 +9579,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c91e17d6c31ca1b41826f3681b1e09ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _projetilePrefabs:
+  _defaultProjectilePrefabs:
     _serializedList:
     - Key: 0
       Value: {fileID: 2073056471434252816, guid: d337ec9aeb91b584bba0880db73571c4, type: 3}
@@ -9587,6 +9587,8 @@ MonoBehaviour:
       Value: {fileID: 4831764680597604747, guid: 6eec3647af070cc4b8056ed1d063c849, type: 3}
     - Key: 2
       Value: {fileID: 4831764680597604747, guid: 697bb103655d85443aeebf7c4446dffd, type: 3}
+  _projectilePrefabs:
+    _serializedList: []
 --- !u!4 &1978567541
 Transform:
   m_ObjectHideFlags: 0

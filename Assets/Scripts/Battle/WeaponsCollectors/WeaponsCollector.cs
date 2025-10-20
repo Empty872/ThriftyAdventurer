@@ -7,6 +7,7 @@ public abstract class WeaponsCollector : MonoBehaviour
     // [SerializeField] private WeaponType _weaponType;
     // [SerializeField] private SerializedDictionary<ItemData, GameObject> _weapons;
     // [SerializeField] private GameObject _defaultWeapon;
+    public ItemData CurrentItemData { get; private set; }
 
 
     public void HideWeapon()
@@ -31,7 +32,8 @@ public abstract class WeaponsCollector : MonoBehaviour
     {
         // SetCurrentWeapon(item);
         var weapons = GetWeapons();
-        if (weapons.TryGetValue(item.ItemData, out var weaponObject))
+        CurrentItemData = item.ItemData;
+        if (weapons.TryGetValue(CurrentItemData, out var weaponObject))
         {
             weaponObject.SetActive(true);
             return;
@@ -39,23 +41,23 @@ public abstract class WeaponsCollector : MonoBehaviour
 
         if (!allowShowDefaultWeapon)
         {
-            Debug.LogError($"There is no {item.ItemData} in {weapons}");
+            Debug.LogError($"There is no {CurrentItemData} in {weapons}");
         }
         
         ShowDefaultWeapon();
     }
 
-    private void OnValidate()
-    {
-        var weapons = GetWeapons();
-        foreach (var item in weapons.Keys)
-        {
-            if (item.WeaponType != GetWeaponType())
-            {
-                throw new Exception($"{item} weaponType != {GetWeaponType()}");
-            }
-        }
-    }
+    // private void OnValidate()
+    // {
+    //     var weapons = GetWeapons();
+    //     foreach (var item in weapons.Keys)
+    //     {
+    //         if (item.WeaponType != GetWeaponType())
+    //         {
+    //             throw new Exception($"{item} weaponType != {GetWeaponType()}");
+    //         }
+    //     }
+    // }
 
     protected abstract Dictionary<ItemData, GameObject> GetWeapons();
     protected abstract GameObject GetDefaultWeapon();

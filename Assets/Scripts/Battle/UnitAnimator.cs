@@ -20,7 +20,7 @@ public class UnitAnimator : MonoBehaviour
     // [SerializeField] private GameObject _bow;
     // [SerializeField] private GameObject _arrow;
     // [SerializeField] private GameObject _staff;
-    [SerializeField] private GameObject _staffPoint;
+    // [SerializeField] private GameObject _staffPoint;
     [SerializeField] private GameObject _throwingPoint;
     private static readonly int IsAiming = Animator.StringToHash("IsAiming");
     private static readonly int IsCasting = Animator.StringToHash("IsCasting");
@@ -83,8 +83,9 @@ public class UnitAnimator : MonoBehaviour
     {
         _animator.SetBool(IsCasting, false);
         if (healthable == null) return;
-        var spellProjectile = GeneralObjectPool.Instance.GetProjectile(ProjectileType.Fireball);
-        spellProjectile.SetTransform(_staffPoint.transform);
+        var spellProjectile =
+            GeneralObjectPool.Instance.GetProjectile(_magicStaffsCollector.CurrentItemData, ProjectileType.Fireball);
+        spellProjectile.SetTransform(_magicStaffsCollector.GetCurrentMagicStaff().SpellPoint);
         spellProjectile.Setup(healthable, onHitAffectAction);
     }
 
@@ -112,7 +113,7 @@ public class UnitAnimator : MonoBehaviour
     private void Attackable_OnThrowingAttackPerformed(Healthable healthable, Action<Healthable> onHitAffectAction)
     {
         if (healthable == null) return;
-        var spellProjectile = GeneralObjectPool.Instance.GetProjectile(ProjectileType.Stone);
+        var spellProjectile = GeneralObjectPool.Instance.GetDefaultProjectile(ProjectileType.Stone);
         spellProjectile.SetTransform(_throwingPoint.transform);
         spellProjectile.Setup(healthable, onHitAffectAction);
     }
@@ -208,7 +209,8 @@ public class UnitAnimator : MonoBehaviour
     {
         _animator.SetBool(IsAiming, false);
         if (healthable == null) return;
-        var arrowProjectile = GeneralObjectPool.Instance.GetProjectile(ProjectileType.Arrow);
+        var arrowProjectile =
+            GeneralObjectPool.Instance.GetProjectile(_bowsCollector.CurrentItemData, ProjectileType.Arrow);
         var arrow = _arrowsCollector.GetCurrentWeapon();
         arrowProjectile.SetTransform(arrow.transform);
         HideArrow();

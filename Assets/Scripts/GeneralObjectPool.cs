@@ -6,24 +6,45 @@ using UnityEngine.Pool;
 
 public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
 {
-    [SerializeField] private SerializedDictionary<ProjectileType, Projectile> _projetilePrefabs;
-    private Dictionary<ProjectileType, ObjectPool<Projectile>> _projetileObjectPools;
+    [SerializeField] private SerializedDictionary<ProjectileType, Projectile> _defaultProjectilePrefabs;
+    [SerializeField] private SerializedDictionary<ItemData, Projectile> _projectilePrefabs;
+    private Dictionary<ProjectileType, ObjectPool<Projectile>> _defaultProjectileObjectPools;
+    private Dictionary<ItemData, ObjectPool<Projectile>> _projectileObjectPools;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public Projectile GetProjectile(ProjectileType type)
+    public Projectile GetDefaultProjectile(ProjectileType type)
     {
-        if (!_projetileObjectPools.ContainsKey(type))
+        if (!_defaultProjectileObjectPools.ContainsKey(type))
         {
-            if (!_projetilePrefabs.TryGetValue(type, out var prefab))
+            if (!_defaultProjectilePrefabs.TryGetValue(type, out var prefab))
             {
-                throw new KeyNotFoundException($"Add prefab for {type} in {nameof(_projetilePrefabs)} dictionary");
+                throw new KeyNotFoundException($"Add prefab for {type} in {nameof(_defaultProjectilePrefabs)} dictionary");
             }
 
-            _projetileObjectPools.Add(type, new ObjectPool<Projectile>(() => (Projectile)CreateObject(prefab),
+            _defaultProjectileObjectPools.Add(type, new ObjectPool<Projectile>(() => (Projectile)CreateObject(prefab),
                 OnGetObject, OnReleaseObject, OnDestroyObject));
         }
 
-        return _projetileObjectPools[type].Get();
+        return _defaultProjectileObjectPools[type].Get();
+    }
+    public Projectile GetProjectile(ItemData itemData, ProjectileType defaultProjectileType)
+    {
+        if (itemData is null)
+        {
+            return GetDefaultProjectile(defaultProjectileType);
+        }
+        if (!_projectileObjectPools.ContainsKey(itemData))
+        {
+            if (!_projectilePrefabs.TryGetValue(itemData, out var prefab))
+            {
+                return GetDefaultProjectile(defaultProjectileType);
+            }
+
+            _projectileObjectPools.Add(itemData, new ObjectPool<Projectile>(() => CreateProjectile(itemData, prefab),
+                OnGetObject, OnReleaseObject, OnDestroyObject));
+        }
+
+        return _projectileObjectPools[itemData].Get();
     }
 
     public void ReleaseProjectileDelayedInvoke(Projectile projectile, float time)
@@ -41,13 +62,21 @@ public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
 
     private void ReleaseProjectile(Projectile projectile)
     {
-        _projetileObjectPools[projectile.ProjectileType].Release(projectile);
+        if (projectile.ItemData is not null)
+        {
+            _projectileObjectPools[projectile.ItemData].Release(projectile);
+        }
+        else
+        {
+            _defaultProjectileObjectPools[projectile.ProjectileType].Release(projectile);
+        }
     }
 
     protected override void Awake()
     {
         base.Awake();
-        _projetileObjectPools = new Dictionary<ProjectileType, ObjectPool<Projectile>>();
+        _defaultProjectileObjectPools = new Dictionary<ProjectileType, ObjectPool<Projectile>>();
+        _projectileObjectPools = new Dictionary<ItemData, ObjectPool<Projectile>>();
     }
 
     private MonoBehaviour CreateObject(MonoBehaviour prefab)
@@ -69,4 +98,11 @@ public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
     private void OnDestroyObject(MonoBehaviour projectile)
     {
     }
+    private Projectile CreateProjectile(ItemData itemData, Projectile prefab)
+    {
+        var obj = Instantiate(prefab, transform);
+        obj.SetItemData(itemData);
+        return obj;
+    }
+    
 }

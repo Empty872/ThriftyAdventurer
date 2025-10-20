@@ -982,6 +982,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0.198
       objectReference: {fileID: 0}
+    - target: {fileID: 7280395677448883817, guid: f419de9d7be03964fb7c02483f805a74, type: 3}
+      propertyPath: _spellPoint
+      value: 
+      objectReference: {fileID: 4055385521374261597}
     - target: {fileID: 7736507894459081555, guid: f419de9d7be03964fb7c02483f805a74, type: 3}
       propertyPath: m_Name
       value: RIghtArmWeaponCollectors
@@ -1034,6 +1038,11 @@ PrefabInstance:
 --- !u!4 &1624698938881073909 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8874797563468621474, guid: f419de9d7be03964fb7c02483f805a74, type: 3}
+  m_PrefabInstance: {fileID: 7900873191839056983}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4055385521374261597 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6188532939609814282, guid: f419de9d7be03964fb7c02483f805a74, type: 3}
   m_PrefabInstance: {fileID: 7900873191839056983}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &6492812012833337753 stripped

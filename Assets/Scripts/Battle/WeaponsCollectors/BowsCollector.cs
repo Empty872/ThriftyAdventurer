@@ -17,15 +17,16 @@ public class BowsCollector : WeaponsCollector
 
     protected override GameObject GetDefaultWeapon() => _defaultWeapon.gameObject;
 
-    public override GameObject GetCurrentWeapon()
+    public override GameObject GetCurrentWeapon() => GetCurrentBow().gameObject;
+
+    protected override WeaponType GetWeaponType() => WeaponType.Bow;
+    public Bow GetCurrentBow()
     {
         if (_currentWeapon is not null)
         {
-            return _currentWeapon.gameObject;
+            return _currentWeapon;
         }
 
-        return _defaultWeapon.gameObject;
+        return _defaultWeapon;
     }
-
-    protected override WeaponType GetWeaponType() => WeaponType.Bow;
 }

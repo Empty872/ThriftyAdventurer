@@ -57,7 +57,7 @@ public class WeaponInfoUI : MonoBehaviour
             SetStringBuilder(ref attackSpeedText, characteristics.AttackSpeed, isFirst, needColor,
                 ref needShowAttackSpeedText);
             SetStringBuilder(ref speedText, characteristics.Speed, isFirst, needColor, ref needShowSpeedText);
-            SetStringBuilder(ref attackRangeText, characteristics.AttackSpeed, isFirst, needColor,
+            SetStringBuilder(ref attackRangeText, characteristics.AttackRange, isFirst, needColor,
                 ref needShowAttackRangeText);
             isFirst = false;
         }
