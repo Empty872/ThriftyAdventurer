@@ -13,8 +13,8 @@ namespace DefaultNamespace.UI
         [SerializeField] private TextMeshProUGUI _message;
         [SerializeField] private Button _leftChoiceButton;
         [SerializeField] private Button _rightChoiceButton;
-        private Func<ChoiceSuccessMessage> _leftChoiceFunction;
-        private Func<ChoiceSuccessMessage> _rightChoiceFunction;
+        private Func<SuccessMessage> _leftChoiceFunction;
+        private Func<SuccessMessage> _rightChoiceFunction;
         private const string DEFAULT_LEFT_TEXT = "Принять";
         private const string DEFAULT_RIGHT_TEXT = "Отказаться";
 
@@ -35,8 +35,8 @@ namespace DefaultNamespace.UI
         }
 
         public void Show(string text, string leftChoiceText, string rightChoiceText,
-            Func<ChoiceSuccessMessage> leftChoiceFunction,
-            Func<ChoiceSuccessMessage> rightChoiceFunction)
+            Func<SuccessMessage> leftChoiceFunction,
+            Func<SuccessMessage> rightChoiceFunction)
         {
             _text.text = text;
             _leftChoiceText.text = leftChoiceText;
@@ -47,16 +47,16 @@ namespace DefaultNamespace.UI
         }
 
         public void Show(string text,
-            Func<ChoiceSuccessMessage> leftChoiceFunction,
-            Func<ChoiceSuccessMessage> rightChoiceFunction)
+            Func<SuccessMessage> leftChoiceFunction,
+            Func<SuccessMessage> rightChoiceFunction)
         {
             Show(text, DEFAULT_LEFT_TEXT, DEFAULT_RIGHT_TEXT, leftChoiceFunction, rightChoiceFunction);
         }
 
         public void Show(string text,
-            Func<ChoiceSuccessMessage> leftChoiceFunction)
+            Func<SuccessMessage> leftChoiceFunction)
         {
-            Show(text, leftChoiceFunction, ChoiceSuccessMessage.DefaultCreate);
+            Show(text, leftChoiceFunction, SuccessMessage.SuccessCreate);
         }
 
         public void Hide()
@@ -74,7 +74,7 @@ namespace DefaultNamespace.UI
             MakeChoice(_rightChoiceFunction);
         }
 
-        private void MakeChoice(Func<ChoiceSuccessMessage> func)
+        private void MakeChoice(Func<SuccessMessage> func)
         {
             var choiceSuccessMessage = func.Invoke();
             if (choiceSuccessMessage.IsSuccess)
@@ -87,21 +87,29 @@ namespace DefaultNamespace.UI
             }
         }
     }
+}
+public struct SuccessMessage
+{
+    public bool IsSuccess { get; }
+    public string Message { get; }
 
-    public struct ChoiceSuccessMessage
+    public SuccessMessage(bool isSuccess, string message)
     {
-        public bool IsSuccess { get; }
-        public string Message { get; }
+        IsSuccess = isSuccess;
+        Message = message;
+    }
 
-        public ChoiceSuccessMessage(bool isSuccess, string message)
-        {
-            IsSuccess = isSuccess;
-            Message = message;
-        }
+    public static SuccessMessage SuccessCreate()
+    {
+        return new SuccessMessage(true, null);
+    }
+    public static SuccessMessage Create(bool isSuccess, string message)
+    {
+        return new SuccessMessage(isSuccess, message);
+    }
+    public static SuccessMessage NotEnoughMoneyCreate()
+    {
+        return new SuccessMessage(false, "Недостаточно денег");
 
-        public static ChoiceSuccessMessage DefaultCreate()
-        {
-            return new ChoiceSuccessMessage(true, null);
-        }
     }
 }

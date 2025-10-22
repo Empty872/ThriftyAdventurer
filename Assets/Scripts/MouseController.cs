@@ -1,4 +1,5 @@
 ﻿using System;
+using DefaultNamespace.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,7 +8,7 @@ namespace DefaultNamespace
     public class MouseController : MonoSingleton<MouseController>
     {
         private Item _selectedItem;
-        private Item _hoveredItem;
+        // private Item _hoveredItem;
         public Item SelectedItem
         {
             get => _selectedItem;
@@ -17,20 +18,9 @@ namespace DefaultNamespace
                 OnSelectedItemChanged?.Invoke(value);
             }
         }
+        private ImaginaryItem _shopItem;
+        public ImaginaryItem ShopItem { get; set; }
         public Item HoveredItem { get; private set; }
-        // {
-        //     get => _hoveredItem;
-        //     private set
-        //     {
-        //         if (_hoveredItem == value)
-        //         {
-        //             return;
-        //         }
-        //
-        //         _hoveredItem = value;
-        //         OnHoveredItemChanged?.Invoke(value);
-        //     }
-        // }
         public Vector2 MousePosition { get; private set; }
         public event Action<Item> OnSelectedItemChanged;
         public event Action<OnHoveredItemChangedEventArgs> OnHoveredItemChanged;
@@ -116,32 +106,6 @@ namespace DefaultNamespace
 
             Hover(MousePosition);
         }
-
-        // private void Take(GridItem gridItem)
-        // {
-        //     IsSelected = true;
-        //     if (!LevelGrid.Instance.IsValidGridPosition(_lastGridPosition)) return;
-        //     // for (int x = 0; x < Width; x++)
-        //     // {
-        //     //     for (int y = 0; y < Height; y++)
-        //     //     {
-        //     //         var newGridPosition = new GridPosition(_lastGridPosition.x + x, _lastGridPosition.y + y);
-        //     //         var gridCell = LevelGrid.Instance.GridSystem.GetGridCell(newGridPosition);
-        //     //         gridCell.IsOccupied = false;
-        //     //     }
-        //     // }
-        //     for (int x = 0; x < Width; x++)
-        //     {
-        //         for (int y = 0; y < Height; y++)
-        //         {
-        //             if (Grid[x][y] is false) continue;
-        //             var newGridPosition = new GridPosition(_lastGridPosition.x + x, _lastGridPosition.y + y);
-        //             var gridCell = LevelGrid.Instance.GridSystem.GetGridCell(newGridPosition);
-        //             // gridCell.IsOccupied = false;
-        //             gridCell.GridItem = null;
-        //         }
-        //     }
-        // }
         private void Hover(Vector2 mousePosition)
         {
             var possibleSpecialGridCell = LevelGrid.Instance.GetSpecialGridCell(mousePosition);
@@ -201,14 +165,19 @@ namespace DefaultNamespace
             }
         }
 
-        public Item GetActiveItem()
+        public ImaginaryItem GetActiveImaginaryItem()
         {
             if (SelectedItem is not null)
             {
-                return SelectedItem;
+                return ImaginaryItem.Create(SelectedItem);
             }
 
-            return HoveredItem;
+            if (HoveredItem is not null)
+            {
+                return ImaginaryItem.Create(HoveredItem);
+            }
+
+            return ShopItem;
         }
     }
 }

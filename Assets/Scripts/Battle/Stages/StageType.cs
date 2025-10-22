@@ -2,5 +2,6 @@
 {
     Battle,
     Treasure,
-    Mercenary
+    Mercenary,
+    Shop
 }

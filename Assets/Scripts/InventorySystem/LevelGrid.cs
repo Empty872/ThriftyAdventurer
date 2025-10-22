@@ -110,9 +110,17 @@ public class LevelGrid : MonoSingleton<LevelGrid>
         TemporaryGridSystem.Clear();
     }
 
-    private void EnableTemporaryGridSystem()
+    public void EnableTemporaryGridSystem()
     {
         TemporaryGridSystem.SetActive(true);
         _temporaryGridSystemVisual.GridCellParent.gameObject.SetActive(true);
+    }
+
+    public void TrySpawnGridItemInPlayerInventory(Item item)
+    {
+        if (!InventoryGridSystem.TrySpawnGridItem(item))
+        {
+            TemporaryGridSystem.SpawnGridItem(item);
+        }
     }
 }

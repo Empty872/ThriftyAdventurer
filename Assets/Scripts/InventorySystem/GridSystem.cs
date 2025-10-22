@@ -78,41 +78,6 @@ public class GridSystem
         item.transform.position = GetTrueWorldPosition(gridPosition) +
                                   new Vector3(item.Width - 1, item.Height - 1, 0) * CellSize / 2;
     }
-
-    // public bool TryPlaceGridItem(Vector2 mousePosition, GridItem gridItem)
-    // public bool TryPlaceGridItem(GridItem gridItem)
-    // {
-    //     var gridPosition = gridItem.GetStartGridPosition();
-    //     // var gridPosition = LevelGrid.Instance.GetGridPosition(mousePosition - gridItem.GetGridOffset() -
-    //     //                                                       new Vector2((float)gridItem.Width / 2, (float)gridItem.Height / 2) *
-    //     //                                                          CellSize);
-    //     var canBePlaced = true;
-    //     for (int x = 0; x < gridItem.Width; x++)
-    //     {
-    //         for (int y = 0; y < gridItem.Height; y++)
-    //         {
-    //             if (gridItem.Grid[x][y] is false) continue;
-    //             var newGridPosition = new GridPosition(gridPosition.x + x, gridPosition.y + y);
-    //             if (!IsValidGridPosition(newGridPosition) ||
-    //                 GetGridCell(newGridPosition).GridItem != null
-    //                )
-    //             {
-    //                 canBePlaced = false;
-    //                 break;
-    //             }
-    //         }
-    //
-    //         if (!canBePlaced) break;
-    //     }
-    //
-    //     if (canBePlaced)
-    //     {
-    //         SetGridItem(gridPosition, gridItem);
-    //     }
-    //
-    //     return canBePlaced;
-    // }
-
     public bool TryPlaceGridItem(GridPosition gridPosition, Item item)
     {
         var canBePlaced = true;
@@ -186,6 +151,25 @@ public class GridSystem
     public Vector3 GetTrueWorldPosition(GridPosition gridPosition) =>
         _gridSystemVisual.Center + GetWorldPosition(gridPosition);
 
+
+    public bool TrySpawnGridItem(Item item)
+    {
+        for (int y = 0; y < Height; y++)
+        {
+            for (int x = 0; x < Width; x++)
+            {
+                var gridPosition = new GridPosition(x, y);
+                if (TryPlaceGridItem(gridPosition, item))
+                {
+                    item.gameObject.SetActive(true);
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
     public void SpawnGridItem(Item item)
     {
         for (int y = 0; y < Height; y++)
@@ -197,7 +181,9 @@ public class GridSystem
                 {
                     item.gameObject.SetActive(true);
                     return;
-                };
+                }
+
+                ;
             }
         }
 

@@ -20,7 +20,17 @@ public class WeaponInfoUI : MonoBehaviour
         HideInfo();
     }
 
+    protected void SetInfo(ItemData itemData, int level)
+    {
+        SetInfo(ImaginaryItem.Create(itemData, level));
+    }
+
     protected void SetInfo(Item item)
+    {
+        SetInfo(ImaginaryItem.Create(item));
+    }
+
+    protected void SetInfo(ImaginaryItem item)
     {
         HideInfo();
         if (item is null) return;
@@ -102,5 +112,89 @@ public class WeaponInfoUI : MonoBehaviour
     {
         textMeshProUGUI.text = stringBuilder.ToString();
         textMeshProUGUI.gameObject.SetActive(true);
+    }
+}
+
+public class ImaginaryItem
+{
+    public ItemData ItemData { get; private set; }
+    public int Level { get; private set; }
+
+    public static ImaginaryItem Create(Item item)
+    {
+        if (item is null)
+        {
+            return null;
+        }
+
+        return new ImaginaryItem
+        {
+            ItemData = item.ItemData,
+            Level = item.Level
+        };
+    }
+
+    public static ImaginaryItem Create(ItemData itemData, int level)
+    {
+        if (itemData is null)
+        {
+            return null;
+        }
+
+        return new ImaginaryItem
+        {
+            ItemData = itemData,
+            Level = level
+        };
+    }
+
+    public static bool operator ==(ImaginaryItem a, ImaginaryItem b)
+    {
+        if (a is null && b is null)
+        {
+            return true;
+        }
+
+        if (a is null || b is null)
+        {
+            return false;
+        }
+
+        return a.ItemData == b.ItemData && a.Level == b.Level;
+    }
+
+    public static bool operator !=(ImaginaryItem imaginaryItem, ImaginaryItem b)
+    {
+        return !(imaginaryItem == b);
+    }
+
+    public static bool operator ==(ImaginaryItem imaginaryItem, Item item)
+    {
+        if (imaginaryItem is null && item is null)
+        {
+            return true;
+        }
+
+        if (imaginaryItem is null || item is null)
+        {
+            return false;
+        }
+
+        return imaginaryItem.ItemData == item.ItemData && imaginaryItem.Level == item.Level;
+    }
+
+    public static bool operator !=(ImaginaryItem imaginaryItem, Item item)
+    {
+        return !(imaginaryItem == item);
+    }
+
+    public static bool operator ==(Item item, ImaginaryItem imaginaryItem)
+    {
+        return imaginaryItem == item;
+    }
+
+    public static bool operator !=(Item item, ImaginaryItem imaginaryItem)
+    {
+        return !(imaginaryItem == item);
     }
 }

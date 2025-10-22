@@ -48,7 +48,7 @@ public class PlayerCharacteristicsUI : MonoBehaviour
             oldUnit.Characteristics.OnHealthChanged -= PlayerHealthable_OnHealthChanged;
         }
 
-        UpdateCharacteristics(MouseController.Instance.GetActiveItem());
+        UpdateCharacteristics(MouseController.Instance.GetActiveImaginaryItem());
         newUnit.Characteristics.OnChanged += PlayerCharacteristics_OnChanged;
         newUnit.Characteristics.OnHealthChanged += PlayerHealthable_OnHealthChanged;
     }
@@ -83,7 +83,7 @@ public class PlayerCharacteristicsUI : MonoBehaviour
         _attackRangeText.text = $"RNG: {CurrentUnit.Characteristics.AttackRange}";
     }
 
-    private void UpdateCharacteristics(Item selectedItem)
+    private void UpdateCharacteristics(ImaginaryItem selectedItem)
     {
         if (selectedItem is null)
         {
@@ -97,7 +97,7 @@ public class PlayerCharacteristicsUI : MonoBehaviour
             return;
         }
 
-        var itemCharacteristics = selectedItem.Characteristics.CharacteristicsStruct;
+        var itemCharacteristics = selectedItem.ItemData.LevelCharacteristics[selectedItem.Level].CharacteristicsStruct;
         var characteristicsChanges = itemCharacteristics;
         var oldItem = CurrentUnit.Equipment.GetEquipmentSlot(slotTypes[0]).Item;
         if (oldItem is not null)
@@ -261,7 +261,7 @@ public class PlayerCharacteristicsUI : MonoBehaviour
 
     private void MouseController_OnSelectedItemChanged(Item item)
     {
-        UpdateCharacteristics(MouseController.Instance.GetActiveItem());
+        UpdateCharacteristics(MouseController.Instance.GetActiveImaginaryItem());
     }
 
     private void MouseController_OnHoveredItemChanged(MouseController.OnHoveredItemChangedEventArgs obj)
@@ -271,6 +271,6 @@ public class PlayerCharacteristicsUI : MonoBehaviour
             return;
         }
 
-        UpdateCharacteristics(MouseController.Instance.GetActiveItem());
+        UpdateCharacteristics(MouseController.Instance.GetActiveImaginaryItem());
     }
 }

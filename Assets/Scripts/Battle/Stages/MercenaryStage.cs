@@ -19,27 +19,27 @@ public class MercenaryStage : Stage
     {
     }
 
-    private ChoiceSuccessMessage TryBuy()
+    private SuccessMessage TryBuy()
     {
         if (!PlayerUnitsController.Instance.Group.CanAddNewUnit())
         {
-            return new ChoiceSuccessMessage(false, "В вашей команде нет места");
+            return new SuccessMessage(false, "В вашей команде нет места");
         }
 
         if (MoneySystem.Instance.Money < _cost)
         {
-            return new ChoiceSuccessMessage(false, "Недостаточно монет");
+            return new SuccessMessage(false, "Недостаточно монет");
         }
 
         PlayerUnitsController.Instance.Group.AddUnit(_unit);
         MoneySystem.Instance.Money -= _cost;
         CompleteStage();
-        return new ChoiceSuccessMessage(true, "Успех");
+        return new SuccessMessage(true, "Успех");
     }
 
-    private ChoiceSuccessMessage Reject()
+    private SuccessMessage Reject()
     {
         CompleteStage();
-        return new ChoiceSuccessMessage(true, "Успех");
+        return new SuccessMessage(true, "Успех");
     }
 }

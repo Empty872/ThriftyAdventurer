@@ -1,40 +1,55 @@
 using DefaultNamespace;
+using DefaultNamespace.UI;
+using UnityEngine;
 
 public class SelectedHoveredWeaponInfoUI : WeaponInfoUI
 {
     private Item SelectedItem => MouseController.Instance.SelectedItem;
     private Item HoveredItem => MouseController.Instance.HoveredItem;
+    public ImaginaryItem ShopItem => MouseController.Instance.ShopItem;
 
     private void OnEnable()
     {
         MouseController.Instance.OnSelectedItemChanged += MouseController_OnSelectedItemChanged;
         MouseController.Instance.OnHoveredItemChanged += MouseController_OnHoveredItemChanged;
+        ShopSlotDrawer.OnAnyHovered += ShopDrawer_OnAnyHovered;
     }
+
 
     private void OnDisable()
     {
         MouseController.Instance.OnSelectedItemChanged -= MouseController_OnSelectedItemChanged;
         MouseController.Instance.OnHoveredItemChanged -= MouseController_OnHoveredItemChanged;
+        ShopSlotDrawer.OnAnyHovered -= ShopDrawer_OnAnyHovered;
     }
 
+    
     private void MouseController_OnSelectedItemChanged(Item item)
     {
-        if (item is null)
-        {
-            SetInfo(HoveredItem);
-            return;
-        }
-
-        SetInfo(SelectedItem);
+        SetInfo(GetMostPriorityItem());
     }
 
     private void MouseController_OnHoveredItemChanged(MouseController.OnHoveredItemChangedEventArgs obj)
     {
+        SetInfo(GetMostPriorityItem());
+    }
+
+    private void ShopDrawer_OnAnyHovered(ItemData itemData, int level)
+    {
+        SetInfo(GetMostPriorityItem());
+    }
+
+    private ImaginaryItem GetMostPriorityItem()
+    {
         if (SelectedItem is not null)
         {
-            return;
+            return ImaginaryItem.Create(SelectedItem);
+        }
+        if (HoveredItem is not null)
+        {
+            return ImaginaryItem.Create(HoveredItem);
         }
 
-        SetInfo(obj.Item);
+        return ShopItem;
     }
 }
