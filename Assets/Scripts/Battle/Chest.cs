@@ -23,7 +23,6 @@ public class Chest : MonoBehaviour
         {
             var level = chestData.LevelChance.GetRandomElement();
             var item = ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem(level), level);
-            Debug.Log(item);
             _items.Add(item);
         }
 

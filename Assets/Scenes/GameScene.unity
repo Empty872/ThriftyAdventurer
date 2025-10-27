@@ -515,7 +515,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _group: {fileID: 778535621}
-  _playerUnit: {fileID: 0}
 --- !u!1001 &104908249
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2503,7 +2502,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _group: {fileID: 778535621}
-  _playerUnit: {fileID: 509556429}
 --- !u!1 &601520965
 GameObject:
   m_ObjectHideFlags: 0
@@ -3496,7 +3494,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _groupPoint: {fileID: 558041052}
-  _playerUnits:
+  _startPlayerUnits:
   - {fileID: 4778454776930398551}
   - {fileID: 509556429}
   _mainPlayerUnit: {fileID: 4778454776930398551}
@@ -3507,12 +3505,13 @@ MonoBehaviour:
   - {fileID: 1228879667}
   - {fileID: 1901659259}
   - {fileID: 588386108}
-  _unitsToGroupSlots:
-    _serializedList:
-    - Key: {fileID: 4778454776930398551}
-      Value: {fileID: 1228879667}
-    - Key: {fileID: 509556429}
-      Value: {fileID: 588386108}
+  _icons:
+  - {fileID: -398261911, guid: fae298e0e86c807469901e8ff85051a4, type: 3}
+  - {fileID: 951652222, guid: fae298e0e86c807469901e8ff85051a4, type: 3}
+  - {fileID: -269388431, guid: fae298e0e86c807469901e8ff85051a4, type: 3}
+  - {fileID: 407768378, guid: fae298e0e86c807469901e8ff85051a4, type: 3}
+  - {fileID: -2042997574, guid: fae298e0e86c807469901e8ff85051a4, type: 3}
+  - {fileID: 743817605, guid: fae298e0e86c807469901e8ff85051a4, type: 3}
 --- !u!4 &778535622
 Transform:
   m_ObjectHideFlags: 0
@@ -6870,7 +6869,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _group: {fileID: 778535621}
-  _playerUnit: {fileID: 4778454776930398551}
 --- !u!1 &1236021924
 GameObject:
   m_ObjectHideFlags: 0
@@ -9919,7 +9917,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _group: {fileID: 778535621}
-  _playerUnit: {fileID: 0}
 --- !u!1 &1910129245
 GameObject:
   m_ObjectHideFlags: 0
@@ -10027,7 +10024,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _group: {fileID: 778535621}
-  _playerUnit: {fileID: 0}
 --- !u!1001 &1937040932
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10789,7 +10785,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _group: {fileID: 778535621}
-  _playerUnit: {fileID: 0}
 --- !u!1001 &2070890578
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11217,6 +11212,7 @@ MonoBehaviour:
   _itemColorDataContainer: {fileID: 11400000, guid: f4c7a5529c6ea9b448cf56ff8faa1023, type: 2}
   _levelItemContainer: {fileID: 11400000, guid: 060633b8e3432a34b896f89c937ccc65, type: 2}
   _costEnemyContainer: {fileID: 11400000, guid: ceaf5fa85c9457544867359682edfc64, type: 2}
+  _costBossContainer: {fileID: 11400000, guid: 543517735866c534980802dfb797b43a, type: 2}
   _chestChanceContainer: {fileID: 11400000, guid: 3acfcbe57af550a409a7e00458db59af, type: 2}
   _stageChanceContainer: {fileID: 11400000, guid: dc63d234dfe607a42bf57eedb2a50d6a, type: 2}
 --- !u!4 &2126224175

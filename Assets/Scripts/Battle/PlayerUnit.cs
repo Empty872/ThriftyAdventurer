@@ -11,14 +11,16 @@ public class PlayerUnit : Unit
     private List<Enemy> _enemies;
     private float _interactionRange = 1.5f;
     private float _closeRange = 0.1f;
+    private Sprite _icon;
     private Equipment _equipment;
+    public Sprite Icon => _icon;
+
     public Equipment Equipment => _equipment;
 
     protected override void Awake()
     {
         base.Awake();
         _equipment = new Equipment();
-        
     }
 
     private void Start()
@@ -85,4 +87,20 @@ public class PlayerUnit : Unit
 
     protected override UnitCharacteristics GetStartCharacteristics() =>
         new PlayerUnitCharacteristics(_startCharacteristicsStruct);
+
+    public void SetIcon(Sprite icon)
+    {
+        _icon = icon;
+    }
+
+    public void ThrowEquipment()
+    {
+        foreach (var equipmentSlot in Equipment.EquipmentSlots)
+        {
+            if (equipmentSlot.Item is not null)
+            {
+                LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(equipmentSlot.Item);
+            }
+        }
+    }
 }

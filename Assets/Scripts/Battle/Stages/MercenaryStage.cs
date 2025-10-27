@@ -15,9 +15,6 @@ public class MercenaryStage : Stage
     }
 
     public override StageType GetStageType() => StageType.Mercenary;
-    public override void Initialize()
-    {
-    }
 
     private SuccessMessage TryBuy()
     {

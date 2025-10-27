@@ -3,5 +3,6 @@
     Battle,
     Treasure,
     Mercenary,
-    Shop
+    Shop,
+    Boss
 }

@@ -4,7 +4,7 @@ using UnityEngine;
 public class GroupSlot : MonoBehaviour
 {
     [SerializeField] private Group _group;
-    [SerializeField] private PlayerUnit _playerUnit;
+    private PlayerUnit _playerUnit;
 
     public PlayerUnit PlayerUnit
     {

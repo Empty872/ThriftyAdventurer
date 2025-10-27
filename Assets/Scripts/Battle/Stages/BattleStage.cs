@@ -5,12 +5,11 @@ using UnityEngine;
 
 public class BattleStage : Stage
 {
-    private List<Enemy> _enemies = new();
-    private BiomeType _biomeType;
-    [SerializeField] private Collider _enemiesZone;
+    protected List<Enemy> _enemies = new();
+    [SerializeField] protected Collider _enemiesZone;
     public List<Enemy> Enemies => _enemies;
 
-    private void Enemy_OnDied(Enemy enemy)
+    protected void Enemy_OnDied(Enemy enemy)
     {
         _enemies.Remove(enemy);
         if (_enemies.Count == 0) CompleteStage();
@@ -26,13 +25,13 @@ public class BattleStage : Stage
 
     public override StageType GetStageType() => StageType.Battle;
 
-    public override void Initialize()
+    public override void Initialize(BiomeType biomeType)
     {
-        _biomeType = GameController.Instance.BiomeType;
+        base.Initialize(biomeType);
         Initialize(GameController.Instance.CurrentStageIndex);
     }
 
-    public void Initialize(int totalCost)
+    public virtual void Initialize(int totalCost)
     {
         var enemiesCosts = DataHolder.Instance.GetEnemiesCosts(_biomeType);
         while (totalCost > 0)
@@ -46,5 +45,5 @@ public class BattleStage : Stage
     }
 
 
-    private Vector3 GetRandomPositionForEnemy() => _enemiesZone.bounds.GetRandomPoint();
+    protected Vector3 GetRandomPositionForEnemy() => _enemiesZone.bounds.GetRandomPoint();
 }

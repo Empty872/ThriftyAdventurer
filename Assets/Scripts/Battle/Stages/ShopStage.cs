@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using DefaultNamespace.Battle;
 using DefaultNamespace.UI;
 
 public class ShopStage : Stage
@@ -14,8 +15,9 @@ public class ShopStage : Stage
 
     public override StageType GetStageType() => StageType.Shop;
 
-    public override void Initialize()
+    public override void Initialize(BiomeType biomeType)
     {
+        base.Initialize(biomeType);
         InitGoods();
     }
 

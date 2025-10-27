@@ -33,7 +33,7 @@ public class Attackable : MonoBehaviour
     {
         _unitAnimator.OnBowAnimationEnded += UnitAnimator_OnBowAnimationEnded;
         _unitAnimator.OnSwordAnimationHitted += UnitAnimator_OnSwordAnimationHitted;
-        _unitAnimator.OnFistAnimationHitted += UnitAnimator_OnSwordAnimationHitted;
+        _unitAnimator.OnFistAnimationHitted += UnitAnimator_OnFistAnimationHitted;
         _unitAnimator.OnSpellAnimationHitted += UnitAnimatorOnSpellAnimationHitted;
         _unitAnimator.OnThrowingAnimationHitted += UnitAnimator_OnThrowingAnimationHitted;
         _unitAnimator.OnStompAnimationHitted += UnitAnimator_OnStompAnimationHitted;
@@ -162,6 +162,7 @@ public class Attackable : MonoBehaviour
         var finalDamage = damage / (1 + defense / 30);
         healthable.TakeDamage(finalDamage);
     }
+
     public void ChangeMainWeapon(Item weapon)
     {
         if (weapon is not null && weapon.ItemData.EquipmentType is not EquipmentType.MainWeapon)
@@ -179,6 +180,7 @@ public class Attackable : MonoBehaviour
         {
             throw new Exception($"{weapon} must be {EquipmentType.SecondaryWeapon}");
         }
+
         OnSecondaryWeaponChanged?.Invoke(weapon);
     }
 }

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using DefaultNamespace.Battle;
+using UnityEngine;
 
 public class TreasureStage : Stage
 {
@@ -14,8 +15,9 @@ public class TreasureStage : Stage
 
     public override StageType GetStageType() => StageType.Treasure;
 
-    public override void Initialize()
+    public override void Initialize(BiomeType biomeType)
     {
+        base.Initialize(biomeType);
         InitializeRandom();
     }
 

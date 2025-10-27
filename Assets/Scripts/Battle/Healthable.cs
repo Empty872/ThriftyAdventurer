@@ -6,6 +6,7 @@ public class Healthable : MonoBehaviour
 {
     public Unit Unit { get; private set; }
     public event Action OnDied;
+    public static event Action<Unit> OnAnyDied;
 
     private void Awake()
     {
@@ -24,6 +25,11 @@ public class Healthable : MonoBehaviour
     private void Die()
     {
         OnDied?.Invoke();
+        OnAnyDied?.Invoke(Unit);
+        if (Unit is PlayerUnit playerUnit)
+        {
+            playerUnit.ThrowEquipment();
+        }
         Destroy(gameObject);
     }
 }

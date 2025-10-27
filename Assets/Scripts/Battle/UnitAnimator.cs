@@ -242,16 +242,34 @@ public class UnitAnimator : MonoBehaviour
 
     public void HideMainWeapon()
     {
-        _oneArmMeleeCollector.HideWeapon();
-        _bowsCollector.HideWeapon();
-        _arrowsCollector.HideWeapon();
-        _magicStaffsCollector.HideWeapon();
+        if (_oneArmMeleeCollector is not null)
+        {
+            _oneArmMeleeCollector.HideWeapon();
+        }
+        if (_bowsCollector is not null)
+        {
+            _bowsCollector.HideWeapon();
+        }
+        if (_oneArmMeleeCollector is not null)
+        {
+            _arrowsCollector.HideWeapon();
+        }
+        if (_oneArmMeleeCollector is not null)
+        {
+            _magicStaffsCollector.HideWeapon();
+        }
     }
 
     public void HideSecondaryWeapon()
     {
-        _arrowsCollector.HideWeapon();
-        _shieldsCollector.HideWeapon();
+        if (_arrowsCollector is not null)
+        {
+            _arrowsCollector.HideWeapon();
+        }
+        if (_shieldsCollector is not null)
+        {
+            _shieldsCollector.HideWeapon();
+        }
     }
 
     private void EquipOneArmMelee(Item weapon)
@@ -289,6 +307,7 @@ public class UnitAnimator : MonoBehaviour
 
     public void OnSwordAnimationHittedInvoke()
     {
+        Debug.Log("Sword animation hitted");
         OnSwordAnimationHitted?.Invoke();
     }
 

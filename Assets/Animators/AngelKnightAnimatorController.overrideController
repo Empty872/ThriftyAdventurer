@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AngelKnightAnimatorController
+  m_Controller: {fileID: 9100000, guid: 05a4a155d9d1d7e40b57771ff660fb6d, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 99f40a9a45d55db4e937db90555c1fec, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: d04dfd5bf3139e34585bc2c86c58fec9, type: 2}
+  - m_OriginalClip: {fileID: -203655887218126122, guid: 5603ddf91771cb6478d0fee6ba58294b, type: 3}
+    m_OverrideClip: {fileID: -4347079321876256949, guid: 9ae1a69036eba2441a1b5dc8d7f8e674, type: 3}
+  - m_OriginalClip: {fileID: -203655887218126122, guid: 3b30aa40cf5932d499e6f39db1c2d4d6, type: 3}
+    m_OverrideClip: {fileID: -4347079321876256949, guid: 9ae1a69036eba2441a1b5dc8d7f8e674, type: 3}

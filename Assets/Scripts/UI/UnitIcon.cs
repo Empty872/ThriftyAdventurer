@@ -26,12 +26,16 @@ namespace DefaultNamespace.UI
             yield return null;
             _startPosition = transform.position;
         }
-            
+
 
         public void Visualize(PlayerUnit unit)
         {
             Unit = unit;
             _image.enabled = unit is not null;
+            if (unit is not null)
+            {
+                _image.sprite = unit.Icon;
+            }
         }
 
         public void OnBeginDrag(PointerEventData eventData)
@@ -63,6 +67,7 @@ namespace DefaultNamespace.UI
             {
                 return;
             }
+
             ResetIcon();
         }
 

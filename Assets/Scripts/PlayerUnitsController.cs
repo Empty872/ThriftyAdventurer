@@ -25,10 +25,8 @@ namespace DefaultNamespace
         }
         public event Action<PlayerUnit, PlayerUnit> OnCurrentUnitChanged;
 
-        protected override void Awake()
+        private void Start()
         {
-            base.Awake();
-
             if (PlayerUnits.Count == 0)
             {
                 throw new Exception($"Place at least one player unit in {PlayerUnits}");
