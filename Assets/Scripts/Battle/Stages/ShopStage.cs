@@ -5,7 +5,7 @@ using DefaultNamespace.UI;
 
 public class ShopStage : Stage
 {
-    private Dictionary<int, ItemData> _goods;
+    private Dictionary<int, BaseItemData> _goods;
 
     public override void StartStage()
     {
@@ -27,7 +27,7 @@ public class ShopStage : Stage
         var goods = new List<Product>();
         for (int i = 0; i < 6; i++)
         {
-            goods.Add(new Product(DataHolder.Instance.GetRandomItem(), 1, 0));
+            goods.Add(new Product(DataHolder.Instance.GetRandomEquipmentItem(), 1, 0));
         }
 
         ShopDrawer.Instance.Init(goods, CompleteStage);
@@ -36,27 +36,35 @@ public class ShopStage : Stage
 
 public class Product
 {
-    public ItemData ItemData;
+    public BaseItem Item;
     public int Level;
     public int Cost;
     public Func<SuccessMessage> TryBuyFunction;
 
-    public Product(ItemData itemData, int level, int cost)
+    public Product(BaseItem item, int level, int cost)
     {
-        ItemData = itemData;
+        Item = item;
         Level = level;
         Cost = cost;
-        TryBuyFunction = () => TryBuy(itemData, cost);
+        TryBuyFunction = () => TryBuy(item, cost);
     }
 
-    private SuccessMessage TryBuy(ItemData itemData, int cost)
+    public Product(EquipmentItem item, int level, int cost)
+    {
+        Item = item.GetComponent<BaseItem>();
+        Level = level;
+        Cost = cost;
+        TryBuyFunction = () => TryBuy(Item, cost);
+    }
+
+    private SuccessMessage TryBuy(BaseItem item, int cost)
     {
         if (cost > MoneySystem.Instance.Money)
         {
             return SuccessMessage.NotEnoughMoneyCreate();
         }
 
-        LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(ItemFactory.Instance.Create(itemData));
+        LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(ItemFactory.Instance.Create(item));
         MoneySystem.Instance.Money -= cost;
         return SuccessMessage.SuccessCreate();
     }

@@ -7,12 +7,12 @@ using UnityEngine;
 
 public class BowsCollector : WeaponsCollector
 {
-    [SerializeField] private SerializedDictionary<ItemData, Bow> _weapons;
+    [SerializeField] private SerializedDictionary<BaseItemData, Bow> _weapons;
     [SerializeField] private Bow _defaultWeapon;
     private Bow _currentWeapon;
 
 
-    protected override Dictionary<ItemData, GameObject> GetWeapons() =>
+    protected override Dictionary<BaseItemData, GameObject> GetWeapons() =>
         _weapons.ToDictionary(pair => pair.Key, pair => pair.Value.gameObject);
 
     protected override GameObject GetDefaultWeapon() => _defaultWeapon.gameObject;

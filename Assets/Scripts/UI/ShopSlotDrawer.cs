@@ -15,7 +15,7 @@ namespace DefaultNamespace.UI
         [SerializeField] private Button _buyButton;
         private Func<SuccessMessage> _buttonFunction;
         private Product _product;
-        public static event Action<ItemData, int> OnAnyHovered;
+        public static event Action<BaseItemData, int> OnAnyHovered;
 
         private void OnEnable()
         {
@@ -30,15 +30,21 @@ namespace DefaultNamespace.UI
         public void SetProduct(Product product)
         {
             _product = product;
-            _itemImage.sprite = product.ItemData.Image;
-            _itemName.text = product.ItemData.Name;
+            _itemImage.sprite = product.Item.ItemData.Image;
+            _itemName.text = product.Item.ItemData.Name;
             _itemCost.text = product.Cost.ToString();
             _buttonFunction = product.TryBuyFunction;
         }
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            MouseController.Instance.ShopItem = ImaginaryItem.Create(_product.ItemData, _product.Level);
+            if (!_product.Item.TryGetComponent(out EquipmentItem equipmentItem))
+            {
+                return;
+            }
+
+            MouseController.Instance.ShopItem =
+                ImaginaryItem.Create(equipmentItem, _product.Level);
         }
 
         public void OnPointerExit(PointerEventData eventData)

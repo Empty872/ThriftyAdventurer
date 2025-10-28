@@ -20,12 +20,8 @@ public class WeaponInfoUI : MonoBehaviour
         HideInfo();
     }
 
-    protected void SetInfo(ItemData itemData, int level)
-    {
-        SetInfo(ImaginaryItem.Create(itemData, level));
-    }
 
-    protected void SetInfo(Item item)
+    protected void SetInfo(BaseItem item)
     {
         SetInfo(ImaginaryItem.Create(item));
     }
@@ -34,8 +30,14 @@ public class WeaponInfoUI : MonoBehaviour
     {
         HideInfo();
         if (item is null) return;
-        var itemData = item.ItemData;
-        _nameText.text = itemData.Name;
+        var baseItemData = item.ItemData;
+        var equipmentItemData = item.EquipmentItemData;
+        if (equipmentItemData is null)
+        {
+            return;
+        }
+
+        _nameText.text = baseItemData.Name;
         var healthText = new StringBuilder("HP: ");
         var needShowHealthText = false;
         var attackText = new StringBuilder("ATK: ");
@@ -53,7 +55,7 @@ public class WeaponInfoUI : MonoBehaviour
         var attackRangeText = new StringBuilder("RNG: ");
         var needShowAttackRangeText = false;
         var isFirst = true;
-        foreach (var levelCharacteristics in itemData.LevelCharacteristics)
+        foreach (var levelCharacteristics in equipmentItemData.LevelCharacteristics)
         {
             var characteristics = levelCharacteristics.Value.CharacteristicsStruct;
             var needColor = levelCharacteristics.Key == item.Level;
@@ -117,37 +119,50 @@ public class WeaponInfoUI : MonoBehaviour
 
 public class ImaginaryItem
 {
-    public ItemData ItemData { get; private set; }
+    public BaseItemData ItemData { get; private set; }
+    public EquipmentItemData EquipmentItemData { get; private set; }
     public int Level { get; private set; }
 
-    public static ImaginaryItem Create(Item item)
+    public static ImaginaryItem Create(BaseItem item)
     {
         if (item is null)
         {
             return null;
         }
 
+        EquipmentItemData equipmentItemData = null;
+        int level = 0;
+        if (item.TryGetComponent(out EquipmentItem equipmentItem))
+        {
+            equipmentItemData = equipmentItem.EquipmentItemData;
+            level = equipmentItem.Level;
+        }
+
+
+        // GetComponent<EquipmentItem>() is not null){}} 
         return new ImaginaryItem
         {
             ItemData = item.ItemData,
-            Level = item.Level
+            EquipmentItemData = equipmentItemData,
+            Level = level
         };
     }
 
-    public static ImaginaryItem Create(ItemData itemData, int level)
+    public static ImaginaryItem Create(EquipmentItem equipmentItem, int level)
     {
-        if (itemData is null)
+        if (equipmentItem is null)
         {
             return null;
         }
 
         return new ImaginaryItem
         {
-            ItemData = itemData,
+            ItemData = equipmentItem.GetComponent<BaseItem>().ItemData,
+            EquipmentItemData = equipmentItem.EquipmentItemData,
             Level = level
         };
     }
-
+    
     public static bool operator ==(ImaginaryItem a, ImaginaryItem b)
     {
         if (a is null && b is null)
@@ -160,7 +175,7 @@ public class ImaginaryItem
             return false;
         }
 
-        return a.ItemData == b.ItemData && a.Level == b.Level;
+        return a.ItemData == b.ItemData && a.EquipmentItemData == b.EquipmentItemData && a.Level == b.Level;
     }
 
     public static bool operator !=(ImaginaryItem imaginaryItem, ImaginaryItem b)
@@ -168,7 +183,7 @@ public class ImaginaryItem
         return !(imaginaryItem == b);
     }
 
-    public static bool operator ==(ImaginaryItem imaginaryItem, Item item)
+    public static bool operator ==(ImaginaryItem imaginaryItem, BaseItem item)
     {
         if (imaginaryItem is null && item is null)
         {
@@ -180,20 +195,20 @@ public class ImaginaryItem
             return false;
         }
 
-        return imaginaryItem.ItemData == item.ItemData && imaginaryItem.Level == item.Level;
+        return imaginaryItem.ItemData == item.ItemData;
     }
 
-    public static bool operator !=(ImaginaryItem imaginaryItem, Item item)
+    public static bool operator !=(ImaginaryItem imaginaryItem, BaseItem item)
     {
         return !(imaginaryItem == item);
     }
 
-    public static bool operator ==(Item item, ImaginaryItem imaginaryItem)
+    public static bool operator ==(BaseItem item, ImaginaryItem imaginaryItem)
     {
         return imaginaryItem == item;
     }
 
-    public static bool operator !=(Item item, ImaginaryItem imaginaryItem)
+    public static bool operator !=(BaseItem item, ImaginaryItem imaginaryItem)
     {
         return !(imaginaryItem == item);
     }

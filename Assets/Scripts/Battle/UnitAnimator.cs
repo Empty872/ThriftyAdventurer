@@ -127,27 +127,27 @@ public class UnitAnimator : MonoBehaviour
     // {
     //     ChangeWeapon(weaponType);
     // }
-    private void Attackable_OnMainWeaponChanged(Item weapon)
+    private void Attackable_OnMainWeaponChanged(EquipmentItem weapon)
     {
         ChangeMainWeapon(weapon);
     }
 
-    private void Attackable_OnSecondaryWeaponChanged(Item weapon)
+    private void Attackable_OnSecondaryWeaponChanged(EquipmentItem weapon)
     {
         ChangeSecondaryWeapon(weapon);
     }
 
-    private void ChangeMainWeapon(Item weapon)
+    private void ChangeMainWeapon(EquipmentItem weapon)
     {
         HideMainWeapon();
 
-        if (weapon is null || weapon.ItemData.WeaponType is WeaponType.Unique)
+        if (weapon is null || weapon.EquipmentItemData.WeaponType is WeaponType.Unique)
         {
             return;
         }
 
 
-        switch (weapon.ItemData.WeaponType)
+        switch (weapon.EquipmentItemData.WeaponType)
         {
             case WeaponType.OneArmMelee:
                 EquipOneArmMelee(weapon);
@@ -170,27 +170,27 @@ public class UnitAnimator : MonoBehaviour
             case WeaponType.Unique:
                 break;
             default:
-                throw new ArgumentOutOfRangeException(nameof(weapon.ItemData.WeaponType), weapon.ItemData.WeaponType,
+                throw new ArgumentOutOfRangeException(nameof(weapon.EquipmentItemData.WeaponType), weapon.EquipmentItemData.WeaponType,
                     null);
         }
     }
 
-    private void ChangeSecondaryWeapon(Item weapon)
+    private void ChangeSecondaryWeapon(EquipmentItem weapon)
     {
         HideSecondaryWeapon();
 
-        if (weapon is null || weapon.ItemData.WeaponType is WeaponType.Unique)
+        if (weapon is null || weapon.EquipmentItemData.WeaponType is WeaponType.Unique)
         {
             return;
         }
 
-        switch (weapon.ItemData.WeaponType)
+        switch (weapon.EquipmentItemData.WeaponType)
         {
             case WeaponType.Shield:
                 EquipShield(weapon);
                 break;
             default:
-                throw new ArgumentOutOfRangeException(nameof(weapon.ItemData.WeaponType), weapon.ItemData.WeaponType,
+                throw new ArgumentOutOfRangeException(nameof(weapon.EquipmentItemData.WeaponType), weapon.EquipmentItemData.WeaponType,
                     null);
         }
     }
@@ -272,30 +272,30 @@ public class UnitAnimator : MonoBehaviour
         }
     }
 
-    private void EquipOneArmMelee(Item weapon)
+    private void EquipOneArmMelee(EquipmentItem weapon)
     {
         _oneArmMeleeCollector.ShowWeapon(weapon);
         // _sword.SetActive(true);
     }
 
-    private void EquipBow(Item weapon)
+    private void EquipBow(EquipmentItem weapon)
     {
         _bowsCollector.ShowWeapon(weapon);
         // _bow.SetActive(true);
     }
 
-    private void EquipStaff(Item weapon)
+    private void EquipStaff(EquipmentItem weapon)
     {
         _magicStaffsCollector.ShowWeapon(weapon);
         // _staff.SetActive(true);
     }
 
-    private void EquipArrow(Item weapon)
+    private void EquipArrow(EquipmentItem weapon)
     {
         _arrowsCollector.ShowWeapon(weapon);
     }
 
-    private void EquipShield(Item weapon)
+    private void EquipShield(EquipmentItem weapon)
     {
         _shieldsCollector.ShowWeapon(weapon);
     }

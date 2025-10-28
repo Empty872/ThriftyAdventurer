@@ -32,7 +32,7 @@ public class DataHolder : MonoSingleton<DataHolder>
 
     public Color GetGridColor(GridCellState gridCellState) => UniversalGet(_gridColorDataContainer, gridCellState);
     public Color GetGridItemColor(int level) => UniversalGet(_itemColorDataContainer, level);
-    public List<ItemData> GetItems(int level) => UniversalGet(_levelItemContainer, level);
+    public List<EquipmentItem> GetEquipmentItems(int level) => UniversalGet(_levelItemContainer, level);
 
     public List<Enemy> GetEnemies(BiomeType biomeType, int cost)
     {
@@ -63,8 +63,8 @@ public class DataHolder : MonoSingleton<DataHolder>
         throw new ArgumentException("No element");
     }
 
-    public ItemData GetRandomItem(int level = 1)
+    public EquipmentItem GetRandomEquipmentItem(int level = 1)
     {
-        return GetItems(level).GetRandomElement();
+        return GetEquipmentItems(level).GetRandomElement();
     }
 }

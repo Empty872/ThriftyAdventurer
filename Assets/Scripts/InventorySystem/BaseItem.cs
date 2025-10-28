@@ -1,0 +1,117 @@
+﻿using System;
+using System.Collections.Generic;
+using DefaultNamespace;
+using UnityEngine;
+using UnityEngine.UI;
+
+
+public class BaseItem : MonoBehaviour
+{
+    [SerializeField] private Transform _gridSystemVisualSinglePrefab;
+    [SerializeField] private BaseItemData _itemData;
+    [SerializeField] private Image _image;
+    private List<Image> _cellsImages = new();
+    public GridSystem LastGridSystem { get; private set; }
+    public GridPosition LastGridPosition { get; private set; }
+    public float CellSize => LevelGrid.Instance.CellSize;
+    public BaseItemData ItemData => _itemData;
+    public int Width => _itemData.Width;
+    public int Height => _itemData.Height;
+    public BoolMatrix Grid => _itemData.Grid;
+    public bool IsSelected { get; private set; }
+    public Image Image => _image;
+
+    public class GridItemMovedEventArgs : EventArgs
+    {
+        public GridSystem fromGridSystem;
+        public GridSystem toGridSystem;
+        public GridPosition fromGridPosition;
+        public GridPosition toGridPosition;
+        public BaseItemData itemData;
+    }
+
+    public static event EventHandler<GridItemMovedEventArgs> AnyGridItemMoved;
+    public static event EventHandler<GridItemMovedEventArgs> AnyGridItemPlaced;
+
+
+    private void Awake()
+    {
+        Initialise(_itemData);
+    }
+
+    private void Visualize()
+    {
+        for (int x = 0; x < Width; x++)
+        {
+            for (int y = 0; y < Height; y++)
+            {
+                if (Grid[x][y] is false) continue;
+                var cell = Instantiate(_gridSystemVisualSinglePrefab,
+                    transform.position + new Vector3(x - (float)(Width - 1) / 2, y - (float)(Height - 1) / 2, 0) *
+                    CellSize,
+                    Quaternion.identity);
+                cell.SetParent(transform);
+                _image.transform.SetAsLastSibling();
+                // cell.GetComponent<Button>().onClick.AddListener(OnClick);
+                var image = cell.GetComponentInChildren<Image>();
+                image.color = DataHolder.Instance.GetGridItemColor(1);
+                _cellsImages.Add(image);
+            }
+        }
+    }
+
+
+    public void TestInvoke(GridItemMovedEventArgs gridItemMovedEventArgs)
+    {
+        AnyGridItemMoved?.Invoke(this, gridItemMovedEventArgs);
+    }
+
+    public GridPosition GetStartGridPosition()
+    {
+        var worldPosition = (Vector2)transform.position -
+                            new Vector2(Width - 1, Height - 1) * CellSize / 2;
+        var gridSystem = LevelGrid.Instance.GetGridSystem(worldPosition);
+        if (gridSystem is null) return new GridPosition(-1, -1);
+        return gridSystem.GetGridPosition(worldPosition);
+    }
+
+    public Vector2 GetGridOffset()
+    {
+        return _itemData.DragSide switch
+        {
+            Side.Center => Vector2.zero,
+            Side.Left => Vector2.left * (Width - 1) / 2 * CellSize,
+            Side.Right => Vector2.right * (Width - 1) / 2 * CellSize,
+            Side.Bottom => Vector2.down * (Width - 1) / 2 * CellSize,
+            Side.Top => Vector2.up * (Width - 1) / 2 * CellSize,
+            Side.LeftBottom => (Vector2.left * (Width - 1) + Vector2.down * (Height - 1)) / 2 * CellSize,
+            Side.LeftTop => (Vector2.left * (Width - 1) + Vector2.up * (Height - 1)) / 2 * CellSize,
+            Side.RightBottom => (Vector2.right * (Width - 1) + Vector2.down * (Height - 1)) / 2 * CellSize,
+            Side.RightTop => (Vector2.right * (Width - 1) + Vector2.up * (Height - 1)) / 2 * CellSize,
+            _ => throw new ArgumentOutOfRangeException()
+        };
+    }
+
+    public void Visualise(Color color)
+    {
+        foreach (var image in _cellsImages)
+        {
+            image.color = color;
+        }
+    }
+
+    public void SetLastGridPosition(GridSystem gridSystem, GridPosition gridPosition)
+    {
+        LastGridSystem = gridSystem;
+        LastGridPosition = gridPosition;
+    }
+
+    private void Initialise(BaseItemData itemData)
+    {
+        _itemData = itemData;
+        Visualize();
+
+        _image.sprite = _itemData.Image;
+        _image.rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
+    }
+}

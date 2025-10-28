@@ -2,6 +2,6 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "LevelItemContainer", menuName = "ScriptableObjects/LevelItemContainer")]
-public class LevelItemContainer : ScriptableDataContainer<int, List<ItemData>>
+public class LevelItemContainer : ScriptableDataContainer<int, List<EquipmentItem>>
 {
 }

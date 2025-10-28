@@ -6,12 +6,12 @@ using UnityEngine;
 
 public class MagicStaffsCollector : WeaponsCollector
 {
-    [SerializeField] private SerializedDictionary<ItemData, MagicStaff> _weapons;
+    [SerializeField] private SerializedDictionary<BaseItemData, MagicStaff> _weapons;
     [SerializeField] private MagicStaff _defaultWeapon;
     private MagicStaff _currentWeapon;
 
 
-    protected override Dictionary<ItemData, GameObject> GetWeapons() =>
+    protected override Dictionary<BaseItemData, GameObject> GetWeapons() =>
         _weapons.ToDictionary(pair => pair.Key, pair => pair.Value.gameObject);
 
     protected override GameObject GetDefaultWeapon() => _defaultWeapon.gameObject;

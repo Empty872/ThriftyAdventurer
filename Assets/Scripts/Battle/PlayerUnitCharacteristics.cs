@@ -3,7 +3,7 @@ public class PlayerUnitCharacteristics : UnitCharacteristics
 {
     private PlayerUnit _playerUnit;
 
-    public void UpdateInfo(Item oldItem, Item newItem)
+    public void UpdateInfo(EquipmentItem oldItem, EquipmentItem newItem)
     {
         var oldMaxHealth = MaxHealth;
 

@@ -44,7 +44,7 @@ public class PlayerUnit : Unit
         }
     }
 
-    private void EquipmentSlot_OnItemChanged(EquipmentSlot equipmentSlot, Item oldItem, Item newItem)
+    private void EquipmentSlot_OnItemChanged(EquipmentSlot equipmentSlot, EquipmentItem oldItem, EquipmentItem newItem)
     {
         ((PlayerUnitCharacteristics)Characteristics).UpdateInfo(oldItem, newItem);
         if (equipmentSlot.EquipmentType is EquipmentType.MainWeapon)
@@ -99,7 +99,7 @@ public class PlayerUnit : Unit
         {
             if (equipmentSlot.Item is not null)
             {
-                LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(equipmentSlot.Item);
+                LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(equipmentSlot.Item.BaseItem);
             }
         }
     }

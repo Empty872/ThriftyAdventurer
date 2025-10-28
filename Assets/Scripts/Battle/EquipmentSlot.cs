@@ -6,9 +6,9 @@ namespace DefaultNamespace.Battle
     public class EquipmentSlot
     {
         private Equipment _equipment;
-        private Item _item;
+        private EquipmentItem _item;
         private EquipmentSlot _blockedBy;
-        public Item Item
+        public EquipmentItem Item
         {
             get => _item;
             private set
@@ -30,7 +30,7 @@ namespace DefaultNamespace.Battle
 
         public EquipmentType EquipmentType { get; private set; }
         public EquipmentSlotType EquipmentSlotType { get; private set; }
-        public event Action<EquipmentSlot, Item, Item> OnItemChanged;
+        public event Action<EquipmentSlot, EquipmentItem, EquipmentItem> OnItemChanged;
         public event Action<EquipmentSlot, EquipmentSlot> OnBlocked;
 
         public EquipmentSlot(Equipment equipment, EquipmentSlotType equipmentSlotType)
@@ -41,7 +41,7 @@ namespace DefaultNamespace.Battle
         }
 
 
-        public Item TryInteract(Item item)
+        public EquipmentItem TryInteract(EquipmentItem item)
         {
             if (item is null)
             {
@@ -51,7 +51,7 @@ namespace DefaultNamespace.Battle
             return TryUseItem(item);
         }
 
-        private Item TryTakeGridItem()
+        public EquipmentItem TryTakeGridItem()
         {
             if (Item is null)
             {
@@ -64,9 +64,9 @@ namespace DefaultNamespace.Battle
             return gridItem;
         }
 
-        private Item TryUseItem(Item item)
+        public EquipmentItem TryUseItem(EquipmentItem item)
         {
-            if (item.ItemData.EquipmentType != EquipmentType)
+            if (item.EquipmentItemData.EquipmentType != EquipmentType)
             {
                 return item;
             }
@@ -84,9 +84,9 @@ namespace DefaultNamespace.Battle
             return null;
         }
 
-        private Item TryPlaceGridItem(Item item)
+        private EquipmentItem TryPlaceGridItem(EquipmentItem item)
         {
-            if (BlockedBy is not null || item.ItemData.EquipmentType != EquipmentType)
+            if (BlockedBy is not null || item.EquipmentItemData.EquipmentType != EquipmentType)
             {
                 return item;
             }
@@ -99,7 +99,7 @@ namespace DefaultNamespace.Battle
                 oldItem.gameObject.SetActive(true);
             }
 
-            foreach (var slotType in item.ItemData.ExtraSlots)
+            foreach (var slotType in item.EquipmentItemData.ExtraSlots)
             {
                 _equipment.GetEquipmentSlot(slotType).Block(this);
             }
@@ -107,14 +107,14 @@ namespace DefaultNamespace.Battle
             return oldItem;
         }
 
-        private bool TryMergeGridItem(Item item) => Item.TryMerge(item);
+        private bool TryMergeGridItem(EquipmentItem item) => Item.TryMerge(item);
 
         public void RemoveItemToInventory()
         {
             var item = TryTakeGridItem();
             if (item is not null)
             {
-                LevelGrid.Instance.InventoryGridSystem.SpawnGridItem(item);
+                LevelGrid.Instance.InventoryGridSystem.SpawnGridItem(item.BaseItem);
             }
         }
 
@@ -125,9 +125,9 @@ namespace DefaultNamespace.Battle
             RemoveItemToInventory();
         }
 
-        private void OtherSlot_OnItemChanged(EquipmentSlot slot, Item oldItem, Item newItem)
+        private void OtherSlot_OnItemChanged(EquipmentSlot slot, EquipmentItem oldItem, EquipmentItem newItem)
         {
-            if (newItem is null || !newItem.ItemData.ExtraSlots.Contains(EquipmentSlotType))
+            if (newItem is null || !newItem.EquipmentItemData.ExtraSlots.Contains(EquipmentSlotType))
             {
                 BlockedBy = null;
             }

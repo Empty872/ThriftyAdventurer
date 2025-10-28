@@ -7,9 +7,9 @@ namespace DefaultNamespace
 {
     public class MouseController : MonoSingleton<MouseController>
     {
-        private Item _selectedItem;
+        private BaseItem _selectedItem;
         // private Item _hoveredItem;
-        public Item SelectedItem
+        public BaseItem SelectedItem
         {
             get => _selectedItem;
             private set
@@ -20,17 +20,17 @@ namespace DefaultNamespace
         }
         private ImaginaryItem _shopItem;
         public ImaginaryItem ShopItem { get; set; }
-        public Item HoveredItem { get; private set; }
+        public BaseItem HoveredItem { get; private set; }
         public Vector2 MousePosition { get; private set; }
-        public event Action<Item> OnSelectedItemChanged;
+        public event Action<BaseItem> OnSelectedItemChanged;
         public event Action<OnHoveredItemChangedEventArgs> OnHoveredItemChanged;
 
         public class OnHoveredItemChangedEventArgs : EventArgs
         {
-            public Item Item { get; private set; }
+            public BaseItem Item { get; private set; }
             public bool IsSpecialGridCell { get; private set; }
 
-            public OnHoveredItemChangedEventArgs(Item item, bool isSpecialGridCell)
+            public OnHoveredItemChangedEventArgs(BaseItem item, bool isSpecialGridCell)
             {
                 Item = item;
                 IsSpecialGridCell = isSpecialGridCell;
@@ -66,7 +66,7 @@ namespace DefaultNamespace
             var fromGridPosition = SelectedItem.GetStartGridPosition();
             if (SelectedItem.LastGridSystem.TryPlaceGridItem(SelectedItem.LastGridPosition, SelectedItem))
             {
-                SelectedItem.TestInvoke(new Item.GridItemMovedEventArgs()
+                SelectedItem.TestInvoke(new BaseItem.GridItemMovedEventArgs()
                 {
                     fromGridSystem = LevelGrid.Instance.GetGridSystem(MousePosition),
                     toGridSystem = SelectedItem.LastGridSystem,
@@ -93,7 +93,7 @@ namespace DefaultNamespace
                 var fromGridPosition = SelectedItem.GetStartGridPosition();
                 SelectedItem.transform.position =
                     InputManager.Instance.GetMouseScreenPosition() - SelectedItem.GetGridOffset();
-                SelectedItem.TestInvoke(new Item.GridItemMovedEventArgs()
+                SelectedItem.TestInvoke(new BaseItem.GridItemMovedEventArgs()
                 {
                     fromGridSystem = LevelGrid.Instance.GetGridSystem(oldMousePosition),
                     toGridSystem = LevelGrid.Instance.GetGridSystem(MousePosition),
@@ -106,14 +106,16 @@ namespace DefaultNamespace
 
             Hover(MousePosition);
         }
+
         private void Hover(Vector2 mousePosition)
         {
             var possibleSpecialGridCell = LevelGrid.Instance.GetSpecialGridCell(mousePosition);
-            Item newHoverItem;
+            BaseItem newHoverItem;
             if (possibleSpecialGridCell is not null)
             {
-                HoveredItem = possibleSpecialGridCell.EquipmentSlot.Item;
-                OnHoveredItemChanged.Invoke(new OnHoveredItemChangedEventArgs(HoveredItem, true));
+                var equipmentItem = possibleSpecialGridCell.EquipmentSlot.Item;
+                HoveredItem = equipmentItem is null ? null : equipmentItem.BaseItem;
+                OnHoveredItemChanged?.Invoke(new OnHoveredItemChangedEventArgs(HoveredItem, true));
                 return;
             }
             else

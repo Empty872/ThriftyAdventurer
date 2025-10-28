@@ -11,8 +11,8 @@ public class Attackable : MonoBehaviour
     private float _timeToAttack;
     private Unit _unit;
 
-    public event Action<Item> OnMainWeaponChanged;
-    public event Action<Item> OnSecondaryWeaponChanged;
+    public event Action<EquipmentItem> OnMainWeaponChanged;
+    public event Action<EquipmentItem> OnSecondaryWeaponChanged;
     public event Action OnSwordAttackStarted;
     public event Action OnFistAttackStarted;
     public event Action OnStompAttackStarted;
@@ -163,20 +163,20 @@ public class Attackable : MonoBehaviour
         healthable.TakeDamage(finalDamage);
     }
 
-    public void ChangeMainWeapon(Item weapon)
+    public void ChangeMainWeapon(EquipmentItem weapon)
     {
-        if (weapon is not null && weapon.ItemData.EquipmentType is not EquipmentType.MainWeapon)
+        if (weapon is not null && weapon.EquipmentItemData.EquipmentType is not EquipmentType.MainWeapon)
         {
             throw new Exception($"{weapon} must be {EquipmentType.MainWeapon}");
         }
 
-        _weaponType = weapon is null ? WeaponType.Fist : weapon.ItemData.WeaponType;
+        _weaponType = weapon is null ? WeaponType.Fist : weapon.EquipmentItemData.WeaponType;
         OnMainWeaponChanged?.Invoke(weapon);
     }
 
-    public void ChangeSecondaryWeapon(Item weapon)
+    public void ChangeSecondaryWeapon(EquipmentItem weapon)
     {
-        if (weapon is not null && weapon.ItemData.EquipmentType is not EquipmentType.SecondaryWeapon)
+        if (weapon is not null && weapon.EquipmentItemData.EquipmentType is not EquipmentType.SecondaryWeapon)
         {
             throw new Exception($"{weapon} must be {EquipmentType.SecondaryWeapon}");
         }

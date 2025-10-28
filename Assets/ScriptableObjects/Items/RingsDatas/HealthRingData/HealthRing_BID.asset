@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df41f8c2695e4e31857061366bbb5ae4, type: 3}
+  m_Name: HealthRing_BID
+  m_EditorClassIdentifier: 
+  _name: "\u041A\u043E\u043B\u044C\u0446\u043E \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u044F"
+  boolMatrix:
+    _width: 1
+    _height: 1
+    _matrix:
+    - _column: 01
+  _dragSide: 0
+  _image: {fileID: -1569806846, guid: 0319c09b922611a4ba89dca08f691047, type: 3}
+  _equipmentType: 5
+  _extraEquipmentTypes: 
+  _weaponType: 4
+  _levelCharacteristics:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 11400000, guid: ee6e786f45acac94cab0fe2abc6cc80f, type: 2}
+    - Key: 2
+      Value: {fileID: 11400000, guid: 69330e62d409a6d46b2aa292e1893809, type: 2}
+    - Key: 3
+      Value: {fileID: 11400000, guid: d3ef6f6f0bfb9944bb8f9038ae0d88b4, type: 2}
+    - Key: 4
+      Value: {fileID: 11400000, guid: 145cbd95b5ec5a647a4480c7982251a9, type: 2}
+    - Key: 5
+      Value: {fileID: 11400000, guid: 68cd8ea95b9e32b4dab6a9af9102e72c, type: 2}
+    - Key: 6
+      Value: {fileID: 11400000, guid: 9758ea72794750a498ca2cd9c0dc8e70, type: 2}

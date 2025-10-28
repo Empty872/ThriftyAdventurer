@@ -7,7 +7,7 @@ public abstract class WeaponsCollector : MonoBehaviour
     // [SerializeField] private WeaponType _weaponType;
     // [SerializeField] private SerializedDictionary<ItemData, GameObject> _weapons;
     // [SerializeField] private GameObject _defaultWeapon;
-    public ItemData CurrentItemData { get; private set; }
+    public BaseItemData CurrentItemData { get; private set; }
 
 
     public void HideWeapon()
@@ -28,11 +28,11 @@ public abstract class WeaponsCollector : MonoBehaviour
     }
 
 
-    public void ShowWeapon(Item item, bool allowShowDefaultWeapon = true)
+    public void ShowWeapon(EquipmentItem item, bool allowShowDefaultWeapon = true)
     {
         // SetCurrentWeapon(item);
         var weapons = GetWeapons();
-        CurrentItemData = item.ItemData;
+        CurrentItemData = item.BaseItem.ItemData;
         if (weapons.TryGetValue(CurrentItemData, out var weaponObject))
         {
             weaponObject.SetActive(true);
@@ -59,7 +59,7 @@ public abstract class WeaponsCollector : MonoBehaviour
     //     }
     // }
 
-    protected abstract Dictionary<ItemData, GameObject> GetWeapons();
+    protected abstract Dictionary<BaseItemData, GameObject> GetWeapons();
     protected abstract GameObject GetDefaultWeapon();
     public abstract GameObject GetCurrentWeapon();
     protected abstract WeaponType GetWeaponType();

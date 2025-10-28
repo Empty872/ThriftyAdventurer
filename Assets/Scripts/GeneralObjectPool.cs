@@ -7,9 +7,9 @@ using UnityEngine.Pool;
 public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
 {
     [SerializeField] private SerializedDictionary<ProjectileType, Projectile> _defaultProjectilePrefabs;
-    [SerializeField] private SerializedDictionary<ItemData, Projectile> _projectilePrefabs;
+    [SerializeField] private SerializedDictionary<BaseItemData, Projectile> _projectilePrefabs;
     private Dictionary<ProjectileType, ObjectPool<Projectile>> _defaultProjectileObjectPools;
-    private Dictionary<ItemData, ObjectPool<Projectile>> _projectileObjectPools;
+    private Dictionary<BaseItemData, ObjectPool<Projectile>> _projectileObjectPools;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public Projectile GetDefaultProjectile(ProjectileType type)
@@ -27,7 +27,7 @@ public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
 
         return _defaultProjectileObjectPools[type].Get();
     }
-    public Projectile GetProjectile(ItemData itemData, ProjectileType defaultProjectileType)
+    public Projectile GetProjectile(BaseItemData itemData, ProjectileType defaultProjectileType)
     {
         if (itemData is null)
         {
@@ -76,7 +76,7 @@ public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
     {
         base.Awake();
         _defaultProjectileObjectPools = new Dictionary<ProjectileType, ObjectPool<Projectile>>();
-        _projectileObjectPools = new Dictionary<ItemData, ObjectPool<Projectile>>();
+        _projectileObjectPools = new Dictionary<BaseItemData, ObjectPool<Projectile>>();
     }
 
     private MonoBehaviour CreateObject(MonoBehaviour prefab)
@@ -98,7 +98,7 @@ public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
     private void OnDestroyObject(MonoBehaviour projectile)
     {
     }
-    private Projectile CreateProjectile(ItemData itemData, Projectile prefab)
+    private Projectile CreateProjectile(BaseItemData itemData, Projectile prefab)
     {
         var obj = Instantiate(prefab, transform);
         obj.SetItemData(itemData);

@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class GridSystemVisual : MonoBehaviour
 {
@@ -18,17 +15,17 @@ public class GridSystemVisual : MonoBehaviour
 
     private void OnEnable()
     {
-        Item.AnyGridItemMoved += GridItemOnAnyGridItemMoved;
-        Item.AnyGridItemPlaced += GridItemOnAnyGridItemPlaced;
+        BaseItem.AnyGridItemMoved += GridItemOnAnyGridItemMoved;
+        BaseItem.AnyGridItemPlaced += GridItemOnAnyGridItemPlaced;
     }
 
-    private void GridItemOnAnyGridItemMoved(object sender, Item.GridItemMovedEventArgs e)
+    private void GridItemOnAnyGridItemMoved(object sender, BaseItem.GridItemMovedEventArgs e)
     {
         if (e.fromGridSystem == _gridSystem) ColorFree(e.fromGridPosition, e.itemData);
         if (e.toGridSystem == _gridSystem) ColorPossibility(e.toGridPosition, e.itemData);
     }
 
-    private void GridItemOnAnyGridItemPlaced(object sender, Item.GridItemMovedEventArgs e)
+    private void GridItemOnAnyGridItemPlaced(object sender, BaseItem.GridItemMovedEventArgs e)
     {
         if (e.fromGridSystem == _gridSystem) ColorFree(e.fromGridPosition, e.itemData);
         if (e.toGridSystem == _gridSystem) ColorOccupied(e.toGridPosition, e.itemData);
@@ -50,7 +47,7 @@ public class GridSystemVisual : MonoBehaviour
         // }
     }
 
-    public void ColorPossibility(GridPosition gridPosition, ItemData itemData)
+    public void ColorPossibility(GridPosition gridPosition, BaseItemData itemData)
     {
         for (int x = 0; x < itemData.Width; x++)
         {
@@ -74,7 +71,7 @@ public class GridSystemVisual : MonoBehaviour
         }
     }
 
-    public void ColorOccupied(GridPosition gridPosition, ItemData itemData)
+    public void ColorOccupied(GridPosition gridPosition, BaseItemData itemData)
     {
         for (int x = 0; x < itemData.Width; x++)
         {
@@ -87,30 +84,7 @@ public class GridSystemVisual : MonoBehaviour
         }
     }
 
-    // public void ColorTest(GridPosition gridPosition)
-    // {
-    //     for (int x = -1; x < 2; x++)
-    //     {
-    //         for (int y = -1; y < 2; y++)
-    //         {
-    //             var newGridPosition = new GridPosition(gridPosition.x+x, gridPosition.y+y);
-    //             if (LevelGrid.Instance.IsValidGridPosition(newGridPosition))
-    //             {
-    //                 _gridSystemVisualSingleArray[newGridPosition.x, newGridPosition.y].ColorTest(Color.white);
-    //             }
-    //         }
-    //     }
-    //     _gridSystemVisualSingleArray[gridPosition.x, gridPosition.y].ColorTest(Color.cyan);
-    // }
-    public void ColorTestAll()
-    {
-        foreach (var element in _gridSystemVisualSingleArray)
-        {
-            element.ColorTest(Color.white);
-        }
-    }
-
-    public void ColorFree(GridPosition gridPosition, ItemData itemData)
+    public void ColorFree(GridPosition gridPosition, BaseItemData itemData)
     {
         for (int x = 0; x < itemData.Width; x++)
         {

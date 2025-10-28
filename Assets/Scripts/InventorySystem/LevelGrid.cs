@@ -5,7 +5,8 @@ public class LevelGrid : MonoSingleton<LevelGrid>
 {
     public GridSystem InventoryGridSystem { get; private set; }
     public GridSystem TemporaryGridSystem { get; private set; }
-    [SerializeField] private List<ItemData> _startItems;
+    [SerializeField] private List<EquipmentItem> _startItems;
+    [SerializeField] private List<BaseItem> _startBaseItems;
     [SerializeField] private GridSystemVisual _inventoryGridSystemVisual;
     [SerializeField] private GridSystemVisual _temporaryGridSystemVisual;
     public GridSystemVisual InventoryGridSystemVisual => _inventoryGridSystemVisual;
@@ -49,13 +50,20 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     {
         foreach (var item in _startItems)
         {
-            InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(item, 5));
+            InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(item, 5).BaseItem);
         }
-
-        InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem()));
-        InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem(2), 2));
-        InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem(3), 3));
-        InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem(4), 4));
+        foreach (var item in _startBaseItems)
+        {
+            InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(item));
+        }
+        InventoryGridSystem.SpawnGridItem(
+            ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem().GetComponent<BaseItem>()));
+        InventoryGridSystem.SpawnGridItem(
+            ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(2), 2).GetComponent<BaseItem>());
+        InventoryGridSystem.SpawnGridItem(
+            ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(3), 3).GetComponent<BaseItem>());
+        InventoryGridSystem.SpawnGridItem(
+            ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(4), 4).GetComponent<BaseItem>());
     }
 
     private void OnEnable()
@@ -116,7 +124,7 @@ public class LevelGrid : MonoSingleton<LevelGrid>
         _temporaryGridSystemVisual.GridCellParent.gameObject.SetActive(true);
     }
 
-    public void TrySpawnGridItemInPlayerInventory(Item item)
+    public void TrySpawnGridItemInPlayerInventory(BaseItem item)
     {
         if (!InventoryGridSystem.TrySpawnGridItem(item))
         {

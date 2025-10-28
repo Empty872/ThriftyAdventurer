@@ -91,13 +91,17 @@ public class PlayerCharacteristicsUI : MonoBehaviour
             return;
         }
 
-        var slotTypes = Equipment.GetEquipmentSlotTypes(selectedItem.ItemData.EquipmentType);
+        if (selectedItem.EquipmentItemData is null)
+        {
+            return;
+        }
+        var slotTypes = Equipment.GetEquipmentSlotTypes(selectedItem.EquipmentItemData.EquipmentType);
         if (slotTypes.Count > 1)
         {
             return;
         }
 
-        var itemCharacteristics = selectedItem.ItemData.LevelCharacteristics[selectedItem.Level].CharacteristicsStruct;
+        var itemCharacteristics = selectedItem.EquipmentItemData.LevelCharacteristics[selectedItem.Level].CharacteristicsStruct;
         var characteristicsChanges = itemCharacteristics;
         var oldItem = CurrentUnit.Equipment.GetEquipmentSlot(slotTypes[0]).Item;
         if (oldItem is not null)
@@ -105,7 +109,7 @@ public class PlayerCharacteristicsUI : MonoBehaviour
             characteristicsChanges -= oldItem.Characteristics.CharacteristicsStruct;
         }
 
-        foreach (var extraSlotType in selectedItem.ItemData.ExtraSlots)
+        foreach (var extraSlotType in selectedItem.EquipmentItemData.ExtraSlots)
         {
             var item = CurrentUnit.Equipment.GetEquipmentSlot(extraSlotType).Item;
             if (item is not null)
@@ -259,7 +263,7 @@ public class PlayerCharacteristicsUI : MonoBehaviour
     }
 
 
-    private void MouseController_OnSelectedItemChanged(Item item)
+    private void MouseController_OnSelectedItemChanged(BaseItem item)
     {
         UpdateCharacteristics(MouseController.Instance.GetActiveImaginaryItem());
     }

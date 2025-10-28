@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class SelectedHoveredWeaponInfoUI : WeaponInfoUI
 {
-    private Item SelectedItem => MouseController.Instance.SelectedItem;
-    private Item HoveredItem => MouseController.Instance.HoveredItem;
+    private BaseItem SelectedItem => MouseController.Instance.SelectedItem;
+    private BaseItem HoveredItem => MouseController.Instance.HoveredItem;
     public ImaginaryItem ShopItem => MouseController.Instance.ShopItem;
 
     private void OnEnable()
@@ -24,7 +24,7 @@ public class SelectedHoveredWeaponInfoUI : WeaponInfoUI
     }
 
     
-    private void MouseController_OnSelectedItemChanged(Item item)
+    private void MouseController_OnSelectedItemChanged(BaseItem item)
     {
         SetInfo(GetMostPriorityItem());
     }
@@ -34,7 +34,7 @@ public class SelectedHoveredWeaponInfoUI : WeaponInfoUI
         SetInfo(GetMostPriorityItem());
     }
 
-    private void ShopDrawer_OnAnyHovered(ItemData itemData, int level)
+    private void ShopDrawer_OnAnyHovered(BaseItemData itemData, int level)
     {
         SetInfo(GetMostPriorityItem());
     }

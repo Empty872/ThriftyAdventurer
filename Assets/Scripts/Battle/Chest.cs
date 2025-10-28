@@ -5,11 +5,11 @@ using UnityEngine;
 
 public class Chest : MonoBehaviour
 {
-    private List<Item> _items = new();
+    private List<BaseItem> _items = new();
     private float _money;
     public event Action OnItemsGotten;
 
-    public List<Item> GetItems()
+    public List<BaseItem> GetItems()
     {
         OnItemsGotten?.Invoke();
         return _items;
@@ -22,7 +22,7 @@ public class Chest : MonoBehaviour
         while (_items.Count < chestData.ItemsCount)
         {
             var level = chestData.LevelChance.GetRandomElement();
-            var item = ItemFactory.Instance.Create(DataHolder.Instance.GetRandomItem(level), level);
+            var item = ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(level), level).BaseItem;
             _items.Add(item);
         }
 

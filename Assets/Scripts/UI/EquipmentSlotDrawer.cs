@@ -37,7 +37,7 @@ public class EquipmentSlotDrawer : MonoBehaviour
         PlayerUnitsController.Instance.OnCurrentUnitChanged -= OnCurrentUnitChanged;
     }
 
-    private void MouseController_OnSelectedItemChanged(Item item)
+    private void MouseController_OnSelectedItemChanged(BaseItem item)
     {
         if (item is null)
         {
@@ -45,8 +45,12 @@ public class EquipmentSlotDrawer : MonoBehaviour
             return;
         }
 
+        if (!item.TryGetComponent(out EquipmentItem equipmentItem))
+        {
+            return;
+        }
         var equipmentType = Equipment.GetEquipmentType(_equipmentSlotType);
-        if (item.ItemData.EquipmentType == equipmentType)
+        if (equipmentItem.EquipmentItemData.EquipmentType == equipmentType)
         {
             if (GetEquipmentSlot().BlockedBy is not null)
             {
@@ -58,7 +62,7 @@ public class EquipmentSlotDrawer : MonoBehaviour
             }
         }
 
-        else if (item.ItemData.ExtraSlots.Contains(_equipmentSlotType))
+        else if (equipmentItem.EquipmentItemData.ExtraSlots.Contains(_equipmentSlotType))
         {
             Highlight(HighlightType.Blocking);
         }
@@ -97,7 +101,7 @@ public class EquipmentSlotDrawer : MonoBehaviour
         Darken();
     }
 
-    private void OnItemChanged(EquipmentSlot equipmentSlot, Item oldItem, Item newItem)
+    private void OnItemChanged(EquipmentSlot equipmentSlot, EquipmentItem oldItem, EquipmentItem newItem)
     {
         if (equipmentSlot.BlockedBy is not null)
         {
@@ -123,7 +127,7 @@ public class EquipmentSlotDrawer : MonoBehaviour
         Darken(false);
     }
 
-    private void UpdateItemVisual(Item item)
+    private void UpdateItemVisual(EquipmentItem item)
     {
         if (item is null)
         {
@@ -135,7 +139,7 @@ public class EquipmentSlotDrawer : MonoBehaviour
         {
             _itemImage.enabled = true;
             _icon.enabled = false;
-            _itemImage.sprite = item.ItemData.Image;
+            _itemImage.sprite = item.BaseItem.ItemData.Image;
             _gridCell.color = DataHolder.Instance.GetGridItemColor(item.Level);
         }
     }

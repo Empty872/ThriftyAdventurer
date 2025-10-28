@@ -795,7 +795,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3638e89c643533f4aa0cd83011951b86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _itemPrefab: {fileID: 3143893051709911506, guid: 42d8fc51c7dc65e4aa8b513dbc77e62c, type: 3}
   _itemTransformParent: {fileID: 383588152}
 --- !u!114 &120994988
 MonoBehaviour:
@@ -7174,9 +7173,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _startItems:
-  - {fileID: 11400000, guid: 754f6285c9249c84997e51aa89aa94ea, type: 2}
-  - {fileID: 11400000, guid: fe7917bc9fbd9b74c8a111db00b495b7, type: 2}
-  - {fileID: 11400000, guid: 68740982bd47e89428824fc3b080b326, type: 2}
+  - {fileID: -3901401877624901599, guid: 39e4ecc2be1101349b6b59704cca5dfb, type: 3}
+  - {fileID: -3901401877624901599, guid: 39e4ecc2be1101349b6b59704cca5dfb, type: 3}
+  - {fileID: -3901401877624901599, guid: 39e4ecc2be1101349b6b59704cca5dfb, type: 3}
   _inventoryGridSystemVisual: {fileID: 484294599}
   _temporaryGridSystemVisual: {fileID: 680986843}
   _helmetGridCell: {fileID: 1638809824}
