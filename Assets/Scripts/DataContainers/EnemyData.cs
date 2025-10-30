@@ -11,6 +11,7 @@ public class EnemyData : ScriptableObject
     [SerializeField] private int _maxMoney;
     [SerializeField] private WeaponType _weaponType;
     [SerializeField] private UniversalCharacteristicsStruct _characteristics;
+    [SerializeField] private LootData _lootData;
     public string Name => _name;
     public int Cost => _cost;
     public int MinMoney => _minMoney;
@@ -18,4 +19,5 @@ public class EnemyData : ScriptableObject
     public WeaponType WeaponType => _weaponType;
 
     public UniversalCharacteristicsStruct CharacteristicsStruct => _characteristics;
+    public LootData LootData => _lootData;
 }

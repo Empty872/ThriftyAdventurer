@@ -7,7 +7,6 @@ namespace DefaultNamespace
     public struct UniversalCharacteristicsStruct
     {
         [SerializeField] private float _maxHealth;
-        [SerializeField] private float _health;
         [SerializeField] private float _attack;
         [SerializeField] private float _magicAttack;
         [SerializeField] private float _defense;

@@ -21,8 +21,7 @@ public class Enemy : Unit
 
     private void Healthable_OnDied()
     {
-        var moneyForDeath = UnityEngine.Random.Range(_enemyData.MinMoney, _enemyData.MaxMoney + 1);
-        MoneySystem.Instance.Money += moneyForDeath;
+        SpawnLoot();
         OnDied?.Invoke(this);
         OnAnyEnemyDied?.Invoke(this);
     }
@@ -46,4 +45,17 @@ public class Enemy : Unit
     public override UnitType GetUnitType() => UnitType.Enemy;
 
     protected override UnitCharacteristics GetStartCharacteristics() => new(_enemyData.CharacteristicsStruct);
+
+    private void SpawnLoot()
+    {
+        var moneyForDeath = UnityEngine.Random.Range(_enemyData.MinMoney, _enemyData.MaxMoney + 1);
+        MoneySystem.Instance.Money += moneyForDeath;
+        var lootCount = _enemyData.LootData.LootCountChances.GetRandomElement();
+        var itemsForSpawn =
+            _enemyData.LootData.ItemsChances.GetRandomElements(lootCount, !_enemyData.LootData.CanLootSame);
+        foreach (var item in itemsForSpawn)
+        {
+            LevelGrid.Instance.TemporaryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(item.ItemPrefab));
+        }
+    }
 }

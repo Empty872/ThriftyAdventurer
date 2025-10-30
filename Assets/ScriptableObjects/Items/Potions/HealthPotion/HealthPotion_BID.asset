@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df41f8c2695e4e31857061366bbb5ae4, type: 3}
   m_Name: HealthPotion_BID
   m_EditorClassIdentifier: 
-  _name: "\u0410\u043C\u0443\u043B\u0435\u0442 \u0432\u043E\u0438\u043D\u0430"
+  _name: "\u0417\u0435\u043B\u044C\u0435 \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u044F"
   boolMatrix:
     _width: 1
     _height: 2
     _matrix:
     - _column: 0101
   _dragSide: 0
-  _image: {fileID: -863635998, guid: 8b2d6ace848e36c49b6ee56fb203a2de, type: 3}
+  _image: {fileID: 32019211, guid: bdf33e36f561fe54fb20ca1c9c8530bf, type: 3}

@@ -7,6 +7,11 @@ namespace DefaultNamespace
     public class UnitCharacteristics
     {
         [SerializeField] protected UniversalCharacteristicsStruct _universalCharacteristicsStruct;
+        public UniversalCharacteristicsStruct UniversalCharacteristicsStruct
+        {
+            get => _universalCharacteristicsStruct;
+            set => _universalCharacteristicsStruct = value;
+        }
         private float _health;
 
         private const float ATTACK_COOLDOWN_DIVIDEND = 30f;
@@ -18,7 +23,7 @@ namespace DefaultNamespace
             get => _health;
             set
             {
-                _health = value;
+                _health = Mathf.Clamp(value, 0, MaxHealth);
                 OnHealthChanged?.Invoke(_health, MaxHealth);
             }
         }
@@ -42,14 +47,26 @@ namespace DefaultNamespace
         public float Speed => _universalCharacteristicsStruct.Speed;
         public float AttackRange => _universalCharacteristicsStruct.AttackRange;
         public float AttackCooldown => ATTACK_COOLDOWN_DIVIDEND / AttackSpeed;
+
         public void InvokeOnChanged()
         {
             OnChanged?.Invoke();
         }
+
         public UnitCharacteristics(UniversalCharacteristicsStruct universalCharacteristicsStruct)
         {
             _universalCharacteristicsStruct = universalCharacteristicsStruct;
             Health = MaxHealth;
+        }
+
+        public void RestoreHealthCount(float count)
+        {
+            Health += count;
+        }
+
+        public void RestoreHealthPercent(float percent)
+        {
+            Health += MaxHealth * percent;
         }
     }
 }

@@ -307,7 +307,6 @@ public class UnitAnimator : MonoBehaviour
 
     public void OnSwordAnimationHittedInvoke()
     {
-        Debug.Log("Sword animation hitted");
         OnSwordAnimationHitted?.Invoke();
     }
 

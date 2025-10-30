@@ -109,7 +109,7 @@ namespace DefaultNamespace
 
         private void Hover(Vector2 mousePosition)
         {
-            var possibleSpecialGridCell = LevelGrid.Instance.GetSpecialGridCell(mousePosition);
+            var possibleSpecialGridCell = LevelGrid.Instance.GetEquipmentSlotCell(mousePosition);
             BaseItem newHoverItem;
             if (possibleSpecialGridCell is not null)
             {

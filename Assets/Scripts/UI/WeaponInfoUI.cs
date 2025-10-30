@@ -30,13 +30,40 @@ public class WeaponInfoUI : MonoBehaviour
     {
         HideInfo();
         if (item is null) return;
+        if (item.EquipmentItemData is not null)
+        {
+            SetEquipmentInfo(item);
+        }
+        else if (item.ConsumableItemData is not null)
+        {
+            SetConsumableInfo(item);
+        }
+    }
+
+    protected void SetConsumableInfo(ImaginaryItem item)
+    {
+        HideInfo();
+        if (item is null) return;
+        var baseItemData = item.ItemData;
+        var consumableItemData = item.ConsumableItemData;
+        _nameText.text = baseItemData.Name;
+        var healthText = new StringBuilder("HP: ");
+        var needShowHealthText = false;
+        var isFirst = true;
+        SetStringBuilder(ref healthText, consumableItemData.RestoringHealthCount, isFirst, false,
+            ref needShowHealthText);
+
+        _nameText.gameObject.SetActive(true);
+        _backgroundImage.SetActive(true);
+        if (needShowHealthText) ShowParameter(ref _healthText, ref healthText);
+    }
+
+    protected void SetEquipmentInfo(ImaginaryItem item)
+    {
+        HideInfo();
+        if (item is null) return;
         var baseItemData = item.ItemData;
         var equipmentItemData = item.EquipmentItemData;
-        if (equipmentItemData is null)
-        {
-            return;
-        }
-
         _nameText.text = baseItemData.Name;
         var healthText = new StringBuilder("HP: ");
         var needShowHealthText = false;
@@ -121,6 +148,7 @@ public class ImaginaryItem
 {
     public BaseItemData ItemData { get; private set; }
     public EquipmentItemData EquipmentItemData { get; private set; }
+    public ConsumableItemData ConsumableItemData { get; private set; }
     public int Level { get; private set; }
 
     public static ImaginaryItem Create(BaseItem item)
@@ -131,11 +159,17 @@ public class ImaginaryItem
         }
 
         EquipmentItemData equipmentItemData = null;
+        ConsumableItemData consumableItemData = null;
         int level = 0;
         if (item.TryGetComponent(out EquipmentItem equipmentItem))
         {
             equipmentItemData = equipmentItem.EquipmentItemData;
             level = equipmentItem.Level;
+        }
+
+        if (item.TryGetComponent(out ConsumableItem consumableItem))
+        {
+            consumableItemData = consumableItem.ConsumableItemData;
         }
 
 
@@ -144,7 +178,8 @@ public class ImaginaryItem
         {
             ItemData = item.ItemData,
             EquipmentItemData = equipmentItemData,
-            Level = level
+            Level = level,
+            ConsumableItemData = consumableItemData
         };
     }
 
@@ -162,7 +197,21 @@ public class ImaginaryItem
             Level = level
         };
     }
-    
+
+    public static ImaginaryItem Create(ConsumableItem consumableItem)
+    {
+        if (consumableItem is null)
+        {
+            return null;
+        }
+
+        return new ImaginaryItem
+        {
+            ItemData = consumableItem.GetComponent<BaseItem>().ItemData,
+            ConsumableItemData = consumableItem.ConsumableItemData
+        };
+    }
+
     public static bool operator ==(ImaginaryItem a, ImaginaryItem b)
     {
         if (a is null && b is null)
@@ -175,7 +224,8 @@ public class ImaginaryItem
             return false;
         }
 
-        return a.ItemData == b.ItemData && a.EquipmentItemData == b.EquipmentItemData && a.Level == b.Level;
+        return a.ItemData == b.ItemData && a.EquipmentItemData == b.EquipmentItemData && a.Level == b.Level &&
+               a.ConsumableItemData == b.ConsumableItemData;
     }
 
     public static bool operator !=(ImaginaryItem imaginaryItem, ImaginaryItem b)

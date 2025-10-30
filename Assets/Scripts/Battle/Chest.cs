@@ -15,7 +15,6 @@ public class Chest : MonoBehaviour
         return _items;
     }
 
-  
 
     public void Initialize(ChestData chestData)
     {
@@ -24,6 +23,15 @@ public class Chest : MonoBehaviour
             var level = chestData.LevelChance.GetRandomElement();
             var item = ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(level), level).BaseItem;
             _items.Add(item);
+        }
+
+        foreach (var potionChance in chestData.PotionsChance)
+        {
+            if (UnityEngine.Random.Range(0, 1) < potionChance.Key)
+            {
+                var item = ItemFactory.Instance.Create(potionChance.Value);
+                _items.Add(item);
+            }
         }
 
         _money = UnityEngine.Random.Range(chestData.MoneyMin, chestData.MoneyMax);

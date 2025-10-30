@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _equipmentType: 4
   _extraSlots: 
-  _weaponType: 0
+  _weaponType: 8
   _levelCharacteristics:
     _serializedList:
     - Key: 1

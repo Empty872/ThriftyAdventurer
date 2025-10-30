@@ -24,3 +24,7 @@ MonoBehaviour:
       Value: 5
     - Key: 3
       Value: 1
+  _potionsChance:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 7751021588418934586, guid: f439c2be502ba454ca1c47489b7f3d6d, type: 3}

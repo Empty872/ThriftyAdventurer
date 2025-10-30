@@ -18,17 +18,23 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     // public int IgsWidth => InventoryGridSystem.Width;
     public float CellSize => _cellSize;
     // [SerializeField] private List<SpecialGridCell> _specialGridCells;
-    [SerializeField] private SpecialGridCell _helmetGridCell;
-    [SerializeField] private SpecialGridCell _armorGridCell;
-    [SerializeField] private SpecialGridCell _mainWeaponGridCell;
-    [SerializeField] private SpecialGridCell _secondaryWeaponGridCell;
-    [SerializeField] private SpecialGridCell _pantsGridCell;
-    [SerializeField] private SpecialGridCell _firstAccessoryGridCell;
-    [SerializeField] private SpecialGridCell _secondAccessoryGridCell;
+    [SerializeField] private EquipmentSlotCell _helmetGridCell;
+    [SerializeField] private EquipmentSlotCell _armorGridCell;
+    [SerializeField] private EquipmentSlotCell _mainWeaponGridCell;
+    [SerializeField] private EquipmentSlotCell _secondaryWeaponGridCell;
+    [SerializeField] private EquipmentSlotCell _pantsGridCell;
+    [SerializeField] private EquipmentSlotCell _firstAccessoryGridCell;
+    [SerializeField] private EquipmentSlotCell _secondAccessoryGridCell;
+    [SerializeField] private ConsumableGridCell _consumableGridCell;
     public SpecialGridCell MainWeaponGridCell => _mainWeaponGridCell;
 
     // public List<SpecialGridCell> SpecialGridCells => _specialGridCells;
     public List<SpecialGridCell> SpecialGridCells => new()
+    {
+        _helmetGridCell, _armorGridCell, _mainWeaponGridCell, _secondaryWeaponGridCell, _pantsGridCell,
+        _firstAccessoryGridCell, _secondAccessoryGridCell, _consumableGridCell
+    };
+    public List<EquipmentSlotCell> EquipmentSlotCells => new()
     {
         _helmetGridCell, _armorGridCell, _mainWeaponGridCell, _secondaryWeaponGridCell, _pantsGridCell,
         _firstAccessoryGridCell, _secondAccessoryGridCell
@@ -87,6 +93,19 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     public SpecialGridCell GetSpecialGridCell(Vector2 worldPosition)
     {
         foreach (var specialGridCell in SpecialGridCells)
+        {
+            if (worldPosition.x > specialGridCell.StartPoint.x && worldPosition.y > specialGridCell.StartPoint.y &&
+                worldPosition.x < specialGridCell.EndPoint.x && worldPosition.y < specialGridCell.EndPoint.y)
+            {
+                return specialGridCell;
+            }
+        }
+
+        return null;
+    }
+    public EquipmentSlotCell GetEquipmentSlotCell(Vector2 worldPosition)
+    {
+        foreach (var specialGridCell in EquipmentSlotCells)
         {
             if (worldPosition.x > specialGridCell.StartPoint.x && worldPosition.y > specialGridCell.StartPoint.y &&
                 worldPosition.x < specialGridCell.EndPoint.x && worldPosition.y < specialGridCell.EndPoint.y)

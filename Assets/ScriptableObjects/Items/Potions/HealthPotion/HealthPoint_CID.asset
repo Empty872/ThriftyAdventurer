@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   "_\u0441haracteristics":
     _maxHealth: 0
-    _health: 25
     _attack: 0
     _magicAttack: 0
     _defense: 0
@@ -22,3 +21,5 @@ MonoBehaviour:
     _attackSpeed: 0
     _speed: 0
     _attackRange: 0
+  _restoringHealthCount: 25
+  _restoringHealthPercent: 0
