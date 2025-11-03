@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da2f74ae425f4eb5b7bdefaa24b0aab3, type: 3}
+  m_Name: MetalArmor_EID
+  m_EditorClassIdentifier: 
+  _equipmentType: 1
+  _extraSlots: 
+  _weaponType: 0
+  _levelCharacteristics:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 11400000, guid: 01659f50c851dc246ad89c2fb8cd4e63, type: 2}
+    - Key: 2
+      Value: {fileID: 11400000, guid: eb57aec5e6f88b048949012b30d7021a, type: 2}
+    - Key: 3
+      Value: {fileID: 11400000, guid: ae7f711a1e426be458db2388a4542b92, type: 2}
+    - Key: 4
+      Value: {fileID: 11400000, guid: be8023c851750d3458a2ceeae932f23a, type: 2}
+    - Key: 5
+      Value: {fileID: 11400000, guid: efdc6a7e0d57dd743a75f7aa50f517b4, type: 2}
+    - Key: 6
+      Value: {fileID: 11400000, guid: a97504398bd8fa043bcbb98b62f117ba, type: 2}

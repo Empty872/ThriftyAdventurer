@@ -9,7 +9,7 @@ public class CameraManager : MonoSingleton<CameraManager>
     [SerializeField] private Camera _mainCamera;
     public Camera MainCamera => _mainCamera;
 
-    private void OnEnable()
+    private void OnEnable() 
     {
         GameController.Instance.OnStageChanged += GameManager_OnStageChanged;
         _group.OnStageStartTriggered += Group_OnStageStartTriggered;

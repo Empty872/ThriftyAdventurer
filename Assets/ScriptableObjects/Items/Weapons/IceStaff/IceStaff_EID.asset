@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da2f74ae425f4eb5b7bdefaa24b0aab3, type: 3}
+  m_Name: IceStaff_EID
+  m_EditorClassIdentifier: 
+  _equipmentType: 3
+  _extraSlots: 04000000
+  _weaponType: 2
+  _levelCharacteristics:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 11400000, guid: d4a25a3d809e47e1b94e15f32ec84103, type: 2}
+    - Key: 2
+      Value: {fileID: 11400000, guid: f7b8d91057854c02ad21f4d0c350ae27, type: 2}
+    - Key: 3
+      Value: {fileID: 11400000, guid: dd97e25772544570a8eb5caac508df9b, type: 2}
+    - Key: 4
+      Value: {fileID: 11400000, guid: 3fafad8b685645d7919e1f8c015597df, type: 2}
+    - Key: 5
+      Value: {fileID: 11400000, guid: 49bd3546976948af9722e232e960b140, type: 2}
+    - Key: 6
+      Value: {fileID: 11400000, guid: b63eaabad4034bbfa648540a409de090, type: 2}

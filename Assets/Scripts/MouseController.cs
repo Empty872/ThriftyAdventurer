@@ -64,7 +64,8 @@ namespace DefaultNamespace
         {
             if (SelectedItem is null) return;
             var fromGridPosition = SelectedItem.GetStartGridPosition();
-            if (SelectedItem.LastGridSystem.TryPlaceGridItem(SelectedItem.LastGridPosition, SelectedItem))
+            // LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(SelectedItem);
+            if (LevelGrid.Instance.InventoryGridSystem.TrySpawnGridItem(SelectedItem))
             {
                 SelectedItem.TestInvoke(new BaseItem.GridItemMovedEventArgs()
                 {

@@ -57,25 +57,41 @@ public class Attackable : MonoBehaviour
 
     private void UnitAnimator_OnStompAnimationHitted()
     {
-        if (_currentTarget is null) return;
+        if (_currentTarget == null)
+        {
+            return;
+        }
+
         DealPhysicalDamage(_currentTarget);
     }
 
     private void UnitAnimator_OnThrowingAnimationHitted()
     {
-        if (_currentTarget is null) return;
+        if (_currentTarget == null)
+        {
+            return;
+        }
+
         OnThrowingAttackPerformed?.Invoke(_currentTarget, DealPhysicalDamage);
     }
 
     private void UnitAnimatorOnSpellAnimationHitted()
     {
-        if (_currentTarget is null) return;
+        if (_currentTarget == null)
+        {
+            return;
+        }
+
         OnStaffAttackPerformed?.Invoke(_currentTarget, DealMagicalDamage);
     }
 
     private void UnitAnimator_OnFistAnimationHitted()
     {
-        if (_currentTarget is null) return;
+        if (_currentTarget == null)
+        {
+            return;
+        }
+
         DealPhysicalDamage(_currentTarget);
     }
 

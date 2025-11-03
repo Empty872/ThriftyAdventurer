@@ -21,6 +21,13 @@ public class GameController : MonoSingleton<GameController>
 
     private void Start()
     {
+        StartCoroutine(StartSecondFrame());
+        // MoveToFirstStage();
+    }
+
+    private IEnumerator StartSecondFrame()
+    {
+        yield return null;
         MoveToFirstStage();
     }
 

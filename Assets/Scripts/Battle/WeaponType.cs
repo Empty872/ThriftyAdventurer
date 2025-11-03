@@ -8,5 +8,7 @@
     Stomping,
     Null,
     Unique,
-    Shield
+    Shield,
+    TwoArmsMelee,
+
 }

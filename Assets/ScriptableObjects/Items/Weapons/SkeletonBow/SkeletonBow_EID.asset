@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da2f74ae425f4eb5b7bdefaa24b0aab3, type: 3}
+  m_Name: SkeletonBow_EID
+  m_EditorClassIdentifier: 
+  _equipmentType: 3
+  _extraSlots: 04000000
+  _weaponType: 1
+  _levelCharacteristics:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 11400000, guid: 6366dc934c12485a9bcb5853d86942e3, type: 2}
+    - Key: 2
+      Value: {fileID: 11400000, guid: 9db854718b93494cb4a7215868a88693, type: 2}
+    - Key: 3
+      Value: {fileID: 11400000, guid: 4e690a3bd28843e0bff3df06a8169c91, type: 2}
+    - Key: 4
+      Value: {fileID: 11400000, guid: c64241a0b9d141c791670e24e8a7ad6f, type: 2}
+    - Key: 5
+      Value: {fileID: 11400000, guid: c508e7d7eda345e4ba14ab4a500ebde2, type: 2}
+    - Key: 6
+      Value: {fileID: 11400000, guid: 2c576ea9520c4492ab7909886f031c1e, type: 2}

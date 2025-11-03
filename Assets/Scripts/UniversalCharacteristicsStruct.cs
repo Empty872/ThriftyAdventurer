@@ -14,6 +14,8 @@ namespace DefaultNamespace
         [SerializeField] private float _attackSpeed;
         [SerializeField] private float _speed;
         [SerializeField] private float _attackRange;
+        [SerializeField] private float _evasionChance;
+        [SerializeField] private float _critChance;
 
 
         public float MaxHealth
@@ -29,6 +31,8 @@ namespace DefaultNamespace
         public float AttackSpeed => _attackSpeed;
         public float Speed => _speed;
         public float AttackRange => _attackRange;
+        public float EvasionChance => _evasionChance;
+        public float CritChance => _critChance;
 
 
         public static bool operator ==(UniversalCharacteristicsStruct a, UniversalCharacteristicsStruct b)
@@ -40,7 +44,9 @@ namespace DefaultNamespace
                    Math.Abs(a.AttackSpeed - b.AttackSpeed) < 0.0001f &&
                    Math.Abs(a.Speed - b.Speed) < 0.0001f &&
                    Math.Abs(a.MaxHealth - b.MaxHealth) < 0.0001f &&
-                   Math.Abs(a.AttackRange - b.AttackRange) < 0.0001f;
+                   Math.Abs(a.AttackRange - b.AttackRange) < 0.0001f &&
+                   Math.Abs(a.EvasionChance - b.EvasionChance) < 0.0001f &&
+                   Math.Abs(a.CritChance - b.CritChance) < 0.0001f;
         }
 
         public static bool operator !=(UniversalCharacteristicsStruct a, UniversalCharacteristicsStruct b)
@@ -61,6 +67,8 @@ namespace DefaultNamespace
                 _speed = a._speed + b._speed,
                 _maxHealth = a._maxHealth + b._maxHealth,
                 _attackRange = a._attackRange + b._attackRange,
+                _evasionChance = a._evasionChance + b._evasionChance,
+                _critChance = a._critChance + b._critChance,
             };
         }
 
@@ -77,6 +85,8 @@ namespace DefaultNamespace
                 _speed = a._speed - b._speed,
                 _maxHealth = a._maxHealth - b._maxHealth,
                 _attackRange = a._attackRange - b._attackRange,
+                _evasionChance = a._evasionChance - b._evasionChance,
+                _critChance = a._critChance - b._critChance,
             };
         }
     }

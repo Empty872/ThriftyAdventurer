@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,15 +10,14 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     [SerializeField] private List<BaseItem> _startBaseItems;
     [SerializeField] private GridSystemVisual _inventoryGridSystemVisual;
     [SerializeField] private GridSystemVisual _temporaryGridSystemVisual;
+    [SerializeField] private Transform _inventoryItemsParent;
+    [SerializeField] private Transform _locationItemsParent;
     public GridSystemVisual InventoryGridSystemVisual => _inventoryGridSystemVisual;
     public GridSystemVisual TemporaryGridSystemVisual => _temporaryGridSystemVisual;
     private int _igsWidth = 7;
     private int _igsHeight = 7;
     private float _cellSize = 64f;
-    // public int IgsHeight => InventoryGridSystem.Height;
-    // public int IgsWidth => InventoryGridSystem.Width;
     public float CellSize => _cellSize;
-    // [SerializeField] private List<SpecialGridCell> _specialGridCells;
     [SerializeField] private EquipmentSlotCell _helmetGridCell;
     [SerializeField] private EquipmentSlotCell _armorGridCell;
     [SerializeField] private EquipmentSlotCell _mainWeaponGridCell;
@@ -28,7 +28,6 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     [SerializeField] private ConsumableGridCell _consumableGridCell;
     public SpecialGridCell MainWeaponGridCell => _mainWeaponGridCell;
 
-    // public List<SpecialGridCell> SpecialGridCells => _specialGridCells;
     public List<SpecialGridCell> SpecialGridCells => new()
     {
         _helmetGridCell, _armorGridCell, _mainWeaponGridCell, _secondaryWeaponGridCell, _pantsGridCell,
@@ -39,29 +38,26 @@ public class LevelGrid : MonoSingleton<LevelGrid>
         _helmetGridCell, _armorGridCell, _mainWeaponGridCell, _secondaryWeaponGridCell, _pantsGridCell,
         _firstAccessoryGridCell, _secondAccessoryGridCell
     };
-    // public GridItem gridItem1;
-    // public GridItem gridItem2;
-    // public GridItem gridItem3;
 
 
     private void Awake()
     {
-        InventoryGridSystem = new GridSystem(_igsWidth, _igsHeight, _cellSize, _inventoryGridSystemVisual);
-        TemporaryGridSystem = new GridSystem(4, _igsHeight, _cellSize, _temporaryGridSystemVisual);
+        InventoryGridSystem = new GridSystem(_igsWidth, _igsHeight, _cellSize, _inventoryGridSystemVisual,
+            _inventoryItemsParent);
+        TemporaryGridSystem =
+            new GridSystem(4, _igsHeight, _cellSize, _temporaryGridSystemVisual, _locationItemsParent);
         _inventoryGridSystemVisual.Visualise(InventoryGridSystem);
         _temporaryGridSystemVisual.Visualise(TemporaryGridSystem);
     }
 
     private void Start()
     {
-        foreach (var item in _startItems)
-        {
-            InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(item, 5).BaseItem);
-        }
-        foreach (var item in _startBaseItems)
-        {
-            InventoryGridSystem.SpawnGridItem(ItemFactory.Instance.Create(item));
-        }
+        StartCoroutine(StartSecondFrame());
+    }
+
+    private IEnumerator StartSecondFrame()
+    {
+        yield return null;
         InventoryGridSystem.SpawnGridItem(
             ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem().GetComponent<BaseItem>()));
         InventoryGridSystem.SpawnGridItem(
@@ -80,6 +76,7 @@ public class LevelGrid : MonoSingleton<LevelGrid>
 
     private void GameManager_OnStageChanged()
     {
+        Debug.Log("StageChanged");
         DisableTemporaryGridSystem();
     }
 
@@ -103,6 +100,7 @@ public class LevelGrid : MonoSingleton<LevelGrid>
 
         return null;
     }
+
     public EquipmentSlotCell GetEquipmentSlotCell(Vector2 worldPosition)
     {
         foreach (var specialGridCell in EquipmentSlotCells)

@@ -17,6 +17,8 @@ MonoBehaviour:
     _width: 3
     _height: 3
     _matrix:
-    - _column: 0000
+    - _column: 000000
+    - _column: 000000
+    - _column: 000000
   _dragSide: 2
   _image: {fileID: 0}

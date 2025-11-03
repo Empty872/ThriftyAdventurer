@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using AYellowpaper.SerializedCollections;
 using DefaultNamespace.Battle;
 using UnityEngine;
 
@@ -10,7 +9,6 @@ public class Group : MonoBehaviour
     [SerializeField] private Transform _groupPoint;
     [SerializeField] private List<PlayerUnit> _startPlayerUnits;
     private List<PlayerUnit> _playerUnits = new();
-    [SerializeField] private PlayerUnit _mainPlayerUnit;
     [SerializeField] private List<GroupSlot> _groupSlots;
     private Dictionary<PlayerUnit, GroupSlot> _unitsToGroupSlots = new();
     [SerializeField] private List<Sprite> _icons;
@@ -26,11 +24,12 @@ public class Group : MonoBehaviour
     private void Awake()
     {
         _stateMachine = new GroupStateMachine(this);
-        Debug.Log(_unitsToGroupSlots.Count);
         foreach (var unit in _startPlayerUnits)
         {
             AddUnit(unit);
         }
+
+        _stateMachine.Initialize(_stateMachine.IdleGroupState);
     }
 
     private void OnEnable()
@@ -55,7 +54,7 @@ public class Group : MonoBehaviour
 
     private void GameManager_OnStageChanged()
     {
-        _stateMachine.Initialize(new MovingGroupState(_stateMachine,
+        _stateMachine.ChangeState(new MovingGroupState(_stateMachine,
             GameController.Instance.CurrentStage.PointForPlayer, OnStageStartTriggered));
     }
 

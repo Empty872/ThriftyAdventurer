@@ -46,6 +46,8 @@ namespace DefaultNamespace
         public float AttackSpeed => _universalCharacteristicsStruct.AttackSpeed;
         public float Speed => _universalCharacteristicsStruct.Speed;
         public float AttackRange => _universalCharacteristicsStruct.AttackRange;
+        public float EvasionChance => _universalCharacteristicsStruct.EvasionChance;
+        public float CritChance => _universalCharacteristicsStruct.CritChance;
         public float AttackCooldown => ATTACK_COOLDOWN_DIVIDEND / AttackSpeed;
 
         public void InvokeOnChanged()

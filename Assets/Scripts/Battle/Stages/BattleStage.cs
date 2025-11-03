@@ -11,6 +11,7 @@ public class BattleStage : Stage
 
     protected void Enemy_OnDied(Enemy enemy)
     {
+        enemy.OnDied -= Enemy_OnDied;
         _enemies.Remove(enemy);
         if (_enemies.Count == 0) CompleteStage();
     }

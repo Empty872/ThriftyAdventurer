@@ -9,6 +9,8 @@ namespace DefaultNamespace.UI
     public class ShopSlotDrawer : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         [SerializeField] private ShopDrawer _shopDrawer;
+        [SerializeField] private GameObject _holder;
+        [SerializeField] private Image _backgroundImage;
         [SerializeField] private Image _itemImage;
         [SerializeField] private TextMeshProUGUI _itemName;
         [SerializeField] private TextMeshProUGUI _itemCost;
@@ -31,9 +33,15 @@ namespace DefaultNamespace.UI
         {
             _product = product;
             _itemImage.sprite = product.Item.ItemData.Image;
+            _backgroundImage.color = DataHolder.Instance.GetGridItemColor(product.Level);
             _itemName.text = product.Item.ItemData.Name;
             _itemCost.text = product.Cost.ToString();
             _buttonFunction = product.TryBuyFunction;
+        }
+
+        public void Show()
+        {
+            _holder.SetActive(true);
         }
 
         public void OnPointerEnter(PointerEventData eventData)
@@ -62,7 +70,7 @@ namespace DefaultNamespace.UI
             var result = _buttonFunction.Invoke();
             if (result.IsSuccess)
             {
-                gameObject.SetActive(false);
+                _holder.SetActive(false);
             }
             else
             {

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da2f74ae425f4eb5b7bdefaa24b0aab3, type: 3}
+  m_Name: ShortSword_EID
+  m_EditorClassIdentifier: 
+  _equipmentType: 3
+  _extraSlots: 
+  _weaponType: 0
+  _levelCharacteristics:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 11400000, guid: dcf902193c25467b9d2b726e8d6f2489, type: 2}
+    - Key: 2
+      Value: {fileID: 11400000, guid: c2ebefba0adb4447b9441db7ea065ba7, type: 2}
+    - Key: 3
+      Value: {fileID: 11400000, guid: aa9a6ecd4ffe4cfda80b3b5633895835, type: 2}
+    - Key: 4
+      Value: {fileID: 11400000, guid: 8605193a796a4bf6b22c6c90c1afda23, type: 2}
+    - Key: 5
+      Value: {fileID: 11400000, guid: cda1b02ea04b46adaf495f198e5fce77, type: 2}
+    - Key: 6
+      Value: {fileID: 11400000, guid: 8ac4cd4a7bee468b9bc6b5af44d031a9, type: 2}

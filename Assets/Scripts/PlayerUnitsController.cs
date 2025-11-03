@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace DefaultNamespace
@@ -20,9 +21,21 @@ namespace DefaultNamespace
             {
                 var oldUnit = _currentUnit;
                 _currentUnit = value;
+                if (oldUnit is not null)
+                {
+                    oldUnit.Healthable.OnDied -= CurrentUnit_OnDied;
+                }
+
+                _currentUnit.Healthable.OnDied += CurrentUnit_OnDied;
                 OnCurrentUnitChanged?.Invoke(oldUnit, _currentUnit);
             }
         }
+
+        private void CurrentUnit_OnDied()
+        {
+            CurrentUnit = PlayerUnits.First();
+        }
+
         public event Action<PlayerUnit, PlayerUnit> OnCurrentUnitChanged;
 
         private void Start()

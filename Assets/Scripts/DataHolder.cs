@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using DefaultNamespace;
 using DefaultNamespace.Battle;
+using DefaultNamespace.UI;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class DataHolder : MonoSingleton<DataHolder>
 {
@@ -15,6 +15,7 @@ public class DataHolder : MonoSingleton<DataHolder>
     [SerializeField] private CostEnemyContainer _costBossContainer;
     [SerializeField] private ChestChanceContainer _chestChanceContainer;
     [SerializeField] private StageChanceContainer _stageChanceContainer;
+    [SerializeField] private CharacteristicColorContainer _characteristicColorContainer;
     public CostEnemyContainer CostEnemyContainer => _costEnemyContainer;
     public CostEnemyContainer CostBossContainer => _costBossContainer;
 
@@ -23,6 +24,7 @@ public class DataHolder : MonoSingleton<DataHolder>
     {
         return UniversalGet(_costEnemyContainer, biomeType).Keys.ToList();
     }
+
     public List<int> GetBossesCosts(BiomeType biomeType)
     {
         return UniversalGet(_costBossContainer, biomeType).Keys.ToList();
@@ -39,6 +41,7 @@ public class DataHolder : MonoSingleton<DataHolder>
         var dictionary = UniversalGet(_costEnemyContainer, biomeType);
         return UniversalGet(dictionary, cost);
     }
+
     public List<Enemy> GetBosses(BiomeType biomeType, int cost)
     {
         var dictionary = UniversalGet(_costBossContainer, biomeType);
@@ -66,5 +69,10 @@ public class DataHolder : MonoSingleton<DataHolder>
     public EquipmentItem GetRandomEquipmentItem(int level = 1)
     {
         return GetEquipmentItems(level).GetRandomElement();
+    }
+
+    public Color GetColor(CharacteristicColor characteristicColor)
+    {
+        return UniversalGet(_characteristicColorContainer.Dictionary, characteristicColor);
     }
 }

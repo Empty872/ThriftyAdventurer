@@ -27,7 +27,7 @@ public class ShopStage : Stage
         var goods = new List<Product>();
         for (int i = 0; i < 6; i++)
         {
-            goods.Add(new Product(DataHolder.Instance.GetRandomEquipmentItem(), 1, 0));
+            goods.Add(new Product(DataHolder.Instance.GetRandomEquipmentItem(), 1, 10));
         }
 
         ShopDrawer.Instance.Init(goods, CompleteStage);

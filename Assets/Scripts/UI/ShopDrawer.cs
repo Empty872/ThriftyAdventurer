@@ -54,7 +54,7 @@ namespace DefaultNamespace.UI
             for (int i = 0; i < goods.Count; i++)
             {
                 _shopSlotDrawers[i].SetProduct(goods[i]);
-                _shopSlotDrawers[i].gameObject.SetActive(true);
+                _shopSlotDrawers[i].Show();
             }
         }
 

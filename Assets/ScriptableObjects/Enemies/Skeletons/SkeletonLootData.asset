@@ -25,15 +25,11 @@ MonoBehaviour:
   _itemsChances:
     _serializedList:
     - Key:
-        _itemPrefab: {fileID: 4343496250271979576, guid: 1a5949890722202498ad274ecb065945, type: 3}
+        _itemPrefab: {fileID: 4343496250271979576, guid: 3a4fb5c2d05845b4ada8a74ce6e973c3, type: 3}
         _level: 1
       Value: 1
     - Key:
-        _itemPrefab: {fileID: 4343496250271979576, guid: 818150669ee222b4a9e5009f3650eb9f, type: 3}
-        _level: 1
-      Value: 1
-    - Key:
-        _itemPrefab: {fileID: 4343496250271979576, guid: 39e4ecc2be1101349b6b59704cca5dfb, type: 3}
+        _itemPrefab: {fileID: 4343496250271979576, guid: b85a391f2a48419bb02e9927366957da, type: 3}
         _level: 1
       Value: 1
   _canLootSame: 0
