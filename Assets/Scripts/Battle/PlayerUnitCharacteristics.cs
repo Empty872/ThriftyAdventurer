@@ -1,4 +1,5 @@
 ﻿using DefaultNamespace;
+
 public class PlayerUnitCharacteristics : UnitCharacteristics
 {
     private PlayerUnit _playerUnit;
@@ -19,6 +20,19 @@ public class PlayerUnitCharacteristics : UnitCharacteristics
 
         var modifier = MaxHealth / oldMaxHealth;
         Health *= modifier;
+        InvokeOnChanged();
+    }
+
+    public void UpdateInfoLevelUp(UniversalCharacteristicsStruct oldCharacteristics,
+        UniversalCharacteristicsStruct newCharacteristics)
+    {
+        var oldMaxHealth = MaxHealth;
+
+        _universalCharacteristicsStruct -= oldCharacteristics;
+        _universalCharacteristicsStruct += newCharacteristics;
+
+        var healthChange = MaxHealth - oldMaxHealth;
+        Health += healthChange;
         InvokeOnChanged();
     }
 

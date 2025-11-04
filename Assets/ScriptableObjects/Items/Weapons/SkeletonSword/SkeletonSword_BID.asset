@@ -19,4 +19,4 @@ MonoBehaviour:
     _matrix:
     - _column: 010101
   _dragSide: 0
-  _image: {fileID: 6879745816752960465, guid: b48df5190d86a1e40b35a81cd047133b, type: 3}
+  _image: {fileID: -1291709934, guid: d42c8a769c29dc24abdbb9a865228cc4, type: 3}

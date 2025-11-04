@@ -106,6 +106,12 @@ public class PlayerCharacteristicsUI : MonoBehaviour
             return;
         }
 
+        var blockedBy = CurrentUnit.Equipment.GetEquipmentSlot(slotTypes[0]).BlockedBy;
+        if (blockedBy is not null)
+        {
+            return;
+        }
+
         var itemCharacteristics = selectedItem.EquipmentItemData.LevelCharacteristics[selectedItem.Level]
             .CharacteristicsStruct;
         var characteristicsChanges = itemCharacteristics;
@@ -114,6 +120,7 @@ public class PlayerCharacteristicsUI : MonoBehaviour
         {
             characteristicsChanges -= oldItem.Characteristics.CharacteristicsStruct;
         }
+
 
         foreach (var extraSlotType in selectedItem.EquipmentItemData.ExtraSlots)
         {
@@ -287,8 +294,8 @@ public class PlayerCharacteristicsUI : MonoBehaviour
         _attackSpeedText.text = $"ATKSPD: {CurrentUnit.Characteristics.AttackSpeed} {attackSpeedChange}";
         _speedText.text = $"SPD: {CurrentUnit.Characteristics.Speed} {speedChange}";
         _attackRangeText.text = $"RNG: {CurrentUnit.Characteristics.AttackRange} {attackRangeChange}";
-        _evasionChanceText.text = $"Evs: {CurrentUnit.Characteristics.EvasionChance} {evasionChanceChange}";
-        _critChanceText.text = $"Crt. Ch: {CurrentUnit.Characteristics.CritChance} {critChanceChange}";
+        _evasionChanceText.text = $"Evs: {CurrentUnit.Characteristics.EvasionChance} {evasionChanceChange} %";
+        _critChanceText.text = $"Crt. Ch: {CurrentUnit.Characteristics.CritChance} {critChanceChange} %";
     }
 
 

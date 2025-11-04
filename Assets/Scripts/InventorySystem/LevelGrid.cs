@@ -58,13 +58,18 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     private IEnumerator StartSecondFrame()
     {
         yield return null;
-        InventoryGridSystem.SpawnGridItem(
+        foreach (var item in _startItems)
+        {
+            InventoryGridSystem.TrySpawnItem(item.GetComponent<BaseItem>());
+        }
+
+        InventoryGridSystem.PlaceItem(
             ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem().GetComponent<BaseItem>()));
-        InventoryGridSystem.SpawnGridItem(
+        InventoryGridSystem.PlaceItem(
             ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(2), 2).GetComponent<BaseItem>());
-        InventoryGridSystem.SpawnGridItem(
+        InventoryGridSystem.PlaceItem(
             ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(3), 3).GetComponent<BaseItem>());
-        InventoryGridSystem.SpawnGridItem(
+        InventoryGridSystem.PlaceItem(
             ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(4), 4).GetComponent<BaseItem>());
     }
 
@@ -143,9 +148,9 @@ public class LevelGrid : MonoSingleton<LevelGrid>
 
     public void TrySpawnGridItemInPlayerInventory(BaseItem item)
     {
-        if (!InventoryGridSystem.TrySpawnGridItem(item))
+        if (!InventoryGridSystem.TryPlaceItem(item))
         {
-            TemporaryGridSystem.SpawnGridItem(item);
+            TemporaryGridSystem.PlaceItem(item);
         }
     }
 }

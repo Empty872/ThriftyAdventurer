@@ -124,9 +124,14 @@ public class GridSystem
         var gridPosition = item.GetStartGridPosition();
         if (!IsValidGridPosition(gridPosition)) return false;
         var placedItem = GetGridItem(gridPosition);
-        return placedItem is null
-            ? TryPlaceGridItem(gridPosition, item)
-            : TryMergeGridItem(gridPosition, item, placedItem);
+        if (placedItem is not null)
+        {
+            if (TryMergeGridItem(gridPosition, item, placedItem))
+            {
+                return true;
+            }
+        }
+        return TryPlaceGridItem(gridPosition, item);
     }
 
     public BaseItem GetGridItem(GridPosition gridPosition) => GetGridCell(gridPosition).Item;
@@ -162,7 +167,7 @@ public class GridSystem
     }
 
 
-    public bool TrySpawnGridItem(BaseItem item)
+    public bool TryPlaceItem(BaseItem item)
     {
         for (int y = 0; y < Height; y++)
         {
@@ -180,19 +185,25 @@ public class GridSystem
         return false;
     }
 
-    public void SpawnGridItem(BaseItem item)
+    public bool TrySpawnItem(BaseItem itemPrefab)
     {
-        if (!TrySpawnGridItem(item))
+        var itemInstance = GameObject.Instantiate(itemPrefab, _itemsParent);
+        return TryPlaceItem(itemInstance);
+    }
+
+    public void PlaceItem(BaseItem item)
+    {
+        if (!TryPlaceItem(item))
         {
             throw new Exception($"Grid item wasn't spawned");
         }
     }
 
-    public void SpawnGridItems(List<BaseItem> items)
+    public void PlaceItems(List<BaseItem> items)
     {
         foreach (var item in items)
         {
-            SpawnGridItem(item);
+            PlaceItem(item);
         }
     }
 

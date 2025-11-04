@@ -13,9 +13,17 @@ public class Healthable : MonoBehaviour
         Unit = GetComponent<Unit>();
     }
 
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage, bool isMagic)
     {
-        Unit.Characteristics.Health -= damage;
+        var isEvaded = UnityEngine.Random.Range(0, 1) < Unit.Characteristics.EvasionChance / 100;
+        if (isEvaded)
+        {
+            return;
+        }
+
+        var defense = isMagic ? Unit.Characteristics.MagicDefense : Unit.Characteristics.Defense;
+        var finalDamage = damage / (1 + defense / 30);
+        Unit.Characteristics.Health -= finalDamage;
         if (Unit.Characteristics.Health <= 0)
         {
             Die();
@@ -30,6 +38,7 @@ public class Healthable : MonoBehaviour
         {
             playerUnit.ThrowEquipment();
         }
+
         Destroy(gameObject);
     }
 }

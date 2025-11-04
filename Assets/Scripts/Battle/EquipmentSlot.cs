@@ -107,14 +107,25 @@ namespace DefaultNamespace.Battle
             return oldItem;
         }
 
-        private bool TryMergeGridItem(EquipmentItem item) => Item.TryMerge(item);
+        private bool TryMergeGridItem(EquipmentItem item)
+        {
+            if (!Item.CanMerge(item))
+            {
+                return false;
+            }
+
+            var equippedItem = TryTakeGridItem();
+            equippedItem.Merge(item);
+            TryPlaceGridItem(equippedItem);
+            return true;
+        }
 
         public void RemoveItemToInventory()
         {
             var item = TryTakeGridItem();
             if (item is not null)
             {
-                LevelGrid.Instance.InventoryGridSystem.SpawnGridItem(item.BaseItem);
+                LevelGrid.Instance.InventoryGridSystem.PlaceItem(item.BaseItem);
             }
         }
 

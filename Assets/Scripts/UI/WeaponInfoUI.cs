@@ -153,24 +153,13 @@ public class WeaponInfoUI : MonoBehaviour
         _critChanceText.gameObject.SetActive(false);
     }
 
-    private void SetStringBuilder(ref StringBuilder stringBuilder, float value, bool isFirst, bool needColor,
-        ref bool needShow)
-    {
-        var sign = value > 0 ? "+" : "-";
-        var firstSymbol = isFirst ? sign : "/";
-        stringBuilder.Append(firstSymbol);
-        var text = needColor ? $"<color=yellow>{Mathf.Abs(value)}</color>" : value.ToString();
-        stringBuilder.Append(text);
-        needShow = value != 0 || needShow;
-    }
-
     private string GetString(Dictionary<int, float> levelToValueDictionary, int level, ref bool needShow)
     {
         var firstValue = levelToValueDictionary.Values.ToList()[0];
-        var color = firstValue > 0
+        var color = firstValue >= 0
             ? DataHolder.Instance.GetColor(CharacteristicColor.Positive)
             : DataHolder.Instance.GetColor(CharacteristicColor.Negative);
-        var selectedColor = firstValue > 0
+        var selectedColor = firstValue >= 0
             ? DataHolder.Instance.GetColor(CharacteristicColor.SelectedPositive)
             : DataHolder.Instance.GetColor(CharacteristicColor.SelectedNegative);
         var colorText = ColorUtility.ToHtmlStringRGB(color);
@@ -190,7 +179,7 @@ public class WeaponInfoUI : MonoBehaviour
             return $"<color=#{selectedColorText}>{sign}{Mathf.Abs(firstValue)}</color>";
         }
 
-        var result = new StringBuilder($"{sign}");
+        var result = new StringBuilder($"{coloredSign}");
         var keys = levelToValueDictionary.Keys.ToList();
         for (int i = keys.First(); i < keys.Last()+1; i++)
         {

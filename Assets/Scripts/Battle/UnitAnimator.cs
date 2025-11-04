@@ -152,6 +152,9 @@ public class UnitAnimator : MonoBehaviour
             case WeaponType.OneArmMelee:
                 EquipOneArmMelee(weapon);
                 break;
+            case WeaponType.TwoArmsMelee:
+                EquipOneArmMelee(weapon);
+                break;
             case WeaponType.Bow:
                 EquipBow(weapon);
                 EquipArrow(weapon);

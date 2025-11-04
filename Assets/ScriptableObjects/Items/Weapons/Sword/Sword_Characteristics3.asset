@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characteristicsStruct:
     _maxHealth: 0
-    _attack: 15
+    _attack: 12
     _magicAttack: 0
     _defense: 0
     _magicDefense: 0
-    _attackSpeed: 10
+    _attackSpeed: 0
     _speed: 1.5
-    _attackRange: 1.2
+    _attackRange: 0.7
     _evasionChance: 0
     _critChance: 0

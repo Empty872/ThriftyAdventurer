@@ -137,6 +137,9 @@ public class Attackable : MonoBehaviour
             case WeaponType.OneArmMelee:
                 OnSwordAttackStarted?.Invoke();
                 break;
+            case WeaponType.TwoArmsMelee:
+                OnSwordAttackStarted?.Invoke();
+                break;
             case WeaponType.Bow:
                 OnBowAttackStarted?.Invoke();
                 break;
@@ -174,9 +177,9 @@ public class Attackable : MonoBehaviour
     private void DealDamage(Healthable healthable, bool isMagic = false)
     {
         var damage = isMagic ? _unit.Characteristics.MagicAttack : _unit.Characteristics.Attack;
-        var defense = isMagic ? _unit.Characteristics.MagicDefense : _unit.Characteristics.Defense;
-        var finalDamage = damage / (1 + defense / 30);
-        healthable.TakeDamage(finalDamage);
+        var isCrit = UnityEngine.Random.Range(0, 1) < _unit.Characteristics.CritChance / 100;
+        var finalDamage = isCrit ? damage * 2 : damage;
+        healthable.TakeDamage(finalDamage, isMagic);
     }
 
     public void ChangeMainWeapon(EquipmentItem weapon)

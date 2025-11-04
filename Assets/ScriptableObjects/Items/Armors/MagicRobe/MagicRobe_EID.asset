@@ -18,14 +18,14 @@ MonoBehaviour:
   _levelCharacteristics:
     _serializedList:
     - Key: 1
-      Value: {fileID: 11400000, guid: 57a63ec04ff214c468af03338aaa7237, type: 2}
+      Value: {fileID: 11400000, guid: 8b933f160eddfa3429f24f621837632c, type: 2}
     - Key: 2
-      Value: {fileID: 11400000, guid: 0bd6c75bde1b96240a012357fc205d4d, type: 2}
+      Value: {fileID: 11400000, guid: 6ba6638aaa199d845886f10e2c481c3f, type: 2}
     - Key: 3
-      Value: {fileID: 11400000, guid: f292fce3a120ad04ba1b683005fd99fb, type: 2}
+      Value: {fileID: 11400000, guid: 673a756332a391a4bbc08bd9e662f07d, type: 2}
     - Key: 4
-      Value: {fileID: 11400000, guid: b9fe72d950e967649a81cdd93525019d, type: 2}
+      Value: {fileID: 11400000, guid: ec93f1efca4e84549a3ecec232a7171d, type: 2}
     - Key: 5
-      Value: {fileID: 11400000, guid: 07c9d6fa3b0de9343a629ac43f7fbcba, type: 2}
+      Value: {fileID: 11400000, guid: b59096633c75a1e42ab171a88a993c36, type: 2}
     - Key: 6
-      Value: {fileID: 11400000, guid: 08ce48b2346f88344b7a721ad179d0c3, type: 2}
+      Value: {fileID: 11400000, guid: 752bbde9f00e3774690f1af80586a57b, type: 2}

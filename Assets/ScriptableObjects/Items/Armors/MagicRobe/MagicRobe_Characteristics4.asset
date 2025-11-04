@@ -15,9 +15,9 @@ MonoBehaviour:
   characteristicsStruct:
     _maxHealth: 80
     _attack: 0
-    _magicAttack: 6
+    _magicAttack: 12
     _defense: 0
-    _magicDefense: 6
+    _magicDefense: 12
     _attackSpeed: 0
     _speed: 0
     _attackRange: 0
