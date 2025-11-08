@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 130df65c92a13864291c4a2c0cb9aa62, type: 3}
+  m_Name: ShopItemChanceContainer_5
+  m_EditorClassIdentifier: 
+  _useOneLevel: 1
+  _level: 5
+  _itemChances:
+    _serializedList:
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 3571addb79574f0aa380f5844819bc41, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: bf1d561d866133e41bbc4c93ac9aab20, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: d9472588bd244a36b78975fce489505c, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: bf1d561d866133e41bbc4c93ac9aab20, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 6ba41d4486c448afb69b57790b06f4fe, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 6e8a5e34459a4d9fa9edbc832b55e69e, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: d255eccb82334ead91fb0cff005af552, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 8aece4e592114f71a18e0a74b9e180ae, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 62b3c4b93d1a4f28930b16a4b3bfbc0e, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: c83e9e8901d14973b5d9a63bc9c712dd, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 883b0c9ab1e54d07be237613a7547235, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 74bdb4e5bcfb4a0dae90a0bc2fa07d7c, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 4ae1ee89796048f98e3a4476bc45954b, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 3e48eae2a25f414fa87288065c113e4c, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 638181f246db4df2967bc18d3ad26861, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: b6f9db4ad7984ca191d385b1f82966f9, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: b01ec0c738b64605ab4614aeefae80d8, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 44fef6a005024b57aa868153375ad5fa, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 5d9fa72af56c478991ba9d5d225be697, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: ab0b060f388d4af6ab116623798b9102, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 85f9922cc7f44c01a69a404075f55b97, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 4444d0d5110b48399f5bf2f748b6f5a1, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 88b4fc28462f44398300c536cc4da4d8, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: eb07d0968d844c2584ac5d419fa49975, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 76101613f00342a3af06b33a2ece2f5c, type: 2}
+        _level: 1
+      Value: 1

@@ -1,16 +1,23 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using AYellowpaper.SerializedCollections;
+using DefaultNamespace;
 using DefaultNamespace.Battle;
 using DefaultNamespace.UI;
+using UnityEngine;
 
 public class ShopStage : Stage
 {
-    private Dictionary<int, BaseItemData> _goods;
+    [SerializeField] private SerializedDictionary<int, UniversalItemChanceContainerChanceContainer> _possibleItems;
+    [SerializeField] private UniversalItemChanceContainer _potions;
+    // private Dictionary<int, BaseItemData> _goods;
 
     public override void StartStage()
     {
-        ShopDrawer.Instance.Show();
         LevelGrid.Instance.EnableTemporaryGridSystem();
+        CompleteStage();
+        ShopDrawer.Instance.OpenShop();
     }
 
     public override StageType GetStageType() => StageType.Shop;
@@ -25,47 +32,57 @@ public class ShopStage : Stage
     private void InitGoods()
     {
         var goods = new List<Product>();
-        for (int i = 0; i < 6; i++)
+        var shopLevel = Mathf.Clamp(GameController.Instance.CurrentStageSetIndex, _possibleItems.Keys.Min(),
+            _possibleItems.Keys.Max());
+        for (int i = 0; i < 5; i++)
         {
-            goods.Add(new Product(DataHolder.Instance.GetRandomEquipmentItem(), 1, 10));
+            var universalItem = _possibleItems[shopLevel].Dictionary.GetRandomElement().GetRandomUniversalItem();
+            goods.Add(new Product(universalItem));
         }
 
-        ShopDrawer.Instance.Init(goods, CompleteStage);
+        var potion = _potions.GetRandomUniversalItem();
+        goods.Add(new Product(potion));
+
+        ShopDrawer.Instance.Init(goods);
     }
+
+    // public int GetLevelByStageSet()
+    // {
+    //     
+    // }
 }
 
 public class Product
 {
-    public BaseItem Item;
-    public int Level;
-    public int Cost;
+    public UniversalItem UniversalItem { get; private set; }
+    // public BaseItem Item;
+    // public int Level;
+    // public int Cost;
     public Func<SuccessMessage> TryBuyFunction;
 
-    public Product(BaseItem item, int level, int cost)
+    public Product(UniversalItem universalItem)
     {
-        Item = item;
-        Level = level;
-        Cost = cost;
-        TryBuyFunction = () => TryBuy(item, cost);
+        UniversalItem = universalItem;
+        TryBuyFunction = () => TryBuy(universalItem);
     }
 
-    public Product(EquipmentItem item, int level, int cost)
-    {
-        Item = item.GetComponent<BaseItem>();
-        Level = level;
-        Cost = cost;
-        TryBuyFunction = () => TryBuy(Item, cost);
-    }
+    // public Product(EquipmentItem item, int level, int cost)
+    // {
+    //     Item = item.GetComponent<BaseItem>();
+    //     Level = level;
+    //     Cost = cost;
+    //     TryBuyFunction = () => TryBuy(Item, cost);
+    // }
 
-    private SuccessMessage TryBuy(BaseItem item, int cost)
+    private SuccessMessage TryBuy(UniversalItem universalItem)
     {
-        if (cost > MoneySystem.Instance.Money)
+        if (universalItem.Cost > MoneySystem.Instance.Money)
         {
             return SuccessMessage.NotEnoughMoneyCreate();
         }
 
-        LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(ItemFactory.Instance.Create(item));
-        MoneySystem.Instance.Money -= cost;
+        LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(ItemFactory.Instance.Create(universalItem.BaseItem));
+        MoneySystem.Instance.Money -= universalItem.Cost;
         return SuccessMessage.SuccessCreate();
     }
 }

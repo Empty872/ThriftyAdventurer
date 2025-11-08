@@ -32,10 +32,10 @@ namespace DefaultNamespace.UI
         public void SetProduct(Product product)
         {
             _product = product;
-            _itemImage.sprite = product.Item.ItemData.Image;
-            _backgroundImage.color = DataHolder.Instance.GetGridItemColor(product.Level);
-            _itemName.text = product.Item.ItemData.Name;
-            _itemCost.text = product.Cost.ToString();
+            _itemImage.sprite = product.UniversalItem.BaseItem.ItemData.Image;
+            _backgroundImage.color = DataHolder.Instance.GetGridItemColor(product.UniversalItem.Level);
+            _itemName.text = product.UniversalItem.BaseItem.ItemData.Name;
+            _itemCost.text = product.UniversalItem.Cost.ToString();
             _buttonFunction = product.TryBuyFunction;
         }
 
@@ -46,13 +46,13 @@ namespace DefaultNamespace.UI
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            if (!_product.Item.TryGetComponent(out EquipmentItem equipmentItem))
+            if (!_product.UniversalItem.BaseItem.TryGetComponent(out EquipmentItem equipmentItem))
             {
                 return;
             }
 
             MouseController.Instance.ShopItem =
-                ImaginaryItem.Create(equipmentItem, _product.Level);
+                ImaginaryItem.Create(equipmentItem, _product.UniversalItem.Level);
         }
 
         public void OnPointerExit(PointerEventData eventData)

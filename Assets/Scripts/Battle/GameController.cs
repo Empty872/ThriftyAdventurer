@@ -10,6 +10,7 @@ public class GameController : MonoSingleton<GameController>
     [SerializeField] private Group _group;
     private Vector3 _stageOffset = new(0, 0, 35f);
     public int CurrentStageIndex { get; private set; }
+    public int CurrentStageSetIndex { get; private set; }
     private float _startStageDelay = 1f;
     public BiomeType BiomeType => CurrentStagesSet.BiomeType;
     public Stage CurrentStage { get; private set; }
@@ -52,6 +53,7 @@ public class GameController : MonoSingleton<GameController>
     {
         CurrentStagesSet = StagesSet.CreateFirst();
         CurrentStageIndex++;
+        CurrentStageSetIndex++;
         CurrentStage = StageFactory.Instance.Create(CurrentStagesSet.GetStageType(),
             _group.GroupPoint.transform.position + _stageOffset, BiomeType);
         CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
@@ -68,6 +70,7 @@ public class GameController : MonoSingleton<GameController>
         if (CurrentStagesSet is null || CurrentStagesSet.IsStageSetEnded())
         {
             CurrentStagesSet = StagesSet.Create();
+            CurrentStageSetIndex++;
         }
 
         CurrentStageIndex++;

@@ -72,7 +72,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 10, y: 20, z: 1}
+  m_LocalScale: {x: 30, y: 35, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2578563972545448729}
@@ -179,6 +179,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pointForPlayer: {fileID: 7179765936597832012}
+  _possibleItems:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 11400000, guid: 40740ff84f477a14b90b35405f76c039, type: 2}
+    - Key: 2
+      Value: {fileID: 11400000, guid: 527ac6ff12bbdb040a6a00082856cc6d, type: 2}
+    - Key: 3
+      Value: {fileID: 11400000, guid: 092b911ba4f8fb843a7fc6ab82c592a7, type: 2}
+    - Key: 4
+      Value: {fileID: 11400000, guid: babff05db24f80e4c8964dfb6a1b593a, type: 2}
+  _potions: {fileID: 11400000, guid: 3d579cdc79f38514793a60db7800d056, type: 2}
 --- !u!1 &8653787482608355332
 GameObject:
   m_ObjectHideFlags: 0

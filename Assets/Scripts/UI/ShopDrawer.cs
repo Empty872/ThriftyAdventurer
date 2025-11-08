@@ -8,54 +8,70 @@ namespace DefaultNamespace.UI
 {
     public class ShopDrawer : MonoSingleton<ShopDrawer>
     {
+        [SerializeField] private GameObject _content;
         [SerializeField] private TextMeshProUGUI _text;
         [SerializeField] private TextMeshProUGUI _message;
-        [SerializeField] private Button closeButton;
+        [SerializeField] private Button _openButton;
+        [SerializeField] private Button _closeButton;
         [SerializeField] private List<ShopSlotDrawer> _shopSlotDrawers;
-        private Action _onCloseShopAction;
+        // private Action _onCloseShopAction;
 
 
         private void Start()
         {
-            gameObject.SetActive(false);
+            CloseShop();
         }
 
         private void OnEnable()
         {
-            closeButton.onClick.AddListener(CloseShop);
+            _closeButton.onClick.AddListener(Hide);
+            _openButton.onClick.AddListener(Show);
         }
 
         private void OnDisable()
         {
-            closeButton.onClick.RemoveListener(CloseShop);
+            _closeButton.onClick.RemoveListener(Hide);
+            _openButton.onClick.RemoveListener(Show);
         }
 
         public void Show()
         {
-            gameObject.SetActive(true);
+            _content.SetActive(true);
         }
 
         public void Hide()
         {
-            gameObject.SetActive(false);
+            _content.SetActive(false);
         }
 
+        public void OpenShop()
+        {
+            Show();
+            _openButton.gameObject.SetActive(true);
+            GameController.Instance.OnStageChanged += GameManager_OnStageChanged;
+        }
 
         public void CloseShop()
         {
             Hide();
-            _onCloseShopAction?.Invoke();
+            _openButton.gameObject.SetActive(false);
         }
 
 
-        public void Init(List<Product> goods, Action onCloseShopButton)
+        public void Init(List<Product> goods)
         {
-            _onCloseShopAction = onCloseShopButton;
+            // _onCloseShopAction = onCloseShopButton;
             for (int i = 0; i < goods.Count; i++)
             {
                 _shopSlotDrawers[i].SetProduct(goods[i]);
                 _shopSlotDrawers[i].Show();
             }
+        }
+
+        private void GameManager_OnStageChanged()
+        {
+            CloseShop();
+            GameController.Instance.OnStageChanged -= GameManager_OnStageChanged;
         }
 
         public void ShowMessage(string message)

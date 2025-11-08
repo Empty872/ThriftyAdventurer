@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 38c2f56ae5a247a2857295deab20f0e6, type: 3}
-  m_Name: HealthPoint_CID
+  m_Name: HealthPotion_CID
   m_EditorClassIdentifier: 
   "_\u0441haracteristics":
     _maxHealth: 0
@@ -21,5 +21,7 @@ MonoBehaviour:
     _attackSpeed: 0
     _speed: 0
     _attackRange: 0
-  _restoringHealthCount: 25
-  _restoringHealthPercent: 0
+    _evasionChance: 0
+    _critChance: 0
+  _restoringHealthCount: 0
+  _restoringHealthPercent: 0.25

@@ -12,8 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cc23dacf62a4357bf4b1c830679435a, type: 3}
   m_Name: ItemColorDataContainer
   m_EditorClassIdentifier: 
-  dictionary:
+  _dictionary:
     _serializedList:
+    - Key: 0
+      Value: {r: 0.6830188, g: 0.6830188, b: 0.6830188, a: 1}
     - Key: 1
       Value: {r: 0.6830188, g: 0.6830188, b: 0.6830188, a: 1}
     - Key: 2

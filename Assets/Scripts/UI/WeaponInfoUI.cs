@@ -53,7 +53,30 @@ public class WeaponInfoUI : MonoBehaviour
         var baseItemData = item.ItemData;
         var consumableItemData = item.ConsumableItemData;
         _nameText.text = baseItemData.Name;
-        var healthText = new string($"HP: +{consumableItemData.RestoringHealthCount}");
+        var healthText = "";
+        if (consumableItemData.RestoringHealthPercent != 0)
+        {
+            var value = consumableItemData.RestoringHealthPercent;
+            var color = value >= 0
+                ? DataHolder.Instance.GetColor(CharacteristicColor.SelectedPositive)
+                : DataHolder.Instance.GetColor(CharacteristicColor.SelectedNegative);
+            var colorText = ColorUtility.ToHtmlStringRGB(color);
+            var sign = value >= 0 ? "+" : "-";
+            healthText =
+                new string($"HP: <color=#{colorText}>{sign}{consumableItemData.RestoringHealthPercent * 100}%</color>");
+        }
+
+        if (consumableItemData.RestoringHealthCount != 0)
+        {
+            var value = consumableItemData.RestoringHealthCount;
+            var color = value >= 0
+                ? DataHolder.Instance.GetColor(CharacteristicColor.SelectedPositive)
+                : DataHolder.Instance.GetColor(CharacteristicColor.SelectedNegative);
+            var colorText = ColorUtility.ToHtmlStringRGB(color);
+            var sign = value >= 0 ? "+" : "-";
+            healthText = new string($"HP: <color=#{colorText}>{sign}{consumableItemData.RestoringHealthCount}</color>");
+        }
+
         _nameText.gameObject.SetActive(true);
         _backgroundImage.SetActive(true);
         ShowParameter(ref _healthText, healthText);
@@ -181,7 +204,7 @@ public class WeaponInfoUI : MonoBehaviour
 
         var result = new StringBuilder($"{coloredSign}");
         var keys = levelToValueDictionary.Keys.ToList();
-        for (int i = keys.First(); i < keys.Last()+1; i++)
+        for (int i = keys.First(); i < keys.Last() + 1; i++)
         {
             if (i != keys.First())
             {
