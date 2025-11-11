@@ -23,15 +23,15 @@ public class BaseItem : MonoBehaviour
 
     public class GridItemMovedEventArgs : EventArgs
     {
-        public GridSystem fromGridSystem;
-        public GridSystem toGridSystem;
-        public GridPosition fromGridPosition;
-        public GridPosition toGridPosition;
-        public BaseItemData itemData;
+        public GridSystem FromGridSystem;
+        public GridSystem ToGridSystem;
+        public GridPosition FromGridPosition;
+        public GridPosition ToGridPosition;
+        public BaseItemData ItemData;
     }
 
-    public static event EventHandler<GridItemMovedEventArgs> AnyGridItemMoved;
-    public static event EventHandler<GridItemMovedEventArgs> AnyGridItemPlaced;
+    public static event EventHandler<GridItemMovedEventArgs> AnyItemMoved;
+    public static event EventHandler<GridItemMovedEventArgs> AnyItemPlaced;
 
 
     private void Awake()
@@ -54,16 +54,23 @@ public class BaseItem : MonoBehaviour
                 _image.transform.SetAsLastSibling();
                 // cell.GetComponent<Button>().onClick.AddListener(OnClick);
                 var image = cell.GetComponentInChildren<Image>();
-                image.color = DataHolder.Instance.GetGridItemColor(1);
+                // var newColor = DataHolder.Instance.GetGridItemColor(1);
+                // newColor.a = 1;
+                // image.color = newColor;
                 _cellsImages.Add(image);
             }
         }
     }
 
 
-    public void TestInvoke(GridItemMovedEventArgs gridItemMovedEventArgs)
+    public void OnAnyItemMovedInvoke(GridItemMovedEventArgs gridItemMovedEventArgs)
     {
-        AnyGridItemMoved?.Invoke(this, gridItemMovedEventArgs);
+        AnyItemMoved?.Invoke(this, gridItemMovedEventArgs);
+    }
+
+    public void OnAnyItemPlacedInvoke(GridItemMovedEventArgs gridItemMovedEventArgs)
+    {
+        AnyItemPlaced?.Invoke(this, gridItemMovedEventArgs);
     }
 
     public GridPosition GetStartGridPosition()
@@ -96,11 +103,12 @@ public class BaseItem : MonoBehaviour
     {
         foreach (var image in _cellsImages)
         {
+            color.a = 0.5f;
             image.color = color;
         }
     }
 
-    public void SetLastGridPosition(GridSystem gridSystem, GridPosition gridPosition)
+    public void SetLastGridData(GridSystem gridSystem, GridPosition gridPosition)
     {
         LastGridSystem = gridSystem;
         LastGridPosition = gridPosition;

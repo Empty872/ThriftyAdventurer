@@ -15,11 +15,11 @@ MonoBehaviour:
   _name: "\u0421\u043A\u0435\u043B\u0435\u0442 \u0441 \u043C\u0435\u0447\u043E\u043C
     \u0438 \u0449\u0438\u0442\u043E\u043C"
   _cost: 3
-  _minMoney: 1
-  _maxMoney: 3
+  _minMoney: 2
+  _maxMoney: 6
   _weaponType: 0
   _characteristics:
-    _maxHealth: 30
+    _maxHealth: 20
     _attack: 10
     _magicAttack: 0
     _defense: 20
@@ -27,4 +27,6 @@ MonoBehaviour:
     _attackSpeed: 15
     _speed: 2
     _attackRange: 1.5
+    _evasionChance: 0
+    _critChance: 0
   _lootData: {fileID: 11400000, guid: 66cfa3df86ce7aa41a1d3c97fb238c8a, type: 2}

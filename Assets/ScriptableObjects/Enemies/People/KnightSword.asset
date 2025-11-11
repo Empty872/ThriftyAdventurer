@@ -14,16 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _name: "\u0420\u044B\u0446\u0430\u0440\u044C \u0441 \u043C\u0435\u0447\u043E\u043C"
   _cost: 5
-  _minMoney: 1
-  _maxMoney: 3
+  _minMoney: 3
+  _maxMoney: 9
   _weaponType: 0
   _characteristics:
-    _maxHealth: 50
-    _attack: 15
+    _maxHealth: 40
+    _attack: 10
     _magicAttack: 0
     _defense: 15
     _magicDefense: 15
     _attackSpeed: 15
     _speed: 3
     _attackRange: 1.5
+    _evasionChance: 0
+    _critChance: 0
   _lootData: {fileID: 11400000, guid: 66cfa3df86ce7aa41a1d3c97fb238c8a, type: 2}

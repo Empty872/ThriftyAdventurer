@@ -107,6 +107,7 @@ namespace DefaultNamespace.Battle
             stageTypes.Add(StageType.Treasure);
             for (int i = 1; i < 5; i++)
             {
+                // stageTypes.Add(StageType.Shop);
                 stageTypes.Add(StageType.Battle);
             }
 

@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
-
 namespace DefaultNamespace.UI
 {
     public class ShopDrawer : MonoSingleton<ShopDrawer>
@@ -14,6 +14,8 @@ namespace DefaultNamespace.UI
         [SerializeField] private Button _openButton;
         [SerializeField] private Button _closeButton;
         [SerializeField] private List<ShopSlotDrawer> _shopSlotDrawers;
+        public UnityEvent OnShowed;
+        public UnityEvent OnHided;
         // private Action _onCloseShopAction;
 
 
@@ -37,11 +39,13 @@ namespace DefaultNamespace.UI
         public void Show()
         {
             _content.SetActive(true);
+            OnShowed?.Invoke();
         }
 
         public void Hide()
         {
             _content.SetActive(false);
+            OnHided?.Invoke();
         }
 
         public void OpenShop()

@@ -46,13 +46,7 @@ namespace DefaultNamespace.UI
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            if (!_product.UniversalItem.BaseItem.TryGetComponent(out EquipmentItem equipmentItem))
-            {
-                return;
-            }
-
-            MouseController.Instance.ShopItem =
-                ImaginaryItem.Create(equipmentItem, _product.UniversalItem.Level);
+            MouseController.Instance.ShopItem = ImaginaryItem.Create(_product.UniversalItem);
         }
 
         public void OnPointerExit(PointerEventData eventData)

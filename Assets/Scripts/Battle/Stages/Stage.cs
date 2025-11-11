@@ -1,10 +1,12 @@
 ﻿using System;
+using AYellowpaper.SerializedCollections;
 using DefaultNamespace.Battle;
 using UnityEngine;
 
 public abstract class Stage : MonoBehaviour
 {
     [SerializeField] private Transform _pointForPlayer;
+    [SerializeField] private SerializedDictionary<BiomeType, GameObject> _environments;
     protected BiomeType _biomeType;
     public Transform PointForPlayer => _pointForPlayer;
     public event Action OnStageCompleted;
@@ -21,5 +23,9 @@ public abstract class Stage : MonoBehaviour
     public virtual void Initialize(BiomeType biomeType)
     {
         _biomeType = biomeType;
+        foreach (var pair in _environments)
+        {
+            pair.Value.SetActive(pair.Key == _biomeType);
+        }
     }
 }

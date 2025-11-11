@@ -67,14 +67,14 @@ namespace DefaultNamespace
             // LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(SelectedItem);
             if (LevelGrid.Instance.InventoryGridSystem.TryPlaceItem(SelectedItem))
             {
-                SelectedItem.TestInvoke(new BaseItem.GridItemMovedEventArgs()
-                {
-                    fromGridSystem = LevelGrid.Instance.GetGridSystem(MousePosition),
-                    toGridSystem = SelectedItem.LastGridSystem,
-                    fromGridPosition = fromGridPosition,
-                    toGridPosition = SelectedItem.GetStartGridPosition(),
-                    itemData = SelectedItem.ItemData
-                });
+                // SelectedItem.TestInvoke(new BaseItem.GridItemMovedEventArgs()
+                // {
+                //     fromGridSystem = LevelGrid.Instance.GetGridSystem(MousePosition),
+                //     toGridSystem = SelectedItem.LastGridSystem,
+                //     fromGridPosition = fromGridPosition,
+                //     toGridPosition = SelectedItem.GetStartGridPosition(),
+                //     itemData = SelectedItem.ItemData
+                // });
                 SelectedItem = null;
             }
         }
@@ -94,15 +94,18 @@ namespace DefaultNamespace
                 var fromGridPosition = SelectedItem.GetStartGridPosition();
                 SelectedItem.transform.position =
                     InputManager.Instance.GetMouseScreenPosition() - SelectedItem.GetGridOffset();
-                SelectedItem.TestInvoke(new BaseItem.GridItemMovedEventArgs()
+                var newGridSystem = LevelGrid.Instance.GetGridSystem(MousePosition);
+                var newGridPosition = SelectedItem.GetStartGridPosition();
+                SelectedItem.OnAnyItemMovedInvoke(new BaseItem.GridItemMovedEventArgs()
                 {
-                    fromGridSystem = LevelGrid.Instance.GetGridSystem(oldMousePosition),
-                    toGridSystem = LevelGrid.Instance.GetGridSystem(MousePosition),
-                    fromGridPosition = fromGridPosition,
-                    toGridPosition = SelectedItem.GetStartGridPosition(),
-                    itemData = SelectedItem.ItemData
+                    FromGridSystem = LevelGrid.Instance.GetGridSystem(oldMousePosition),
+                    ToGridSystem = newGridSystem,
+                    FromGridPosition = fromGridPosition,
+                    ToGridPosition = newGridPosition,
+                    ItemData = SelectedItem.ItemData
                 });
-                // OnSelectedItemChanged?.Invoke(SelectedItem);
+                SelectedItem.SetLastGridData(newGridSystem, newGridPosition);
+                OnSelectedItemChanged?.Invoke(SelectedItem);
             }
 
             Hover(MousePosition);

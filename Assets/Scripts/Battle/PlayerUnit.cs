@@ -71,12 +71,11 @@ public class PlayerUnit : Unit
     public override Unit GetClosestEnemy()
     {
         var currentStage = GameController.Instance.CurrentStage;
-        switch (currentStage.GetStageType())
+        switch (currentStage)
         {
-            case StageType.Battle:
-                var enemies = ((BattleStage)currentStage).Enemies.Cast<Unit>().ToList();
-                return GetClosestEnemy(enemies);
-            case StageType.Treasure:
+            case BattleStage battleStage:
+                return GetClosestEnemy(battleStage.Enemies.Cast<Unit>().ToList());
+            case TreasureStage treasureStage:
                 return null;
             default:
                 throw new ArgumentOutOfRangeException();

@@ -75,16 +75,23 @@ public class PlayerCharacteristicsUI : MonoBehaviour
         _attackRangeText.color = DataHolder.Instance.GetColor(CharacteristicColor.Neutral);
         _evasionChanceText.color = DataHolder.Instance.GetColor(CharacteristicColor.Neutral);
         _critChanceText.color = DataHolder.Instance.GetColor(CharacteristicColor.Neutral);
-        _healthText.text = $"HP: {(int)CurrentUnit.Characteristics.Health}/{CurrentUnit.Characteristics.MaxHealth}";
-        _attackText.text = $"ATK: {CurrentUnit.Characteristics.Attack}";
-        _magicAttackText.text = $"MATK: {CurrentUnit.Characteristics.MagicAttack}";
-        _defenseText.text = $"DEF: {CurrentUnit.Characteristics.Defense}";
-        _magicDefenseText.text = $"MDEF: {CurrentUnit.Characteristics.MagicDefense}";
-        _attackSpeedText.text = $"ATKSPD: {CurrentUnit.Characteristics.AttackSpeed}";
-        _speedText.text = $"SPD: {CurrentUnit.Characteristics.Speed}";
-        _attackRangeText.text = $"RNG: {CurrentUnit.Characteristics.AttackRange}";
-        _evasionChanceText.text = $"Evs: {CurrentUnit.Characteristics.EvasionChance}";
-        _critChanceText.text = $"Crt. ch: {CurrentUnit.Characteristics.CritChance}";
+        _healthText.text =
+            $"{UniversalCharacteristicsStruct.HealthName}: {(int)CurrentUnit.Characteristics.Health}/{CurrentUnit.Characteristics.MaxHealth}";
+        _attackText.text = $"{UniversalCharacteristicsStruct.AttackName}: {CurrentUnit.Characteristics.Attack}";
+        _magicAttackText.text =
+            $"{UniversalCharacteristicsStruct.MagicAttackName}: {CurrentUnit.Characteristics.MagicAttack}";
+        _defenseText.text = $"{UniversalCharacteristicsStruct.DefenseName}: {CurrentUnit.Characteristics.Defense}";
+        _magicDefenseText.text =
+            $"{UniversalCharacteristicsStruct.MagicDefenseName}: {CurrentUnit.Characteristics.MagicDefense}";
+        _attackSpeedText.text =
+            $"{UniversalCharacteristicsStruct.AttackSpeedName}: {CurrentUnit.Characteristics.AttackSpeed}";
+        _speedText.text = $"{UniversalCharacteristicsStruct.SpeedName}: {CurrentUnit.Characteristics.Speed}";
+        _attackRangeText.text =
+            $"{UniversalCharacteristicsStruct.AttackRangeName}: {CurrentUnit.Characteristics.AttackRange}";
+        _evasionChanceText.text =
+            $"{UniversalCharacteristicsStruct.EvasionChanceName}: {CurrentUnit.Characteristics.EvasionChance} %";
+        _critChanceText.text =
+            $"{UniversalCharacteristicsStruct.CritChanceName}: {CurrentUnit.Characteristics.CritChance} %";
     }
 
     private void UpdateCharacteristics(ImaginaryItem selectedItem)
@@ -286,16 +293,25 @@ public class PlayerCharacteristicsUI : MonoBehaviour
         _evasionChanceText.color = evasionChanceColor;
         _critChanceText.color = critChanceColor;
         _healthText.text =
-            $"HP: {(int)CurrentUnit.Characteristics.Health}/{CurrentUnit.Characteristics.MaxHealth} {healthChange}";
-        _attackText.text = $"ATK: {CurrentUnit.Characteristics.Attack} {attackChange}";
-        _magicAttackText.text = $"MATK: {CurrentUnit.Characteristics.MagicAttack} {magicAttackChange}";
-        _defenseText.text = $"DEF: {CurrentUnit.Characteristics.Defense} {defenseChange}";
-        _magicDefenseText.text = $"MDEF: {CurrentUnit.Characteristics.MagicDefense} {magicDefenseChange}";
-        _attackSpeedText.text = $"ATKSPD: {CurrentUnit.Characteristics.AttackSpeed} {attackSpeedChange}";
-        _speedText.text = $"SPD: {CurrentUnit.Characteristics.Speed} {speedChange}";
-        _attackRangeText.text = $"RNG: {CurrentUnit.Characteristics.AttackRange} {attackRangeChange}";
-        _evasionChanceText.text = $"Evs: {CurrentUnit.Characteristics.EvasionChance} {evasionChanceChange} %";
-        _critChanceText.text = $"Crt. Ch: {CurrentUnit.Characteristics.CritChance} {critChanceChange} %";
+            $"{UniversalCharacteristicsStruct.HealthName}: {(int)CurrentUnit.Characteristics.Health}/{CurrentUnit.Characteristics.MaxHealth} {healthChange}";
+        _attackText.text =
+            $"{UniversalCharacteristicsStruct.AttackName}: {CurrentUnit.Characteristics.Attack} {attackChange}";
+        _magicAttackText.text =
+            $"{UniversalCharacteristicsStruct.MagicAttackName}: {CurrentUnit.Characteristics.MagicAttack} {magicAttackChange}";
+        _defenseText.text =
+            $"{UniversalCharacteristicsStruct.DefenseName}: {CurrentUnit.Characteristics.Defense} {defenseChange}";
+        _magicDefenseText.text =
+            $"{UniversalCharacteristicsStruct.MagicDefenseName}: {CurrentUnit.Characteristics.MagicDefense} {magicDefenseChange}";
+        _attackSpeedText.text =
+            $"{UniversalCharacteristicsStruct.AttackSpeedName}: {CurrentUnit.Characteristics.AttackSpeed} {attackSpeedChange}";
+        _speedText.text =
+            $"{UniversalCharacteristicsStruct.SpeedName}: {CurrentUnit.Characteristics.Speed} {speedChange}";
+        _attackRangeText.text =
+            $"{UniversalCharacteristicsStruct.AttackRangeName}: {CurrentUnit.Characteristics.AttackRange} {attackRangeChange}";
+        _evasionChanceText.text =
+            $"{UniversalCharacteristicsStruct.EvasionChanceName}: {CurrentUnit.Characteristics.EvasionChance}{evasionChanceChange} %";
+        _critChanceText.text =
+            $"{UniversalCharacteristicsStruct.CritChanceName}: {CurrentUnit.Characteristics.CritChance}{critChanceChange} %";
     }
 
 

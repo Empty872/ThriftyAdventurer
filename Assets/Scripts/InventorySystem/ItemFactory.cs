@@ -1,3 +1,4 @@
+using DefaultNamespace;
 using UnityEngine;
 
 public class ItemFactory : MonoSingleton<ItemFactory>
@@ -21,6 +22,18 @@ public class ItemFactory : MonoSingleton<ItemFactory>
         itemInstance.ChangeLevel(level);
         itemInstance.gameObject.SetActive(false);
         return itemInstance;
+    }
+
+    public BaseItem Create(UniversalItem item, bool locationInventory = false)
+    {
+        var itemInstance = Instantiate(item.BaseItem, GetItemsTransformParent(locationInventory));
+        if (item.BaseItem.TryGetComponent(out EquipmentItem equipmentItem))
+        {
+            equipmentItem.ChangeLevel(item.Level);
+        }
+
+        itemInstance.gameObject.SetActive(false);
+        return item.BaseItem;
     }
 
     public Transform GetItemsTransformParent(bool locationInventory)

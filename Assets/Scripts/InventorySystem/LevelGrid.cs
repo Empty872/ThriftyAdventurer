@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using DefaultNamespace.UI;
 using UnityEngine;
 
 public class LevelGrid : MonoSingleton<LevelGrid>
 {
     public GridSystem InventoryGridSystem { get; private set; }
-    public GridSystem TemporaryGridSystem { get; private set; }
+    public GridSystem LocationInventoryGridSystem { get; private set; }
+    public Hideable LocationInventoryHideable { get; private set; }
     [SerializeField] private List<EquipmentItem> _startItems;
     [SerializeField] private List<BaseItem> _startBaseItems;
     [SerializeField] private GridSystemVisual _inventoryGridSystemVisual;
@@ -14,8 +16,10 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     [SerializeField] private Transform _locationItemsParent;
     public GridSystemVisual InventoryGridSystemVisual => _inventoryGridSystemVisual;
     public GridSystemVisual TemporaryGridSystemVisual => _temporaryGridSystemVisual;
-    private int _igsWidth = 7;
-    private int _igsHeight = 7;
+    private int _InventoryWidth = 7;
+    private int _InventoryHeight = 7;
+    private int _locationInventoryHeight = 7;
+    private int _locationInventoryWidth = 14;
     private float _cellSize = 64f;
     public float CellSize => _cellSize;
     [SerializeField] private EquipmentSlotCell _helmetGridCell;
@@ -42,12 +46,14 @@ public class LevelGrid : MonoSingleton<LevelGrid>
 
     private void Awake()
     {
-        InventoryGridSystem = new GridSystem(_igsWidth, _igsHeight, _cellSize, _inventoryGridSystemVisual,
+        InventoryGridSystem = new GridSystem(_InventoryWidth, _InventoryHeight, _cellSize, _inventoryGridSystemVisual,
             _inventoryItemsParent);
-        TemporaryGridSystem =
-            new GridSystem(4, _igsHeight, _cellSize, _temporaryGridSystemVisual, _locationItemsParent);
+        LocationInventoryGridSystem =
+            new GridSystem(_locationInventoryWidth, _locationInventoryHeight, _cellSize, _temporaryGridSystemVisual,
+                _locationItemsParent);
+        LocationInventoryHideable = _temporaryGridSystemVisual.GetComponent<Hideable>();
         _inventoryGridSystemVisual.Visualise(InventoryGridSystem);
-        _temporaryGridSystemVisual.Visualise(TemporaryGridSystem);
+        _temporaryGridSystemVisual.Visualise(LocationInventoryGridSystem);
     }
 
     private void Start()
@@ -81,13 +87,12 @@ public class LevelGrid : MonoSingleton<LevelGrid>
 
     private void GameManager_OnStageChanged()
     {
-        Debug.Log("StageChanged");
-        DisableTemporaryGridSystem();
+        DeactivateLocationInventory();
     }
 
     private void GameManager_OnStageCompleted()
     {
-        EnableTemporaryGridSystem();
+        ActivateLocationInventory();
     }
 
     // public Item TryTakeGridItemFromSpecialCell(SpecialGridCell specialGridCell) => specialGridCell.TakeGridItem();
@@ -127,30 +132,31 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     {
         if (InventoryGridSystem.IsValidGridPosition(InventoryGridSystem.GetGridPosition(worldPosition)))
             return InventoryGridSystem;
-        if (TemporaryGridSystem.IsActive &&
-            TemporaryGridSystem.IsValidGridPosition(TemporaryGridSystem.GetGridPosition(worldPosition)))
-            return TemporaryGridSystem;
+        if (LocationInventoryGridSystem.IsActive &&
+            LocationInventoryGridSystem.IsValidGridPosition(LocationInventoryGridSystem.GetGridPosition(worldPosition)))
+            return LocationInventoryGridSystem;
         return null;
     }
 
-    private void DisableTemporaryGridSystem()
+    private void DeactivateLocationInventory()
     {
-        TemporaryGridSystem.SetActive(false);
-        _temporaryGridSystemVisual.GridCellParent.gameObject.SetActive(false);
-        TemporaryGridSystem.Clear();
+        LocationInventoryGridSystem.SetActive(false);
+        // _temporaryGridSystemVisual.GridCellParent.gameObject.SetActive(false);
+        LocationInventoryGridSystem.Clear();
     }
 
-    public void EnableTemporaryGridSystem()
+    public void ActivateLocationInventory()
     {
-        TemporaryGridSystem.SetActive(true);
-        _temporaryGridSystemVisual.GridCellParent.gameObject.SetActive(true);
+        LocationInventoryGridSystem.SetActive(true);
+        LocationInventoryHideable.Show();
+        // _temporaryGridSystemVisual.GridCellParent.gameObject.SetActive(true);
     }
 
     public void TrySpawnGridItemInPlayerInventory(BaseItem item)
     {
         if (!InventoryGridSystem.TryPlaceItem(item))
         {
-            TemporaryGridSystem.PlaceItem(item);
+            LocationInventoryGridSystem.PlaceItem(item);
         }
     }
 }

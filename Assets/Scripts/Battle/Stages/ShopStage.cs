@@ -15,7 +15,7 @@ public class ShopStage : Stage
 
     public override void StartStage()
     {
-        LevelGrid.Instance.EnableTemporaryGridSystem();
+        LevelGrid.Instance.ActivateLocationInventory();
         CompleteStage();
         ShopDrawer.Instance.OpenShop();
     }

@@ -6,6 +6,16 @@ namespace DefaultNamespace
     [Serializable]
     public struct UniversalCharacteristicsStruct
     {
+        public static readonly string HealthName = "Здоровье";
+        public static readonly string AttackName = "Атака";
+        public static readonly string MagicAttackName = "Маг. атака";
+        public static readonly string DefenseName = "Защита";
+        public static readonly string MagicDefenseName = "Маг. защита";
+        public static readonly string AttackSpeedName = "Скорость атаки";
+        public static readonly string SpeedName = "Скорость";
+        public static readonly string AttackRangeName = "Дальность атаки";
+        public static readonly string EvasionChanceName = "Шанс уклонения";
+        public static readonly string CritChanceName = "Крит шанс";
         [SerializeField] private float _maxHealth;
         [SerializeField] private float _attack;
         [SerializeField] private float _magicAttack;

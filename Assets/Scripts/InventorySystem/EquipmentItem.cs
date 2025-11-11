@@ -34,6 +34,14 @@ public class EquipmentItem : MonoBehaviour
         if (item._equipmentEquipmentItemData != _equipmentEquipmentItemData || item.Level != Level) return false;
         ChangeLevel(Level + 1);
         Destroy(item.gameObject);
+        BaseItem.OnAnyItemPlacedInvoke(new BaseItem.GridItemMovedEventArgs()
+        {
+            FromGridPosition = BaseItem.LastGridPosition,
+            FromGridSystem = BaseItem.LastGridSystem,
+            ToGridPosition = BaseItem.LastGridPosition,
+            ToGridSystem = BaseItem.LastGridSystem,
+            ItemData = BaseItem.ItemData,
+        });
         return true;
     }
 

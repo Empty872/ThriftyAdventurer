@@ -5,16 +5,12 @@ using UnityEngine.UI;
 public class GridSystemVisual : MonoBehaviour
 {
     [SerializeField] private Transform _gridSystemVisualSinglePrefab;
-    [SerializeField] private Transform _gridCellParent;
     [SerializeField] private GridLayoutGroup _gridLayoutGroup;
     [SerializeField] private RectTransform _gridLayoutGroupRectTransform;
 
     private GridSystem _gridSystem;
 
     public GridSystemVisualSingle[,] GridSystemVisualSingleArray { get; private set; }
-
-    public Transform GridCellParent => _gridCellParent;
-    public GridLayoutGroup GridLayoutGroup => _gridLayoutGroup;
 
     public Vector3 Center => _gridLayoutGroup.transform.position;
     public Vector3 PivotPosition => Center -
@@ -24,20 +20,25 @@ public class GridSystemVisual : MonoBehaviour
 
     private void OnEnable()
     {
-        BaseItem.AnyGridItemMoved += GridItemOnAnyGridItemMoved;
-        BaseItem.AnyGridItemPlaced += GridItemOnAnyGridItemPlaced;
+        BaseItem.AnyItemMoved += ItemOnAnyItemMoved;
+        BaseItem.AnyItemPlaced += ItemOnAnyItemPlaced;
+    }
+    private void OnDisable()
+    {
+        BaseItem.AnyItemMoved -= ItemOnAnyItemMoved;
+        BaseItem.AnyItemPlaced -= ItemOnAnyItemPlaced;
     }
 
-    private void GridItemOnAnyGridItemMoved(object sender, BaseItem.GridItemMovedEventArgs e)
+    private void ItemOnAnyItemMoved(object sender, BaseItem.GridItemMovedEventArgs e)
     {
-        if (e.fromGridSystem == _gridSystem) ColorFree(e.fromGridPosition, e.itemData);
-        if (e.toGridSystem == _gridSystem) ColorPossibility(e.toGridPosition, e.itemData);
+        if (e.FromGridSystem == _gridSystem) ColorFree(e.FromGridPosition, e.ItemData);
+        if (e.ToGridSystem == _gridSystem) ColorPossibility(e.ToGridPosition, e.ItemData);
     }
 
-    private void GridItemOnAnyGridItemPlaced(object sender, BaseItem.GridItemMovedEventArgs e)
+    private void ItemOnAnyItemPlaced(object sender, BaseItem.GridItemMovedEventArgs e)
     {
-        if (e.fromGridSystem == _gridSystem) ColorFree(e.fromGridPosition, e.itemData);
-        if (e.toGridSystem == _gridSystem) ColorOccupied(e.toGridPosition, e.itemData);
+        if (e.FromGridSystem == _gridSystem) ColorFree(e.FromGridPosition, e.ItemData);
+        if (e.ToGridSystem == _gridSystem) ColorFree(e.ToGridPosition, e.ItemData);
     }
 
     private void Start()
@@ -104,14 +105,14 @@ public class GridSystemVisual : MonoBehaviour
                 if (_gridSystem.IsValidGridPosition(newGridPosition))
                 {
                     var grid = GridSystemVisualSingleArray[gridPosition.x + x, gridPosition.y + y];
-                    if (_gridSystem.GetGridCell(newGridPosition).Item != null)
-                    {
-                        grid.ColorOccupied();
-                    }
-                    else
-                    {
+                    // if (_gridSystem.GetGridCell(newGridPosition).Item != null)
+                    // {
+                    //     grid.ColorOccupied();
+                    // }
+                    // else
+                    // {
                         grid.ColorFree();
-                    }
+                    // }
                 }
             }
         }

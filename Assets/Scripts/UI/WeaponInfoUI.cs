@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using DefaultNamespace;
 using DefaultNamespace.UI;
 using TMPro;
 using UnityEngine;
@@ -20,6 +21,7 @@ public class WeaponInfoUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _attackRangeText;
     [SerializeField] private TextMeshProUGUI _evasionChanceText;
     [SerializeField] private TextMeshProUGUI _critChanceText;
+
 
     private void Awake()
     {
@@ -89,25 +91,25 @@ public class WeaponInfoUI : MonoBehaviour
         var baseItemData = item.ItemData;
         var equipmentItemData = item.EquipmentItemData;
         _nameText.text = baseItemData.Name;
-        var healthText = new string("HP: ");
+        var healthText = new string($"{UniversalCharacteristicsStruct.HealthName}: ");
         var needShowHealthText = false;
-        var attackText = new string("ATK: ");
+        var attackText = new string($"{UniversalCharacteristicsStruct.AttackName}: ");
         var needShowAttackText = false;
-        var magicAttackText = new string("MATK: ");
+        var magicAttackText = new string($"{UniversalCharacteristicsStruct.MagicAttackName}: ");
         var needShowMagicAttackText = false;
-        var defenseText = new string("DEF: ");
+        var defenseText = new string($"{UniversalCharacteristicsStruct.DefenseName}: ");
         var needShowDefenseText = false;
-        var magicDefenseText = new string("MDEF: ");
+        var magicDefenseText = new string($"{UniversalCharacteristicsStruct.MagicDefenseName}: ");
         var needShowMagicDefenseText = false;
-        var attackSpeedText = new string("ATKSPD: ");
+        var attackSpeedText = new string($"{UniversalCharacteristicsStruct.AttackSpeedName}: ");
         var needShowAttackSpeedText = false;
-        var speedText = new string("SPD: ");
+        var speedText = new string($"{UniversalCharacteristicsStruct.SpeedName}: ");
         var needShowSpeedText = false;
-        var attackRangeText = new string("RNG: ");
+        var attackRangeText = new string($"{UniversalCharacteristicsStruct.AttackRangeName}: ");
         var needShowAttackRangeText = false;
-        var evasionChanceText = new string("Evs. Ch: ");
+        var evasionChanceText = new string($"{UniversalCharacteristicsStruct.EvasionChanceName}: ");
         var needShowEvasionChanceText = false;
-        var critChanceText = new string("Crt. Ch: ");
+        var critChanceText = new string($"{UniversalCharacteristicsStruct.CritChanceName}: ");
         var needShowCritChanceText = false;
         var isFirst = true;
         var healthValues = new Dictionary<int, float>();
@@ -143,8 +145,8 @@ public class WeaponInfoUI : MonoBehaviour
         attackSpeedText += GetString(attackSpeedValues, item.Level, ref needShowAttackSpeedText);
         speedText += GetString(speedValues, item.Level, ref needShowSpeedText);
         attackRangeText += GetString(attackRangeValues, item.Level, ref needShowAttackRangeText);
-        evasionChanceText += GetString(evasionChanceValues, item.Level, ref needShowEvasionChanceText);
-        critChanceText += GetString(critChanceValues, item.Level, ref needShowCritChanceText);
+        evasionChanceText += $"{GetString(evasionChanceValues, item.Level, ref needShowEvasionChanceText)} %";
+        critChanceText += $"{GetString(critChanceValues, item.Level, ref needShowCritChanceText)} %";
 
         _nameText.gameObject.SetActive(true);
         _backgroundImage.SetActive(true);
@@ -265,17 +267,32 @@ public class ImaginaryItem
         };
     }
 
-    public static ImaginaryItem Create(EquipmentItem equipmentItem, int level)
+    public static ImaginaryItem Create(UniversalItem universalItem)
     {
-        if (equipmentItem is null)
+        if (universalItem is null)
         {
             return null;
         }
 
+        var itemData = universalItem.BaseItem.ItemData;
+        EquipmentItemData equipmentItemData = null;
+        ConsumableItemData consumableItemData = null;
+        var level = universalItem.Level;
+        if (universalItem.BaseItem.TryGetComponent(out EquipmentItem equipmentItem))
+        {
+            equipmentItemData = equipmentItem.EquipmentItemData;
+        }
+
+        if (universalItem.BaseItem.TryGetComponent(out ConsumableItem consumableItem))
+        {
+            consumableItemData = consumableItem.ConsumableItemData;
+        }
+
         return new ImaginaryItem
         {
-            ItemData = equipmentItem.GetComponent<BaseItem>().ItemData,
-            EquipmentItemData = equipmentItem.EquipmentItemData,
+            ItemData = itemData,
+            EquipmentItemData = equipmentItemData,
+            ConsumableItemData = consumableItemData,
             Level = level
         };
     }

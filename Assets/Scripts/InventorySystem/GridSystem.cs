@@ -68,10 +68,20 @@ public class GridSystem
             }
         }
 
-        item.SetLastGridPosition(this, gridPosition);
+        var lastGridPosition = item.LastGridPosition;
+        var lastGridSystem = item.LastGridSystem;
+        item.SetLastGridData(this, gridPosition);
         item.transform.position = GetTrueWorldPosition(gridPosition) +
                                   new Vector3(item.Width - 1, item.Height - 1, 0) * CellSize / 2;
         item.transform.parent = _itemsParent;
+        item.OnAnyItemPlacedInvoke(new BaseItem.GridItemMovedEventArgs()
+        {
+            FromGridPosition = lastGridPosition,
+            FromGridSystem = lastGridSystem,
+            ToGridPosition = item.LastGridPosition,
+            ToGridSystem = item.LastGridSystem,
+            ItemData = item.ItemData
+        });
     }
 
     public bool TryPlaceGridItem(GridPosition gridPosition, BaseItem item)
@@ -119,18 +129,52 @@ public class GridSystem
         return false;
     }
 
+    public bool TryMergeGridItem(GridPosition gridPosition, BaseItem item)
+    {
+        if (!item.TryGetComponent(out EquipmentItem equipmentItem))
+        {
+            return false;
+        }
+
+        BaseItem firstItem = null;
+        for (int x = 0; x < item.Width; x++)
+        {
+            for (int y = 0; y < item.Height; y++)
+            {
+                if (item.Grid[x][y] is false) continue;
+                var newGridPosition = new GridPosition(gridPosition.x + x, gridPosition.y + y);
+                var gridCell = GetGridCell(newGridPosition);
+
+                if (firstItem is null)
+                {
+                    firstItem = gridCell.Item;
+                }
+
+                if (gridCell.Item is null || gridCell.Item != firstItem)
+                {
+                    return false;
+                }
+            }
+        }
+
+        if (firstItem.TryGetComponent(out EquipmentItem placedEquipmentItem))
+        {
+            return placedEquipmentItem.TryMerge(equipmentItem);
+        }
+
+        return false;
+    }
+
     public bool TryUseGridItem(BaseItem item)
     {
         var gridPosition = item.GetStartGridPosition();
         if (!IsValidGridPosition(gridPosition)) return false;
         var placedItem = GetGridItem(gridPosition);
-        if (placedItem is not null)
+        if (TryMergeGridItem(gridPosition, item))
         {
-            if (TryMergeGridItem(gridPosition, item, placedItem))
-            {
-                return true;
-            }
+            return true;
         }
+
         return TryPlaceGridItem(gridPosition, item);
     }
 
@@ -226,5 +270,6 @@ public class GridSystem
     public void SetActive(bool value)
     {
         IsActive = value;
+        _gridSystemVisual.gameObject.SetActive(value);
     }
 }

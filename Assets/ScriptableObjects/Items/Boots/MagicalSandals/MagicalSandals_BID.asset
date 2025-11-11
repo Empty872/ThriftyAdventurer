@@ -20,20 +20,4 @@ MonoBehaviour:
     - _column: 0101
     - _column: 0101
   _dragSide: 0
-  _image: {fileID: 1563905169154104396, guid: 2eaf63e0dad480e40a6a9dcaccbe283a, type: 3}
-  _equipmentType: 2
-  _weaponType: 4
-  _levelCharacteristics:
-    _serializedList:
-    - Key: 1
-      Value: {fileID: 11400000, guid: 88a9109aad784e144b4e2129685279e1, type: 2}
-    - Key: 2
-      Value: {fileID: 11400000, guid: 549ac29cf28253a4393f0b4df5d0a166, type: 2}
-    - Key: 3
-      Value: {fileID: 11400000, guid: 086ffcab3752f7c459a08a74cf724181, type: 2}
-    - Key: 4
-      Value: {fileID: 11400000, guid: 85364603defc04542abf13d14fecd4fb, type: 2}
-    - Key: 5
-      Value: {fileID: 11400000, guid: 3c6c0da0f12b7f54aa73b1ac426d977e, type: 2}
-    - Key: 6
-      Value: {fileID: 11400000, guid: a5e10d5925a42b24cb5c4bf00a3560c6, type: 2}
+  _image: {fileID: -1185617217, guid: 858f049d492a35e438f819d8049ce47a, type: 3}

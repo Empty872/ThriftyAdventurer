@@ -1,5 +1,5 @@
 using AYellowpaper.SerializedCollections;
-using DefaultNamespace.DataContainers;
+using DefaultNamespace;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "LootData", menuName = "ScriptableObjects/LootData")]
