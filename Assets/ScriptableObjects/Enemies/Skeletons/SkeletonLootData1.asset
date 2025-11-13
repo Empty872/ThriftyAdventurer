@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20398fb030da4403910fde762385b093, type: 3}
+  m_Name: SkeletonLootData1
+  m_EditorClassIdentifier: 
+  _lootCountChances:
+    _serializedList:
+    - Key: 0
+      Value: 80
+    - Key: 1
+      Value: 10
+    - Key: 2
+      Value: 7
+    - Key: 3
+      Value: 3
+  _itemsChances:
+    _serializedList:
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 56d4d6f4b45e4e29b471386525a52421, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 16a2ec03fbf8478abf98f88f48409004, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 3e912edf2dab4440bb268b918c8967ac, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: e751bd2d0a864f738e75343e4531cb93, type: 2}
+        _level: 1
+      Value: 1
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: 53b8797693fe4206bd5ffa25adef8d3b, type: 2}
+        _level: 1
+      Value: 1
+  _canLootSame: 0
+  _moneyMin: 2
+  _moneyMax: 5

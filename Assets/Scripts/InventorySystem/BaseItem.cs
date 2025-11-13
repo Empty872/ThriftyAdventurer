@@ -10,6 +10,7 @@ public class BaseItem : MonoBehaviour
     [SerializeField] private Transform _gridSystemVisualSinglePrefab;
     [SerializeField] private BaseItemData _itemData;
     [SerializeField] private Image _image;
+    private RectTransform _rectTransform;
     private List<Image> _cellsImages = new();
     public GridSystem LastGridSystem { get; private set; }
     public GridPosition LastGridPosition { get; private set; }
@@ -36,6 +37,7 @@ public class BaseItem : MonoBehaviour
 
     private void Awake()
     {
+        _rectTransform = GetComponent<RectTransform>();
         Initialise(_itemData);
     }
 
@@ -120,6 +122,7 @@ public class BaseItem : MonoBehaviour
         Visualize();
 
         _image.sprite = _itemData.Image;
-        _image.rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
+        _rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
+        // _image.rectTransform.sizeDelta = new Vector2(Width, Height) * CellSize;
     }
 }

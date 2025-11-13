@@ -25,13 +25,12 @@ public class Chest : MonoBehaviour
             _items.Add(item);
         }
 
-        foreach (var potionChance in chestData.PotionsChance)
+        var potionCount = chestData.PotionCountChance.GetRandomElement();
+        var potions = chestData.PotionsChance.GetRandomElements(potionCount, true);
+
+        foreach (var potion in potions)
         {
-            if (UnityEngine.Random.Range(0, 1) < potionChance.Key)
-            {
-                var item = ItemFactory.Instance.Create(potionChance.Value);
-                _items.Add(item);
-            }
+            _items.Add(ItemFactory.Instance.Create(potion));
         }
 
         _money = UnityEngine.Random.Range(chestData.MoneyMin, chestData.MoneyMax);

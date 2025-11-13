@@ -7,6 +7,7 @@ public class Healthable : MonoBehaviour
     public Unit Unit { get; private set; }
     public event Action OnDied;
     public static event Action<Unit> OnAnyDied;
+    private const float DEF_MODIFIER = 1f / 20;
 
     private void Awake()
     {
@@ -22,7 +23,7 @@ public class Healthable : MonoBehaviour
         }
 
         var defense = isMagic ? Unit.Characteristics.MagicDefense : Unit.Characteristics.Defense;
-        var finalDamage = damage / (1 + defense / 30);
+        var finalDamage = damage / (1 + defense * DEF_MODIFIER);
         Unit.Characteristics.Health -= finalDamage;
         if (Unit.Characteristics.Health <= 0)
         {

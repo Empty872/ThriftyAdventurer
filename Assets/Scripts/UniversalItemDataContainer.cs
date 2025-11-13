@@ -26,19 +26,23 @@ namespace DefaultNamespace
         // [SerializeField] private int _shopCost;
     }
 
+    [Serializable]
     public class UniversalItem
     {
-        public BaseItem BaseItem { get; private set; }
-        public int Level { get; private set; }
-        public int Cost { get; private set; }
+        [SerializeField] private BaseItem _baseItem;
+        [SerializeField] private int _level;
+        [SerializeField] private int _cost;
+        public BaseItem BaseItem => _baseItem;
+        public int Level => _level;
+        public int Cost => _cost;
 
         public static UniversalItem Create(BaseItem baseItem, int level, int cost)
         {
             return new UniversalItem
             {
-                BaseItem = baseItem,
-                Level = level,
-                Cost = cost,
+                _baseItem = baseItem,
+                _level = level,
+                _cost = cost,
             };
         }
     }

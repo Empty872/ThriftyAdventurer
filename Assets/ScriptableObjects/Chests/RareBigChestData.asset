@@ -24,7 +24,21 @@ MonoBehaviour:
       Value: 17
     - Key: 5
       Value: 3
+  _potionCountChance:
+    _serializedList:
+    - Key: 0
+      Value: 3
+    - Key: 1
+      Value: 6
+    - Key: 2
+      Value: 4
+    - Key: 3
+      Value: 3
   _potionsChance:
     _serializedList:
-    - Key: 1
-      Value: {fileID: 7751021588418934586, guid: f439c2be502ba454ca1c47489b7f3d6d, type: 3}
+    - Key: {fileID: 7751021588418934586, guid: f439c2be502ba454ca1c47489b7f3d6d, type: 3}
+      Value: 5
+    - Key: {fileID: 7751021588418934586, guid: 18b5096975d8405890b8d37a7796705d, type: 3}
+      Value: 3
+    - Key: {fileID: 7751021588418934586, guid: 18bece9683d94a59b3c6db9355194df8, type: 3}
+      Value: 2

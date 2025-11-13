@@ -111,6 +111,16 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 092b911ba4f8fb843a7fc6ab82c592a7, type: 2}
     - Key: 4
       Value: {fileID: 11400000, guid: babff05db24f80e4c8964dfb6a1b593a, type: 2}
+  _possiblePotions:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 11400000, guid: d679999c73f580344819d02c9f6dffea, type: 2}
+    - Key: 2
+      Value: {fileID: 11400000, guid: 3ebb0ca63a6f017439fc733c846911c6, type: 2}
+    - Key: 3
+      Value: {fileID: 11400000, guid: 71ecd25477777af4eb5dfe6b06ead2ef, type: 2}
+    - Key: 4
+      Value: {fileID: 11400000, guid: 6a70f1b817a08bc418ebda41b7dbb992, type: 2}
   _potions: {fileID: 11400000, guid: 3d579cdc79f38514793a60db7800d056, type: 2}
 --- !u!4 &2904521770548971973 stripped
 Transform:

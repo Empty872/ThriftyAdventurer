@@ -15,6 +15,7 @@ public class GameController : MonoSingleton<GameController>
     public BiomeType BiomeType => CurrentStagesSet.BiomeType;
     public Stage CurrentStage { get; private set; }
     public StagesSet CurrentStagesSet { get; private set; }
+    public bool IsCompletedStage { get; private set; }
     public event Action OnStageChanged;
     public event Action OnStageStarted;
     public event Action OnStageCompleted;
@@ -57,6 +58,7 @@ public class GameController : MonoSingleton<GameController>
         CurrentStage = StageFactory.Instance.Create(CurrentStagesSet.GetStageType(),
             _group.GroupPoint.transform.position + _stageOffset, BiomeType);
         CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
+        IsCompletedStage = false;
         OnStageChanged?.Invoke();
     }
 
@@ -77,6 +79,7 @@ public class GameController : MonoSingleton<GameController>
         CurrentStage = StageFactory.Instance.Create(CurrentStagesSet.GetStageType(),
             CurrentStage.transform.position + _stageOffset, BiomeType);
         CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
+        IsCompletedStage = false;
         OnStageChanged?.Invoke();
     }
 
@@ -89,6 +92,7 @@ public class GameController : MonoSingleton<GameController>
 
     private void CurrentStageOnStageCompleted()
     {
+        IsCompletedStage = true;
         OnStageCompleted?.Invoke();
     }
 }

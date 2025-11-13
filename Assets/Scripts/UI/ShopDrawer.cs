@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+
 namespace DefaultNamespace.UI
 {
     public class ShopDrawer : MonoSingleton<ShopDrawer>
@@ -82,6 +84,9 @@ namespace DefaultNamespace.UI
         {
             _message.text = message;
             _message.gameObject.SetActive(true);
+            _message.DOKill();
+            _message.alpha = 1;
+            _message.DOFade(0, 5);
         }
     }
 }

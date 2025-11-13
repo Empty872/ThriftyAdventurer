@@ -10,7 +10,8 @@ using UnityEngine;
 public class ShopStage : Stage
 {
     [SerializeField] private SerializedDictionary<int, UniversalItemChanceContainerChanceContainer> _possibleItems;
-    [SerializeField] private UniversalItemChanceContainer _potions;
+    [SerializeField] private SerializedDictionary<int, UniversalItemChanceContainer> _possiblePotions;
+    // [SerializeField] private UniversalItemChanceContainer _potions;
     // private Dictionary<int, BaseItemData> _goods;
 
     public override void StartStage()
@@ -40,7 +41,7 @@ public class ShopStage : Stage
             goods.Add(new Product(universalItem));
         }
 
-        var potion = _potions.GetRandomUniversalItem();
+        var potion = _possiblePotions[shopLevel].GetRandomUniversalItem();
         goods.Add(new Product(potion));
 
         ShopDrawer.Instance.Init(goods);
@@ -81,7 +82,7 @@ public class Product
             return SuccessMessage.NotEnoughMoneyCreate();
         }
 
-        LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(ItemFactory.Instance.Create(universalItem.BaseItem));
+        LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(ItemFactory.Instance.Create(universalItem));
         MoneySystem.Instance.Money -= universalItem.Cost;
         return SuccessMessage.SuccessCreate();
     }

@@ -6,6 +6,7 @@ using UnityEngine;
 public class Enemy : Unit
 {
     [SerializeField] private EnemyData _enemyData;
+    [SerializeField] private UnitAnimator _unitAnimator;
     public event Action<Enemy> OnDied;
     public static event Action<Enemy> OnAnyEnemyDied;
 
@@ -17,6 +18,7 @@ public class Enemy : Unit
     private void Start()
     {
         Attackable.SetWeaponType(_enemyData.WeaponType);
+        _unitAnimator.ShowDefaultWeapon(_enemyData.WeaponType);
     }
 
     private void Healthable_OnDied()
@@ -55,7 +57,8 @@ public class Enemy : Unit
             _enemyData.LootData.ItemsChances.GetRandomElements(lootCount, !_enemyData.LootData.CanLootSame);
         foreach (var item in itemsForSpawn)
         {
-            LevelGrid.Instance.LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(item));
+            LevelGrid.Instance.LocationInventoryGridSystem.PlaceItem(
+                ItemFactory.Instance.Create(item.GetUniversalItem()));
         }
     }
 }

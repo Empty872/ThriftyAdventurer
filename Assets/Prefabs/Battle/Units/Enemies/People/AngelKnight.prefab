@@ -136,6 +136,10 @@ PrefabInstance:
       propertyPath: _enemyData
       value: 
       objectReference: {fileID: 11400000, guid: 35cb307613a87ab49ac95aea38b904fc, type: 2}
+    - target: {fileID: 8825922012224151485, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
+      propertyPath: _unitAnimator
+      value: 
+      objectReference: {fileID: 140283051779638714}
     - target: {fileID: 9006900834888001709, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
       propertyPath: m_IsActive
       value: 1

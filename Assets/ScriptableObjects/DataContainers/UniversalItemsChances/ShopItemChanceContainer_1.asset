@@ -29,10 +29,6 @@ MonoBehaviour:
         _level: 1
       Value: 1
     - Key:
-        _universalItemDataContainer: {fileID: 11400000, guid: bf1d561d866133e41bbc4c93ac9aab20, type: 2}
-        _level: 1
-      Value: 1
-    - Key:
         _universalItemDataContainer: {fileID: 11400000, guid: 6ba41d4486c448afb69b57790b06f4fe, type: 2}
         _level: 1
       Value: 1

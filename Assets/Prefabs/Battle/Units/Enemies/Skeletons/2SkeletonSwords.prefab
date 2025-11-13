@@ -130,10 +130,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3790083617725716375, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1ed6622b30f2fec48b181b69f589689d, type: 2}
+    - target: {fileID: 4212371922336486242, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1ed6622b30f2fec48b181b69f589689d, type: 2}
     - target: {fileID: 6236412518049667688, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6828649352474062548, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1ed6622b30f2fec48b181b69f589689d, type: 2}
     - target: {fileID: 7416513746816809989, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
       propertyPath: _unitAnimator
       value: 
@@ -142,6 +154,10 @@ PrefabInstance:
       propertyPath: _enemyData
       value: 
       objectReference: {fileID: 11400000, guid: bbbb458e5edcb384c87b17d8421170a9, type: 2}
+    - target: {fileID: 8825922012224151485, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
+      propertyPath: _unitAnimator
+      value: 
+      objectReference: {fileID: 9202349404778792764}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

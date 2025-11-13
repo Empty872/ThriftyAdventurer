@@ -28,8 +28,59 @@ public static class Random
 
         throw new Exception("Something wrong in random logic");
     }
+    public static T GetRandomElement<T>(this Dictionary<T, float> dictionary)
+    {
+        var sum = dictionary.Values.Sum();
+        var randomNumber = UnityEngine.Random.Range(0, sum);
+        foreach (var pair in dictionary)
+        {
+            if (pair.Value > randomNumber) return pair.Key;
+            randomNumber -= pair.Value;
+        }
+
+        throw new Exception("Something wrong in random logic");
+    }
 
     public static List<T> GetRandomElements<T>(this Dictionary<T, int> dictionary, int count,
+        bool canReturnSame = false, bool canReturnMore = true)
+    {
+        if (!canReturnMore && count > dictionary.Count)
+        {
+            throw new Exception($"count must be less or equal dictionary.Count");
+        }
+
+        var result = new List<T>();
+        var sum = dictionary.Values.Sum();
+        var randomNumber = UnityEngine.Random.Range(0, sum);
+        while (result.Count < count && result.Count < dictionary.Count)
+        {
+            foreach (var pair in dictionary)
+            {
+                if (result.Contains(pair.Key))
+                {
+                    continue;
+                }
+
+                if (pair.Value > randomNumber)
+                {
+                    result.Add(pair.Key);
+                    if (!canReturnSame)
+
+                    {
+                        sum -= randomNumber;
+                        randomNumber = UnityEngine.Random.Range(0, sum);
+                    }
+
+                    break;
+                }
+
+                randomNumber -= pair.Value;
+            }
+        }
+
+        return result;
+    }
+    public static List<T> GetRandomElements<T>(this Dictionary<T, float> dictionary, int count,
         bool canReturnSame = false, bool canReturnMore = true)
     {
         if (!canReturnMore && count > dictionary.Count)

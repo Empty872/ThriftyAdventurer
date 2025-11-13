@@ -29,4 +29,4 @@ MonoBehaviour:
     _attackRange: 1.5
     _evasionChance: 0
     _critChance: 0
-  _lootData: {fileID: 11400000, guid: 66cfa3df86ce7aa41a1d3c97fb238c8a, type: 2}
+  _lootData: {fileID: 11400000, guid: 03bc4585e13ebf04f81bc42dccf7a5a1, type: 2}

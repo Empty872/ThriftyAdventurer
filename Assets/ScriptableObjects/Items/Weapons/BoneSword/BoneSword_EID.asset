@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da2f74ae425f4eb5b7bdefaa24b0aab3, type: 3}
+  m_Name: BoneSword_EID
+  m_EditorClassIdentifier: 
+  _equipmentType: 3
+  _extraSlots: 
+  _weaponType: 0
+  _levelCharacteristics:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 11400000, guid: c311e949a93f430b8922d9fe9b5d4d3a, type: 2}
+    - Key: 2
+      Value: {fileID: 11400000, guid: 660cdcea91e24a6c90dc03c9f456b3be, type: 2}
+    - Key: 3
+      Value: {fileID: 11400000, guid: 1610778ef65840ccb5ebd3ad3442f141, type: 2}
+    - Key: 4
+      Value: {fileID: 11400000, guid: 0c81c2a13629406286ad9798d3b1fc90, type: 2}
+    - Key: 5
+      Value: {fileID: 11400000, guid: 69b17688e21548a999cab5439dcba750, type: 2}
+    - Key: 6
+      Value: {fileID: 11400000, guid: 0b8f9af29dd84f7d8cb67b2f25c87d32, type: 2}

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da2f74ae425f4eb5b7bdefaa24b0aab3, type: 3}
+  m_Name: AngelSword_EID
+  m_EditorClassIdentifier: 
+  _equipmentType: 3
+  _extraSlots: 
+  _weaponType: 0
+  _levelCharacteristics:
+    _serializedList:
+    - Key: 4
+      Value: {fileID: 11400000, guid: 42e38d441c1c4402a853df1d3dde59e3, type: 2}
+    - Key: 5
+      Value: {fileID: 11400000, guid: 84af131f355a4acbb4272ae23abbb248, type: 2}
+    - Key: 6
+      Value: {fileID: 11400000, guid: 3e3c44131c7d41f79407a3317a0539bd, type: 2}

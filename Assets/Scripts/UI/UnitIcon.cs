@@ -10,6 +10,7 @@ namespace DefaultNamespace.UI
         [SerializeField] private GroupSlotDrawer _groupSlotDrawer;
         [SerializeField] private Image _selectedIndicator;
         [SerializeField] private Image _image;
+        [SerializeField] private Image _healthBar;
         private Vector3 _startPosition;
         public GroupSlotDrawer GroupSlotDrawer => _groupSlotDrawer;
 
@@ -30,17 +31,30 @@ namespace DefaultNamespace.UI
 
         public void Visualize(PlayerUnit unit)
         {
+            if (Unit is not null)
+            {
+                Unit.Characteristics.OnHealthChanged -= OnHealthChanged;
+            }
+
             Unit = unit;
             _image.enabled = unit is not null;
+            _healthBar.enabled = unit is not null;
             if (unit is not null)
             {
                 _image.sprite = unit.Icon;
+                _healthBar.fillAmount = unit.Characteristics.Health / unit.Characteristics.MaxHealth;
+                unit.Characteristics.OnHealthChanged += OnHealthChanged;
             }
+        }
+
+        private void OnHealthChanged(float health, float maxHealth)
+        {
+            _healthBar.fillAmount = health / maxHealth;
         }
 
         public void OnBeginDrag(PointerEventData eventData)
         {
-            if (!_image.enabled)
+            if (!_image.enabled || GameController.Instance.IsCompletedStage)
             {
                 return;
             }
@@ -53,7 +67,7 @@ namespace DefaultNamespace.UI
 
         public void OnDrag(PointerEventData eventData)
         {
-            if (!_image.enabled)
+            if (!_image.enabled  || GameController.Instance.IsCompletedStage)
             {
                 return;
             }

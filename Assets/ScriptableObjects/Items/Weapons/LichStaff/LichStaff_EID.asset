@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da2f74ae425f4eb5b7bdefaa24b0aab3, type: 3}
+  m_Name: LichStaff_EID
+  m_EditorClassIdentifier: 
+  _equipmentType: 3
+  _extraSlots: 04000000
+  _weaponType: 2
+  _levelCharacteristics:
+    _serializedList:
+    - Key: 4
+      Value: {fileID: 11400000, guid: 560ec7b9d06e4321a461f45a3f11877a, type: 2}
+    - Key: 5
+      Value: {fileID: 11400000, guid: 84593da90bb045919cf45ad511017682, type: 2}
+    - Key: 6
+      Value: {fileID: 11400000, guid: fcf03d2ec5ed4d1e9e53844702937f25, type: 2}

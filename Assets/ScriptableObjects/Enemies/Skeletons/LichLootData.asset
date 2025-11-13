@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20398fb030da4403910fde762385b093, type: 3}
+  m_Name: LichLootData
+  m_EditorClassIdentifier: 
+  _lootCountChances:
+    _serializedList:
+    - Key: 0
+      Value: 7
+    - Key: 1
+      Value: 3
+  _itemsChances:
+    _serializedList:
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: c7899070f9a2443cbdfc72338f18195f, type: 2}
+        _level: 4
+      Value: 80
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: c7899070f9a2443cbdfc72338f18195f, type: 2}
+        _level: 5
+      Value: 15
+    - Key:
+        _universalItemDataContainer: {fileID: 11400000, guid: c7899070f9a2443cbdfc72338f18195f, type: 2}
+        _level: 6
+      Value: 5
+  _canLootSame: 0
+  _moneyMin: 2
+  _moneyMax: 5

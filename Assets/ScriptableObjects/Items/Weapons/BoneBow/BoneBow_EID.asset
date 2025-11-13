@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da2f74ae425f4eb5b7bdefaa24b0aab3, type: 3}
+  m_Name: BoneBow_EID
+  m_EditorClassIdentifier: 
+  _equipmentType: 3
+  _extraSlots: 04000000
+  _weaponType: 1
+  _levelCharacteristics:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 11400000, guid: feb5cbc65e03402c9398f516e06e1583, type: 2}
+    - Key: 2
+      Value: {fileID: 11400000, guid: 472aee3ae4fa44bdbc025f0ea66fc83e, type: 2}
+    - Key: 3
+      Value: {fileID: 11400000, guid: 1ef49a6562d645d988c7ef4aa50dd3a3, type: 2}
+    - Key: 4
+      Value: {fileID: 11400000, guid: 52ede9df830b4fb48156da9fb6c8dfbf, type: 2}
+    - Key: 5
+      Value: {fileID: 11400000, guid: 4ecaccd53c7d475bbda3982728d40d7a, type: 2}
+    - Key: 6
+      Value: {fileID: 11400000, guid: 4abf930f2ed24d82acdd540ad9046a69, type: 2}

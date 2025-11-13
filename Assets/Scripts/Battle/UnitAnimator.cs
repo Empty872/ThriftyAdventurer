@@ -303,6 +303,40 @@ public class UnitAnimator : MonoBehaviour
         _shieldsCollector.ShowWeapon(weapon);
     }
 
+    public void ShowDefaultWeapon(WeaponType weaponType)
+    {
+        switch (weaponType)
+        {
+            case WeaponType.OneArmMelee:
+                _oneArmMeleeCollector?.ShowDefaultWeapon();
+                break;
+            case WeaponType.Bow:
+                _bowsCollector?.ShowDefaultWeapon();
+                break;
+            case WeaponType.Staff:
+                _magicStaffsCollector?.ShowDefaultWeapon();
+                break;
+            case WeaponType.Fist:
+                break;
+            case WeaponType.Throwing:
+                break;
+            case WeaponType.Stomping:
+                break;
+            case WeaponType.Null:
+                break;
+            case WeaponType.Unique:
+                break;
+            case WeaponType.Shield:
+                _shieldsCollector?.ShowDefaultWeapon();
+                break;
+            case WeaponType.TwoArmsMelee:
+                _oneArmMeleeCollector?.ShowDefaultWeapon();
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(weaponType), weaponType, null);
+        }
+    }
+
     public void OnBowAnimationEndedInvoke()
     {
         OnBowAnimationEnded?.Invoke();

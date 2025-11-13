@@ -20,7 +20,7 @@ public class BossStage : BattleStage
         while (totalCost > 0 && bossesCosts.Min() <= totalCost)
         {
             var cost = bossesCosts.Where(cost => cost <= totalCost).ToList().GetRandomElement();
-            var enemy = EnemyFactory.Instance.Create(GetRandomPositionForEnemy(), _biomeType, cost);
+            var enemy = EnemyFactory.Instance.CreateBoss(GetRandomPositionForEnemy(), _biomeType, cost);
             _enemies.Add(enemy);
             enemy.OnDied += Enemy_OnDied;
             totalCost -= cost;

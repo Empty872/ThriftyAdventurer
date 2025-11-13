@@ -13,6 +13,7 @@ public class ItemFactory : MonoSingleton<ItemFactory>
     {
         var itemInstance = Instantiate(item, GetItemsTransformParent(locationInventory));
         itemInstance.gameObject.SetActive(false);
+        itemInstance.Visualise(DataHolder.Instance.GetGridItemColor(0));
         return itemInstance;
     }
 
@@ -26,14 +27,12 @@ public class ItemFactory : MonoSingleton<ItemFactory>
 
     public BaseItem Create(UniversalItem item, bool locationInventory = false)
     {
-        var itemInstance = Instantiate(item.BaseItem, GetItemsTransformParent(locationInventory));
-        if (item.BaseItem.TryGetComponent(out EquipmentItem equipmentItem))
+        var itemInstance = Create(item.BaseItem, locationInventory);
+        if (itemInstance.TryGetComponent(out EquipmentItem equipmentItem))
         {
             equipmentItem.ChangeLevel(item.Level);
         }
-
-        itemInstance.gameObject.SetActive(false);
-        return item.BaseItem;
+        return itemInstance;
     }
 
     public Transform GetItemsTransformParent(bool locationInventory)

@@ -150,7 +150,7 @@ namespace DefaultNamespace
         public void Interact(Vector2 mousePosition)
         {
             var possibleSpecialGridCell = LevelGrid.Instance.GetSpecialGridCell(mousePosition);
-            if (possibleSpecialGridCell is not null)
+            if (possibleSpecialGridCell is not null && GameController.Instance.IsCompletedStage)
             {
                 SelectedItem = possibleSpecialGridCell.TryInteract(SelectedItem);
                 return;

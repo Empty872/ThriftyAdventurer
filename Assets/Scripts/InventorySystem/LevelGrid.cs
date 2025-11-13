@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using DefaultNamespace;
 using DefaultNamespace.UI;
 using UnityEngine;
 
@@ -8,8 +9,8 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     public GridSystem InventoryGridSystem { get; private set; }
     public GridSystem LocationInventoryGridSystem { get; private set; }
     public Hideable LocationInventoryHideable { get; private set; }
-    [SerializeField] private List<EquipmentItem> _startItems;
     [SerializeField] private List<BaseItem> _startBaseItems;
+    [SerializeField] private List<UniversalItem> _startItems;
     [SerializeField] private GridSystemVisual _inventoryGridSystemVisual;
     [SerializeField] private GridSystemVisual _temporaryGridSystemVisual;
     [SerializeField] private Transform _inventoryItemsParent;
@@ -64,13 +65,26 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     private IEnumerator StartSecondFrame()
     {
         yield return null;
+        foreach (var item in _startBaseItems)
+        {
+            if (item.TryGetComponent(out EquipmentItem equipmentItem))
+            {
+                InventoryGridSystem.PlaceItem(
+                    ItemFactory.Instance.Create(equipmentItem).GetComponent<BaseItem>());
+            }
+            else
+            {
+                InventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(item));
+            }
+        }
+
         foreach (var item in _startItems)
         {
-            InventoryGridSystem.TrySpawnItem(item.GetComponent<BaseItem>());
+            InventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(item));
         }
 
         InventoryGridSystem.PlaceItem(
-            ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem().GetComponent<BaseItem>()));
+            ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem()).GetComponent<BaseItem>());
         InventoryGridSystem.PlaceItem(
             ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(2), 2).GetComponent<BaseItem>());
         InventoryGridSystem.PlaceItem(

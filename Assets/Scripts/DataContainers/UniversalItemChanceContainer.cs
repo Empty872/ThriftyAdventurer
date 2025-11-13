@@ -46,4 +46,5 @@ public class UniversalItemChance
     [SerializeField] private int _level;
     public UniversalItemDataContainer UniversalItemDataContainer => _universalItemDataContainer;
     public int Level => _level;
+    public UniversalItem GetUniversalItem() => _universalItemDataContainer.GetUniversalItem(Level);
 }
