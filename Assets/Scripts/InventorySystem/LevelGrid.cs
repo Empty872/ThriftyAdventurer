@@ -83,14 +83,14 @@ public class LevelGrid : MonoSingleton<LevelGrid>
             InventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(item));
         }
 
-        InventoryGridSystem.PlaceItem(
-            ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem()).GetComponent<BaseItem>());
-        InventoryGridSystem.PlaceItem(
-            ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(2), 2).GetComponent<BaseItem>());
-        InventoryGridSystem.PlaceItem(
-            ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(3), 3).GetComponent<BaseItem>());
-        InventoryGridSystem.PlaceItem(
-            ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(4), 4).GetComponent<BaseItem>());
+        // InventoryGridSystem.PlaceItem(
+        //     ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem()).GetComponent<BaseItem>());
+        // InventoryGridSystem.PlaceItem(
+        //     ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(2), 2).GetComponent<BaseItem>());
+        // InventoryGridSystem.PlaceItem(
+        //     ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(3), 3).GetComponent<BaseItem>());
+        // InventoryGridSystem.PlaceItem(
+        //     ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(4), 4).GetComponent<BaseItem>());
     }
 
     private void OnEnable()

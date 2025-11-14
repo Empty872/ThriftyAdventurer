@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _name: "\u0411\u043E\u043B\u044C\u0448\u043E\u0439 \u043C\u0435\u0447"
   boolMatrix:
-    _width: 1
+    _width: 2
     _height: 3
     _matrix:
     - _column: 010101
-  _dragSide: 0
-  _image: {fileID: -3548928026839867271, guid: 896be884da5dcc449acadcfdc9075f0b, type: 3}
+    - _column: 000001
+  _dragSide: 1
+  _image: {fileID: -1314959457, guid: e2ce7467a31277d4faa9343b2f6a5877, type: 3}
