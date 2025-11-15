@@ -54,7 +54,7 @@ namespace DefaultNamespace.UI
 
         public void OnBeginDrag(PointerEventData eventData)
         {
-            if (!_image.enabled || GameController.Instance.IsCompletedStage)
+            if (!_image.enabled || !GameController.Instance.IsCompletedStage)
             {
                 return;
             }
@@ -67,7 +67,7 @@ namespace DefaultNamespace.UI
 
         public void OnDrag(PointerEventData eventData)
         {
-            if (!_image.enabled  || GameController.Instance.IsCompletedStage)
+            if (!_image.enabled || !GameController.Instance.IsCompletedStage)
             {
                 return;
             }
@@ -77,7 +77,7 @@ namespace DefaultNamespace.UI
 
         public void OnEndDrag(PointerEventData eventData)
         {
-            if (!_image.enabled)
+            if (!_image.enabled || !GameController.Instance.IsCompletedStage)
             {
                 return;
             }

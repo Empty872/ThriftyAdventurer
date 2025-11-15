@@ -18,7 +18,8 @@ public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
         {
             if (!_defaultProjectilePrefabs.TryGetValue(type, out var prefab))
             {
-                throw new KeyNotFoundException($"Add prefab for {type} in {nameof(_defaultProjectilePrefabs)} dictionary");
+                throw new KeyNotFoundException(
+                    $"Add prefab for {type} in {nameof(_defaultProjectilePrefabs)} dictionary");
             }
 
             _defaultProjectileObjectPools.Add(type, new ObjectPool<Projectile>(() => (Projectile)CreateObject(prefab),
@@ -27,12 +28,14 @@ public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
 
         return _defaultProjectileObjectPools[type].Get();
     }
+
     public Projectile GetProjectile(BaseItemData itemData, ProjectileType defaultProjectileType)
     {
         if (itemData is null)
         {
             return GetDefaultProjectile(defaultProjectileType);
         }
+
         if (!_projectileObjectPools.ContainsKey(itemData))
         {
             if (!_projectilePrefabs.TryGetValue(itemData, out var prefab))
@@ -49,6 +52,12 @@ public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
 
     public void ReleaseProjectileDelayedInvoke(Projectile projectile, float time)
     {
+        if (projectile.readyToBeReleased)
+        {
+            return;
+        }
+
+        projectile.readyToBeReleased = true;
         StartCoroutine(ReleaseProjectileDelayed(projectile, time));
     }
 
@@ -70,6 +79,8 @@ public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
         {
             _defaultProjectileObjectPools[projectile.ProjectileType].Release(projectile);
         }
+
+        projectile.readyToBeReleased = false;
     }
 
     protected override void Awake()
@@ -98,11 +109,11 @@ public class GeneralObjectPool : MonoSingleton<GeneralObjectPool>
     private void OnDestroyObject(MonoBehaviour projectile)
     {
     }
+
     private Projectile CreateProjectile(BaseItemData itemData, Projectile prefab)
     {
         var obj = Instantiate(prefab, transform);
         obj.SetItemData(itemData);
         return obj;
     }
-    
 }

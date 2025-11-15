@@ -15,6 +15,7 @@ namespace DefaultNamespace.UI
         [SerializeField] private TextMeshProUGUI _message;
         [SerializeField] private Button _openButton;
         [SerializeField] private Button _closeButton;
+        [SerializeField] private Button _rewardButton;
         [SerializeField] private List<ShopSlotDrawer> _shopSlotDrawers;
         public UnityEvent OnShowed;
         public UnityEvent OnHided;
@@ -54,6 +55,7 @@ namespace DefaultNamespace.UI
         {
             Show();
             _openButton.gameObject.SetActive(true);
+            _rewardButton.gameObject.SetActive(true);
             GameController.Instance.OnStageChanged += GameManager_OnStageChanged;
         }
 

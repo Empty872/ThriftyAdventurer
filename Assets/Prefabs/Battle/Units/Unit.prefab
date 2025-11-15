@@ -372,17 +372,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4423431239699137604}
     - target: {fileID: 498291007363374918, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
-      propertyPath: _staff
-      value: 
-      objectReference: {fileID: 3895782115182586062}
-    - target: {fileID: 498291007363374918, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
       propertyPath: _attackable
       value: 
       objectReference: {fileID: 6752730248020692436}
-    - target: {fileID: 498291007363374918, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
-      propertyPath: _staffPoint
-      value: 
-      objectReference: {fileID: 5110706275152656653}
     - target: {fileID: 498291007363374918, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
       propertyPath: _bowsCollector
       value: 
@@ -458,6 +450,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2675085451331418076, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
+    - {fileID: 2683415753569230117, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1075147809134831177, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
       insertIndex: -1
@@ -480,19 +473,9 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1075147809134831177, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
   m_PrefabInstance: {fileID: 1382026022843151851}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &3895782115182586062 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2683415753569230117, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
-  m_PrefabInstance: {fileID: 1382026022843151851}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &4423431239699137604 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3336848597635002799, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
-  m_PrefabInstance: {fileID: 1382026022843151851}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &5110706275152656653 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6179238992332721382, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
   m_PrefabInstance: {fileID: 1382026022843151851}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &7394307091382939907 stripped
@@ -583,6 +566,10 @@ PrefabInstance:
       propertyPath: _defaultWeapon
       value: 
       objectReference: {fileID: 5764535974570916765}
+    - target: {fileID: 4016806722947036622, guid: f419de9d7be03964fb7c02483f805a74, type: 3}
+      propertyPath: _defaultWeapon
+      value: 
+      objectReference: {fileID: 257323897028159550}
     - target: {fileID: 7736507894459081555, guid: f419de9d7be03964fb7c02483f805a74, type: 3}
       propertyPath: m_Name
       value: RIghtArmWeaponCollectors
@@ -632,6 +619,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f419de9d7be03964fb7c02483f805a74, type: 3}
+--- !u!114 &257323897028159550 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2738686957112768160, guid: f419de9d7be03964fb7c02483f805a74, type: 3}
+  m_PrefabInstance: {fileID: 2707780473138355870}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9adf612eae3b4264969f76955cc0e007, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1309816938356943696 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4016806722947036622, guid: f419de9d7be03964fb7c02483f805a74, type: 3}
@@ -726,6 +724,10 @@ PrefabInstance:
     - target: {fileID: 8049665163894616186, guid: 96837a30cad694f4a8a8ae7d319af4df, type: 3}
       propertyPath: m_Name
       value: PT_Lowpoly_Armors_Female_Moduar_Free
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049665163894616186, guid: 96837a30cad694f4a8a8ae7d319af4df, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -968,6 +970,10 @@ PrefabInstance:
       propertyPath: _defaultWeapon
       value: 
       objectReference: {fileID: 6228085644733918752}
+    - target: {fileID: 7280395677448883817, guid: f419de9d7be03964fb7c02483f805a74, type: 3}
+      propertyPath: _spellPoint
+      value: 
+      objectReference: {fileID: 7629315599898312233}
     - target: {fileID: 7736507894459081555, guid: f419de9d7be03964fb7c02483f805a74, type: 3}
       propertyPath: m_Name
       value: RIghtArmWeaponCollectors
@@ -1058,6 +1064,11 @@ Transform:
 --- !u!1 &6228085644733918752 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7668584612471563523, guid: f419de9d7be03964fb7c02483f805a74, type: 3}
+  m_PrefabInstance: {fileID: 4324251647245536035}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7629315599898312233 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6188532939609814282, guid: f419de9d7be03964fb7c02483f805a74, type: 3}
   m_PrefabInstance: {fileID: 4324251647245536035}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4902587443443274144
@@ -3712,17 +3723,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 7157450154752532736}
     - target: {fileID: 498291007363374918, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
-      propertyPath: _staff
-      value: 
-      objectReference: {fileID: 7505222981978934666}
-    - target: {fileID: 498291007363374918, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
       propertyPath: _attackable
       value: 
       objectReference: {fileID: 6752730248020692436}
-    - target: {fileID: 498291007363374918, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
-      propertyPath: _staffPoint
-      value: 
-      objectReference: {fileID: 1791185802569555017}
     - target: {fileID: 498291007363374918, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
       propertyPath: _bowsCollector
       value: 
@@ -3826,6 +3829,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2675085451331418076, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
+    - {fileID: 2683415753569230117, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1075147809134831177, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
       insertIndex: -1
@@ -3838,11 +3842,6 @@ PrefabInstance:
       addedObject: {fileID: 6825885435410659388}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
---- !u!1 &1791185802569555017 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6179238992332721382, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
-  m_PrefabInstance: {fileID: 5555894792843268271}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2571986474676118098 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7974477404673438461, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
@@ -3866,11 +3865,6 @@ Transform:
 --- !u!1 &7157450154752532736 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3336848597635002799, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
-  m_PrefabInstance: {fileID: 5555894792843268271}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &7505222981978934666 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2683415753569230117, guid: ef071295f93e6a242a4e0219ae9bf808, type: 3}
   m_PrefabInstance: {fileID: 5555894792843268271}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6154025385740813805

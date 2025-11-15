@@ -13,6 +13,7 @@ namespace DefaultNamespace.UI
         [SerializeField] private TextMeshProUGUI _message;
         [SerializeField] private Button _leftChoiceButton;
         [SerializeField] private Button _rightChoiceButton;
+        [SerializeField] private Button _rewardButton;
         private Func<SuccessMessage> _leftChoiceFunction;
         private Func<SuccessMessage> _rightChoiceFunction;
         private const string DEFAULT_LEFT_TEXT = "Принять";
@@ -28,6 +29,7 @@ namespace DefaultNamespace.UI
             _leftChoiceButton.onClick.AddListener(MakeLeftChoice);
             _rightChoiceButton.onClick.AddListener(MakeRightChoice);
         }
+
         private void OnDisable()
         {
             _leftChoiceButton.onClick.RemoveListener(MakeLeftChoice);
@@ -36,7 +38,8 @@ namespace DefaultNamespace.UI
 
         public void Show(string text, string leftChoiceText, string rightChoiceText,
             Func<SuccessMessage> leftChoiceFunction,
-            Func<SuccessMessage> rightChoiceFunction)
+            Func<SuccessMessage> rightChoiceFunction,
+            bool showAdRewardButton = true)
         {
             _text.text = text;
             _leftChoiceText.text = leftChoiceText;
@@ -44,19 +47,26 @@ namespace DefaultNamespace.UI
             _leftChoiceFunction = leftChoiceFunction;
             _rightChoiceFunction = rightChoiceFunction;
             gameObject.SetActive(true);
+            if (showAdRewardButton)
+            {
+                _rewardButton.gameObject.SetActive(true);
+            }
         }
 
         public void Show(string text,
             Func<SuccessMessage> leftChoiceFunction,
-            Func<SuccessMessage> rightChoiceFunction)
+            Func<SuccessMessage> rightChoiceFunction,
+            bool showAdRewardButton = true)
         {
-            Show(text, DEFAULT_LEFT_TEXT, DEFAULT_RIGHT_TEXT, leftChoiceFunction, rightChoiceFunction);
+            Show(text, DEFAULT_LEFT_TEXT, DEFAULT_RIGHT_TEXT, leftChoiceFunction, rightChoiceFunction,
+                showAdRewardButton);
         }
 
         public void Show(string text,
-            Func<SuccessMessage> leftChoiceFunction)
+            Func<SuccessMessage> leftChoiceFunction,
+            bool showAdRewardButton = true)
         {
-            Show(text, leftChoiceFunction, SuccessMessage.SuccessCreate);
+            Show(text, leftChoiceFunction, SuccessMessage.SuccessCreate, showAdRewardButton);
         }
 
         public void Hide()
@@ -88,6 +98,7 @@ namespace DefaultNamespace.UI
         }
     }
 }
+
 public struct SuccessMessage
 {
     public bool IsSuccess { get; }
@@ -103,13 +114,14 @@ public struct SuccessMessage
     {
         return new SuccessMessage(true, null);
     }
+
     public static SuccessMessage Create(bool isSuccess, string message)
     {
         return new SuccessMessage(isSuccess, message);
     }
+
     public static SuccessMessage NotEnoughMoneyCreate()
     {
         return new SuccessMessage(false, "Недостаточно денег");
-
     }
 }

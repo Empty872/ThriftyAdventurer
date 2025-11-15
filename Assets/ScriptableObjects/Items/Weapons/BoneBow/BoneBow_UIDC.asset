@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d653391d41c416abe9332a0327b0f20, type: 3}
-  m_Name: ShortSword_UIDC
+  m_Name: BoneBow_UIDC
   m_EditorClassIdentifier: 
   _universalItemData:
-    _baseItem: {fileID: 4343496250271979576, guid: cee77f6fc455409db18f25fdef1c43fc, type: 3}
+    _baseItem: {fileID: 4343496250271979576, guid: aeb565d2cc2a4b24a0824cba62ab3217, type: 3}
     _levelToCost:
       _serializedList:
       - Key: 1

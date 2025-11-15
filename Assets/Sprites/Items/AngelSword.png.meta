@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 8b5aae2011cf236449f65d03064a1828
+guid: 931aaf714ef34c642853b58cba54c0d0
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -121,34 +121,12 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: AngelSword_0
-      rect:
-        serializedVersion: 2
-        x: 232
-        y: 128
-        width: 389
-        height: 1060
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 47a7ba238e46ce642b6193761e2620c4
-      internalID: 2143903415
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 1626d9ec06d48db44865a8e40642c4ba
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -157,8 +135,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      AngelSword_0: 2143903415
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

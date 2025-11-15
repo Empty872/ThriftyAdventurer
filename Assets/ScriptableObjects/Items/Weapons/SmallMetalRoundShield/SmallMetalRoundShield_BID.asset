@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df41f8c2695e4e31857061366bbb5ae4, type: 3}
   m_Name: SmallMetalRoundShield_BID
   m_EditorClassIdentifier: 
-  _name: "\u0429\u0438\u0442"
+  _name: "\u041C\u0435\u0442\u0430\u043B\u0438\u0447\u0435\u0441\u043A\u0438\u0439
+    \u0449\u0438\u0442"
   boolMatrix:
     _width: 2
     _height: 2
@@ -20,4 +21,4 @@ MonoBehaviour:
     - _column: 0101
     - _column: 0101
   _dragSide: 0
-  _image: {fileID: 2064058278, guid: a2ff7ff90ab6aac4aa92670cf4713f22, type: 3}
+  _image: {fileID: 1188196475, guid: 6b9caf7496652ec44b8c37eb63284b21, type: 3}

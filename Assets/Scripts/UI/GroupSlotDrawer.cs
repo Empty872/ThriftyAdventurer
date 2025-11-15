@@ -57,6 +57,11 @@ namespace DefaultNamespace.UI
 
         public void OnDrop(PointerEventData eventData)
         {
+            if (!GameController.Instance.IsCompletedStage)
+            {
+                return;
+            }
+
             if (eventData.pointerDrag.TryGetComponent(out UnitIcon unitIcon))
             {
                 SwapUnit(unitIcon.GroupSlotDrawer);

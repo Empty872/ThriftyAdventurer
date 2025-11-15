@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FireStaff_UIDC
   m_EditorClassIdentifier: 
   _universalItemData:
-    _baseItem: {fileID: 4343496250271979576, guid: cee77f6fc455409db18f25fdef1c43fc, type: 3}
+    _baseItem: {fileID: 4343496250271979576, guid: d6e7e8b2d8cf45c7b75d1a806cc99fb9, type: 3}
     _levelToCost:
       _serializedList:
       - Key: 1

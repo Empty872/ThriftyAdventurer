@@ -15,6 +15,7 @@ public class Projectile : MonoBehaviour
     private AttackType _attackType = AttackType.Specific;
     private Vector3 _startPosition;
     private UnitType _targetUnitType;
+    public bool readyToBeReleased;
 
     public ProjectileType ProjectileType => _projectileType;
 

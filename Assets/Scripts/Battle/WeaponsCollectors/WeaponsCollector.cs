@@ -16,10 +16,10 @@ public abstract class WeaponsCollector : MonoBehaviour
         {
             weapon.SetActive(false);
         }
-        var currentWeapon = GetCurrentWeapon();
-        if (currentWeapon is not null)
+        var defaultWeapon = GetDefaultWeapon();
+        if (defaultWeapon is not null)
         {
-            currentWeapon.SetActive(false);
+            defaultWeapon.SetActive(false);
         }
     }
     public void ShowDefaultWeapon()
