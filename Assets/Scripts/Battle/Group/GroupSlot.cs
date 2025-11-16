@@ -28,6 +28,7 @@ public class GroupSlot : MonoBehaviour
 
     private void Unit_OnDied()
     {
+        _group.UnitsToGroupSlots.Remove(_playerUnit);
         PlayerUnit = null;
     }
 

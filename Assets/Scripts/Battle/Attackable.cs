@@ -13,7 +13,8 @@ public class Attackable : MonoBehaviour
 
     public event Action<EquipmentItem> OnMainWeaponChanged;
     public event Action<EquipmentItem> OnSecondaryWeaponChanged;
-    public event Action OnSwordAttackStarted;
+    public event Action OnOneArmMeleeAttackStarted;
+    public event Action OnTwoArmsMeleeAttackStarted;
     public event Action OnFistAttackStarted;
     public event Action OnStompAttackStarted;
     public event Action OnBowAttackStarted;
@@ -135,10 +136,10 @@ public class Attackable : MonoBehaviour
         switch (_weaponType)
         {
             case WeaponType.OneArmMelee:
-                OnSwordAttackStarted?.Invoke();
+                OnOneArmMeleeAttackStarted?.Invoke();
                 break;
             case WeaponType.TwoArmsMelee:
-                OnSwordAttackStarted?.Invoke();
+                OnTwoArmsMeleeAttackStarted?.Invoke();
                 break;
             case WeaponType.Bow:
                 OnBowAttackStarted?.Invoke();
@@ -177,7 +178,7 @@ public class Attackable : MonoBehaviour
     private void DealDamage(Healthable healthable, bool isMagic = false)
     {
         var damage = isMagic ? _unit.Characteristics.MagicAttack : _unit.Characteristics.Attack;
-        var isCrit = UnityEngine.Random.Range(0, 1) < _unit.Characteristics.CritChance / 100;
+        var isCrit = UnityEngine.Random.Range(0, 1f) < _unit.Characteristics.CritChance / 100;
         var finalDamage = isCrit ? damage * 2 : damage;
         healthable.TakeDamage(finalDamage, isMagic);
     }

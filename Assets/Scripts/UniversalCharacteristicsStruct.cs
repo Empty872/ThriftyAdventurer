@@ -43,6 +43,7 @@ namespace DefaultNamespace
         public float AttackRange => _attackRange;
         public float EvasionChance => _evasionChance;
         public float CritChance => _critChance;
+        public event Action OnAttackSpeedChanged;
 
 
         public static bool operator ==(UniversalCharacteristicsStruct a, UniversalCharacteristicsStruct b)
@@ -73,7 +74,7 @@ namespace DefaultNamespace
                 _magicAttack = a._magicAttack + b._magicAttack,
                 _defense = a._defense + b._defense,
                 _magicDefense = a._magicDefense + b._magicDefense,
-                _attackSpeed = a._attackSpeed + b._attackSpeed,
+                _attackSpeed = a.AttackSpeed + b.AttackSpeed,
                 _speed = a._speed + b._speed,
                 _maxHealth = a._maxHealth + b._maxHealth,
                 _attackRange = a._attackRange + b._attackRange,
@@ -91,7 +92,7 @@ namespace DefaultNamespace
                 _magicAttack = a._magicAttack - b._magicAttack,
                 _defense = a._defense - b._defense,
                 _magicDefense = a._magicDefense - b._magicDefense,
-                _attackSpeed = a._attackSpeed - b._attackSpeed,
+                _attackSpeed = a.AttackSpeed - b.AttackSpeed,
                 _speed = a._speed - b._speed,
                 _maxHealth = a._maxHealth - b._maxHealth,
                 _attackRange = a._attackRange - b._attackRange,

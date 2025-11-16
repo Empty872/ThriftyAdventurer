@@ -16,7 +16,7 @@ public class Healthable : MonoBehaviour
 
     public void TakeDamage(float damage, bool isMagic)
     {
-        var isEvaded = UnityEngine.Random.Range(0, 1) < Unit.Characteristics.EvasionChance / 100;
+        var isEvaded = UnityEngine.Random.Range(0, 1f) < Unit.Characteristics.EvasionChance / 100;
         if (isEvaded)
         {
             return;

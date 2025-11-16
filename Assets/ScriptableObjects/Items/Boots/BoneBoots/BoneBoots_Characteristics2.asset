@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: BoneBoots_Characteristics2
   m_EditorClassIdentifier: 
   characteristicsStruct:
-    _maxHealth: 20
+    _maxHealth: 15
     _attack: 0
     _magicAttack: 0
     _defense: 2
     _magicDefense: 0
     _attackSpeed: 0
-    _speed: -1
+    _speed: 0
     _attackRange: 0
-    _evasionChance: 0
+    _evasionChance: 4
     _critChance: 0

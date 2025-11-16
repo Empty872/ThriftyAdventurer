@@ -17,6 +17,7 @@ MonoBehaviour:
   _minMoney: 3
   _maxMoney: 9
   _weaponType: 1
+  _showShield: 0
   _characteristics:
     _maxHealth: 25
     _attack: 10
@@ -28,4 +29,4 @@ MonoBehaviour:
     _attackRange: 10
     _evasionChance: 0
     _critChance: 0
-  _lootData: {fileID: 11400000, guid: 66cfa3df86ce7aa41a1d3c97fb238c8a, type: 2}
+  _lootData: {fileID: 11400000, guid: 94160f448522134479a238948acadb6f, type: 2}

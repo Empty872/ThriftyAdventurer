@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2467416738368207158, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3790083617725716375, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -88,6 +92,10 @@ PrefabInstance:
       propertyPath: _unitAnimator
       value: 
       objectReference: {fileID: 9202349404778792764}
+    - target: {fileID: 7822952501281779711, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8825922012224151485, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
       propertyPath: _enemyData
       value: 

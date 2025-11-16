@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace DefaultNamespace.Battle
@@ -31,7 +32,7 @@ namespace DefaultNamespace.Battle
         }
 
 
-        public override void Update() 
+        public override void Update()
         {
             var groupPosition = Group.GroupPoint.position;
             var targetPosition = _targetTransform.position;
@@ -42,6 +43,11 @@ namespace DefaultNamespace.Battle
             }
             else
             {
+                if (_unitsTargetTransform.Keys.Any(unit => unit.StateMachine.CurrentState is UnitMoveState))
+                {
+                    return;
+                }
+
                 _onReachTargetAction?.Invoke();
                 _stateMachine.ChangeState(_stateMachine.IdleGroupState);
             }

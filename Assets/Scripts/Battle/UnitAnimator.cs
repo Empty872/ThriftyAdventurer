@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using DefaultNamespace.Battle.Weapons;
 using UnityEngine;
@@ -15,31 +16,55 @@ public class UnitAnimator : MonoBehaviour
     [SerializeField] private BowsCollector _bowsCollector;
     [SerializeField] private ArrowsCollector _arrowsCollector;
     [SerializeField] private MagicStaffsCollector _magicStaffsCollector;
-    // [SerializeField] private GameObject _sword;
-    // [SerializeField] private GameObject _shield;
-    // [SerializeField] private GameObject _bow;
-    // [SerializeField] private GameObject _arrow;
-    // [SerializeField] private GameObject _staff;
-    // [SerializeField] private GameObject _staffPoint;
     [SerializeField] private GameObject _throwingPoint;
-    private static readonly int IsAiming = Animator.StringToHash("IsAiming");
-    private static readonly int IsCasting = Animator.StringToHash("IsCasting");
+    // private static readonly int IsAiming = Animator.StringToHash("IsAiming");
+    // private static readonly int IsCasting = Animator.StringToHash("IsCasting");
     private static readonly int IsWalking = Animator.StringToHash("IsWalking");
-    private static readonly int SwordAttack = Animator.StringToHash("SwordAttack");
+    private static readonly int BowAttack = Animator.StringToHash("BowAttack");
+    private static readonly int StaffAttack = Animator.StringToHash("StaffAttack");
+    private static readonly int TwoArmsMeleeAttack = Animator.StringToHash("TwoArmsMeleeAttack");
+    private static readonly int OneArmMeleeAttack = Animator.StringToHash("OneArmMeleeAttack");
     private static readonly int FistAttack = Animator.StringToHash("FistAttack");
     private static readonly int StompAttack = Animator.StringToHash("StompAttack");
     private static readonly int ThrowingAttack = Animator.StringToHash("ThrowingAttack");
+    private static readonly int AimingBowSpeedMultiplier = Animator.StringToHash("AimingBowSpeedMultiplier");
+    private static readonly int CastSpellSpeedMultiplier = Animator.StringToHash("CastSpellSpeedMultiplier");
+    private static readonly int ThrowingAttackMultiplier = Animator.StringToHash("ThrowingAttackMultiplier");
+    private static readonly int FistAttackSpeedMultiplier = Animator.StringToHash("FistAttackSpeedMultiplier");
+    private static readonly int SwordAttackMultiplier = Animator.StringToHash("SwordAttackMultiplier");
     public event Action OnBowAnimationEnded;
     public event Action OnSwordAnimationHitted;
     public event Action OnStompAnimationHitted;
     public event Action OnFistAnimationHitted;
     public event Action OnSpellAnimationHitted;
     public event Action OnThrowingAnimationHitted;
+    private Dictionary<AnimationClip, int> _attackAnimationSpeedMultipliers = new();
 
     private void Awake()
     {
         HideMainWeapon();
         HideSecondaryWeapon();
+        foreach (var clip in _animator.runtimeAnimatorController.animationClips)
+        {
+            switch (clip.name)
+            {
+                case "ArrowAiming":
+                    _attackAnimationSpeedMultipliers.Add(clip, AimingBowSpeedMultiplier);
+                    break;
+                case "Cast Spell":
+                    _attackAnimationSpeedMultipliers.Add(clip, CastSpellSpeedMultiplier);
+                    break;
+                case "Sword Slash":
+                    _attackAnimationSpeedMultipliers.Add(clip, SwordAttackMultiplier);
+                    break;
+                case "Punch":
+                    _attackAnimationSpeedMultipliers.Add(clip, FistAttackSpeedMultiplier);
+                    break;
+                case "ThrowingAttack":
+                    _attackAnimationSpeedMultipliers.Add(clip, ThrowingAttackMultiplier);
+                    break;
+            }
+        }
     }
 
     private void OnEnable()
@@ -53,11 +78,13 @@ public class UnitAnimator : MonoBehaviour
         _attackable.OnBowAttackPerformed += Attackable_OnBowAttackPerformed;
         _attackable.OnStaffAttackStarted += Attackable_OnStaffAttackStarted;
         _attackable.OnStaffAttackPerformed += Attackable_OnStaffAttackPerformed;
-        _attackable.OnSwordAttackStarted += Attackable_OnSwordAttackStarted;
+        _attackable.OnOneArmMeleeAttackStarted += Attackable_OnOneArmMeleeAttackStarted;
+        _attackable.OnTwoArmsMeleeAttackStarted += Attackable_OnTwoArmsMeleeAttackStarted;
         _attackable.OnFistAttackStarted += Attackable_OnFistAttackStarted;
         _attackable.OnStompAttackStarted += Attackable_StompAttackStarted;
         _attackable.OnThrowingAttackStarted += Attackable_OnThrowingAttackStarted;
         _attackable.OnThrowingAttackPerformed += Attackable_OnThrowingAttackPerformed;
+        _unit.Characteristics.OnChanged += OnCharacteristicsChanged;
     }
 
 
@@ -71,17 +98,34 @@ public class UnitAnimator : MonoBehaviour
         _attackable.OnBowAttackPerformed -= Attackable_OnBowAttackPerformed;
         _attackable.OnStaffAttackStarted -= Attackable_OnStaffAttackStarted;
         _attackable.OnStaffAttackPerformed -= Attackable_OnStaffAttackPerformed;
-        _attackable.OnSwordAttackStarted -= Attackable_OnSwordAttackStarted;
+        _attackable.OnOneArmMeleeAttackStarted -= Attackable_OnOneArmMeleeAttackStarted;
         _attackable.OnFistAttackStarted -= Attackable_OnFistAttackStarted;
         _attackable.OnStompAttackStarted -= Attackable_StompAttackStarted;
         _attackable.OnThrowingAttackStarted -= Attackable_OnThrowingAttackStarted;
         _attackable.OnThrowingAttackPerformed -= Attackable_OnThrowingAttackPerformed;
     }
 
+    private void OnCharacteristicsChanged()
+    {
+        var attackCooldown = _unit.Characteristics.AttackCooldown;
+        foreach (var pair in _attackAnimationSpeedMultipliers)
+        {
+            var clip = pair.Key;
+            if (clip.length > attackCooldown)
+            {
+                _animator.SetFloat(pair.Value, clip.length / attackCooldown);
+            }
+            else
+            {
+                _animator.SetFloat(pair.Value, 1);
+            }
+        }
+    }
+
 
     private void Attackable_OnStaffAttackPerformed(Healthable healthable, Action<Healthable> onHitAffectAction)
     {
-        _animator.SetBool(IsCasting, false);
+        // _animator.SetBool(IsCasting, false);
         if (healthable == null) return;
         var spellProjectile =
             GeneralObjectPool.Instance.GetProjectile(_magicStaffsCollector.CurrentItemData, ProjectileType.Fireball);
@@ -91,7 +135,7 @@ public class UnitAnimator : MonoBehaviour
 
     private void Attackable_OnStaffAttackStarted()
     {
-        _animator.SetBool(IsCasting, true);
+        _animator.SetTrigger(StaffAttack);
         StartCastingSpell();
     }
 
@@ -118,15 +162,16 @@ public class UnitAnimator : MonoBehaviour
         spellProjectile.Setup(healthable, onHitAffectAction);
     }
 
-    private void Attackable_OnSwordAttackStarted()
+    private void Attackable_OnOneArmMeleeAttackStarted()
     {
-        _animator.SetTrigger(SwordAttack);
+        _animator.SetTrigger(OneArmMeleeAttack);
     }
 
-    // private void Attackable_OnWeaponChanged(WeaponType weaponType)
-    // {
-    //     ChangeWeapon(weaponType);
-    // }
+    private void Attackable_OnTwoArmsMeleeAttackStarted()
+    {
+        _animator.SetTrigger(TwoArmsMeleeAttack);
+    }
+
     private void Attackable_OnMainWeaponChanged(EquipmentItem weapon)
     {
         ChangeMainWeapon(weapon);
@@ -157,7 +202,7 @@ public class UnitAnimator : MonoBehaviour
                 break;
             case WeaponType.Bow:
                 EquipBow(weapon);
-                EquipArrow(weapon);
+                // EquipArrow(weapon);
                 break;
             case WeaponType.Staff:
                 EquipStaff(weapon);
@@ -173,7 +218,8 @@ public class UnitAnimator : MonoBehaviour
             case WeaponType.Unique:
                 break;
             default:
-                throw new ArgumentOutOfRangeException(nameof(weapon.EquipmentItemData.WeaponType), weapon.EquipmentItemData.WeaponType,
+                throw new ArgumentOutOfRangeException(nameof(weapon.EquipmentItemData.WeaponType),
+                    weapon.EquipmentItemData.WeaponType,
                     null);
         }
     }
@@ -193,7 +239,8 @@ public class UnitAnimator : MonoBehaviour
                 EquipShield(weapon);
                 break;
             default:
-                throw new ArgumentOutOfRangeException(nameof(weapon.EquipmentItemData.WeaponType), weapon.EquipmentItemData.WeaponType,
+                throw new ArgumentOutOfRangeException(nameof(weapon.EquipmentItemData.WeaponType),
+                    weapon.EquipmentItemData.WeaponType,
                     null);
         }
     }
@@ -210,7 +257,7 @@ public class UnitAnimator : MonoBehaviour
 
     private void Attackable_OnBowAttackPerformed(Healthable healthable, Action<Healthable> onHitAffectAction)
     {
-        _animator.SetBool(IsAiming, false);
+        // _animator.SetBool(IsAiming, false);
         if (healthable == null) return;
         var arrowProjectile =
             GeneralObjectPool.Instance.GetProjectile(_bowsCollector.CurrentItemData, ProjectileType.Arrow);
@@ -222,7 +269,8 @@ public class UnitAnimator : MonoBehaviour
 
     private void Attackable_OnBowAttackStarted()
     {
-        _animator.SetBool(IsAiming, true);
+        // _animator.SetBool(IsAiming, true);
+        _animator.SetTrigger(BowAttack);
         ShowArrow();
     }
 
@@ -249,14 +297,17 @@ public class UnitAnimator : MonoBehaviour
         {
             _oneArmMeleeCollector.HideWeapon();
         }
+
         if (_bowsCollector is not null)
         {
             _bowsCollector.HideWeapon();
         }
+
         if (_oneArmMeleeCollector is not null)
         {
             _arrowsCollector.HideWeapon();
         }
+
         if (_oneArmMeleeCollector is not null)
         {
             _magicStaffsCollector.HideWeapon();
@@ -269,6 +320,7 @@ public class UnitAnimator : MonoBehaviour
         {
             _arrowsCollector.HideWeapon();
         }
+
         if (_shieldsCollector is not null)
         {
             _shieldsCollector.HideWeapon();
@@ -335,6 +387,11 @@ public class UnitAnimator : MonoBehaviour
             default:
                 throw new ArgumentOutOfRangeException(nameof(weaponType), weaponType, null);
         }
+    }
+
+    public void ShowDefaultShield()
+    {
+        _shieldsCollector?.ShowDefaultWeapon();
     }
 
     public void OnBowAnimationEndedInvoke()

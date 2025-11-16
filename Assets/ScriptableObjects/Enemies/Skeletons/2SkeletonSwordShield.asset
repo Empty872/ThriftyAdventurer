@@ -18,6 +18,7 @@ MonoBehaviour:
   _minMoney: 2
   _maxMoney: 6
   _weaponType: 0
+  _showShield: 1
   _characteristics:
     _maxHealth: 20
     _attack: 10

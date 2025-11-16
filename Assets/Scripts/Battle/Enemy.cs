@@ -19,6 +19,10 @@ public class Enemy : Unit
     {
         Attackable.SetWeaponType(_enemyData.WeaponType);
         _unitAnimator.ShowDefaultWeapon(_enemyData.WeaponType);
+        if (_enemyData.ShowShield)
+        {
+            _unitAnimator.ShowDefaultShield();
+        }
     }
 
     private void Healthable_OnDied()

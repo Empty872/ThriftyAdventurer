@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2467416738368207158, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2572344241700066552, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -120,6 +124,10 @@ PrefabInstance:
       propertyPath: _unitAnimator
       value: 
       objectReference: {fileID: 140283051779638714}
+    - target: {fileID: 7822952501281779711, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8105556381404588094, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
       propertyPath: m_IsActive
       value: 0
