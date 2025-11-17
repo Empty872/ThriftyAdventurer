@@ -21,6 +21,7 @@ public class BossStage : BattleStage
         {
             var cost = bossesCosts.Where(cost => cost <= totalCost).ToList().GetRandomElement();
             var enemy = EnemyFactory.Instance.CreateBoss(GetRandomPositionForEnemy(), _biomeType, cost);
+            enemy.transform.forward = Vector3.back;
             _enemies.Add(enemy);
             enemy.OnDied += Enemy_OnDied;
             totalCost -= cost;
@@ -49,6 +50,7 @@ public class BossStage : BattleStage
         {
             var cost = enemiesCosts.Where(cost => cost <= totalCost).ToList().GetRandomElement();
             var enemy = EnemyFactory.Instance.Create(GetRandomPositionForEnemy(), _biomeType, cost);
+            enemy.transform.forward = Vector3.back;
             _enemies.Add(enemy);
             enemy.OnDied += Enemy_OnDied;
             totalCost -= cost;

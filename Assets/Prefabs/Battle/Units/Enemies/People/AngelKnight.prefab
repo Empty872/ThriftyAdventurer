@@ -100,6 +100,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5862887422323995839, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
+      propertyPath: _unit
+      value: 
+      objectReference: {fileID: 3715520898337208398}
     - target: {fileID: 5971630972174100636, guid: 16a29fb8355a0224fb855915f924d360, type: 3}
       propertyPath: m_IsActive
       value: 0

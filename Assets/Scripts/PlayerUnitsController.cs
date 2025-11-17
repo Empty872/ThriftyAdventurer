@@ -50,7 +50,7 @@ namespace DefaultNamespace
 
         private void Update()
         {
-            TrySelectUnit();
+            // TrySelectUnit();
         }
 
         private void TrySelectUnit()

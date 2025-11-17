@@ -15,10 +15,10 @@ MonoBehaviour:
   characteristicsStruct:
     _maxHealth: 0
     _attack: 0
-    _magicAttack: 25
+    _magicAttack: 20
     _defense: 0
     _magicDefense: 0
-    _attackSpeed: -3
+    _attackSpeed: -4
     _speed: 0
     _attackRange: 9.5
     _evasionChance: 0

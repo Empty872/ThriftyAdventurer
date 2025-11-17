@@ -2284,11 +2284,41 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _objects:
-  - {fileID: 1373402060}
   - {fileID: 1910303678}
   - {fileID: 2039455515}
+  - {fileID: 1373402060}
   _showButton: {fileID: 1173213646}
   _hideButton: {fileID: 508010970}
+  OnHide:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1239844723}
+        m_TargetAssemblyTypeName: LevelGrid, Assembly-CSharp
+        m_MethodName: MakeLocationInventoryActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnShow:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1239844723}
+        m_TargetAssemblyTypeName: LevelGrid, Assembly-CSharp
+        m_MethodName: MakeLocationInventoryActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &678220443
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2967,6 +2997,7 @@ MonoBehaviour:
   _groupPoint: {fileID: 558041052}
   _startPlayerUnits:
   - {fileID: 4778454776930398551}
+  - {fileID: 1574968192}
   _groupSlots:
   - {fileID: 102084012}
   - {fileID: 2053606554}
@@ -4359,7 +4390,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 680780842383510991, guid: 54532fbccb743964cae2237130ef5196, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 715128358744199240, guid: 54532fbccb743964cae2237130ef5196, type: 3}
       propertyPath: m_Enabled
@@ -5751,6 +5782,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1482148062}
   m_CullTransparentMesh: 1
+--- !u!114 &1574968192 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 715128358744199240, guid: 54532fbccb743964cae2237130ef5196, type: 3}
+  m_PrefabInstance: {fileID: 1170657569}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b72d56ef3bec1b14397828d790dc1523, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1575916456
 GameObject:
   m_ObjectHideFlags: 0
@@ -6674,7 +6716,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: -568}
+  m_AnchoredPosition: {x: 0, y: -577}
   m_SizeDelta: {x: 350, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2039455517
@@ -9122,6 +9164,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1193083139}
     m_Modifications:
     - target: {fileID: 1109129675170616343, guid: e8ae13a271baa6d4988d08ca56006a12, type: 3}
+      propertyPath: m_text
+      value: "\u041E\u0442\u043A\u0430\u0437\u0430\u0442\u044C\u0441\u044F"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1109129675170616343, guid: e8ae13a271baa6d4988d08ca56006a12, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: ced9f2a1e8e891246af786b4a07a937c, type: 2}
@@ -9129,6 +9175,10 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 8607008011759973394, guid: ced9f2a1e8e891246af786b4a07a937c, type: 2}
+    - target: {fileID: 1109129675170616343, guid: e8ae13a271baa6d4988d08ca56006a12, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4278190080
+      objectReference: {fileID: 0}
     - target: {fileID: 1109129675170616343, guid: e8ae13a271baa6d4988d08ca56006a12, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0

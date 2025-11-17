@@ -18,15 +18,16 @@ MonoBehaviour:
   _minMoney: 2
   _maxMoney: 6
   _weaponType: 0
+  _showShield: 0
   _characteristics:
     _maxHealth: 20
-    _attack: 15
+    _attack: 10
     _magicAttack: 0
     _defense: 10
     _magicDefense: 0
-    _attackSpeed: 15
+    _attackSpeed: 10
     _speed: 2
-    _attackRange: 1.5
+    _attackRange: 1.2
     _evasionChance: 0
     _critChance: 0
   _lootData: {fileID: 11400000, guid: 0e060d0f31c9b0f4d8de775721e9c116, type: 2}

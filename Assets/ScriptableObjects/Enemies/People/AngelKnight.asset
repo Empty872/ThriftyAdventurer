@@ -17,10 +17,11 @@ MonoBehaviour:
   _minMoney: 10
   _maxMoney: 30
   _weaponType: 0
+  _showShield: 0
   _characteristics:
     _maxHealth: 75
     _attack: 20
-    _magicAttack: 20
+    _magicAttack: 0
     _defense: 20
     _magicDefense: 20
     _attackSpeed: 10

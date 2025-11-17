@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DefaultNamespace;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -84,6 +85,29 @@ public class GridSystem
         });
     }
 
+    public bool CanPlaceGridItem(GridPosition gridPosition, BaseItem item)
+    {
+        var canBePlaced = true;
+        for (int x = 0; x < item.Width; x++)
+        {
+            for (int y = 0; y < item.Height; y++)
+            {
+                if (item.Grid[x][y] is false) continue;
+                var newGridPosition = new GridPosition(gridPosition.x + x, gridPosition.y + y);
+                if (!IsValidGridPosition(newGridPosition) ||
+                    GetGridCell(newGridPosition).Item != null
+                   )
+                {
+                    canBePlaced = false;
+                    break;
+                }
+            }
+
+            if (!canBePlaced) break;
+        }
+
+        return canBePlaced;
+    }
     public bool TryPlaceGridItem(GridPosition gridPosition, BaseItem item)
     {
         var canBePlaced = true;
@@ -211,7 +235,23 @@ public class GridSystem
     }
 
 
-    public bool TryPlaceItem(BaseItem item)
+
+    public bool CanPlaceItem(BaseItem item)
+    {
+        for (int y = 0; y < Height; y++)
+        {
+            for (int x = 0; x < Width; x++)
+            {
+                var gridPosition = new GridPosition(x, y);
+                if (CanPlaceGridItem(gridPosition, item))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }public bool TryPlaceItem(BaseItem item)
     {
         for (int y = 0; y < Height; y++)
         {
@@ -232,6 +272,16 @@ public class GridSystem
     public bool TrySpawnItem(BaseItem itemPrefab)
     {
         var itemInstance = GameObject.Instantiate(itemPrefab, _itemsParent);
+        return TryPlaceItem(itemInstance);
+    }
+    public bool TrySpawnItem(UniversalItem universalItem)
+    {
+        if (CanPlaceItem(universalItem.BaseItem))
+        {
+            return false;
+        }
+        var itemInstance = ItemFactory.Instance.Create(universalItem);
+        // var itemInstance = GameObject.Instantiate(itemPrefab, _itemsParent);
         return TryPlaceItem(itemInstance);
     }
 
@@ -271,5 +321,9 @@ public class GridSystem
     {
         IsActive = value;
         _gridSystemVisual.gameObject.SetActive(value);
+    }
+    public void MakeActive(bool value)
+    {
+        IsActive = value;
     }
 }

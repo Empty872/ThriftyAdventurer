@@ -9,7 +9,6 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     public GridSystem InventoryGridSystem { get; private set; }
     public GridSystem LocationInventoryGridSystem { get; private set; }
     public Hideable LocationInventoryHideable { get; private set; }
-    [SerializeField] private List<BaseItem> _startBaseItems;
     [SerializeField] private List<UniversalItem> _startItems;
     [SerializeField] private GridSystemVisual _inventoryGridSystemVisual;
     [SerializeField] private GridSystemVisual _temporaryGridSystemVisual;
@@ -66,22 +65,10 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     private IEnumerator StartSecondFrame()
     {
         yield return null;
-        foreach (var item in _startBaseItems)
-        {
-            if (item.TryGetComponent(out EquipmentItem equipmentItem))
-            {
-                InventoryGridSystem.PlaceItem(
-                    ItemFactory.Instance.Create(equipmentItem).GetComponent<BaseItem>());
-            }
-            else
-            {
-                InventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(item));
-            }
-        }
 
         foreach (var item in _startItems)
         {
-            InventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(item));
+            LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(item));
         }
 
         // InventoryGridSystem.PlaceItem(
@@ -162,6 +149,7 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     private void DeactivateLocationInventory()
     {
         LocationInventoryGridSystem.SetActive(false);
+        // LocationInventoryGridSystem.IsActive = false;
         // _temporaryGridSystemVisual.GridCellParent.gameObject.SetActive(false);
         LocationInventoryGridSystem.Clear();
     }
@@ -201,5 +189,10 @@ public class LevelGrid : MonoSingleton<LevelGrid>
                 }
             }
         }
+    }
+
+    public void MakeLocationInventoryActive(bool value)
+    {
+        LocationInventoryGridSystem.MakeActive(value);
     }
 }

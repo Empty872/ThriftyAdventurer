@@ -1,4 +1,5 @@
 ﻿using System;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -94,6 +95,10 @@ namespace DefaultNamespace.UI
             else
             {
                 _message.text = choiceSuccessMessage.Message;
+                _message.gameObject.SetActive(true);
+                _message.DOKill();
+                _message.alpha = 1;
+                _message.DOFade(0, 5);
             }
         }
     }

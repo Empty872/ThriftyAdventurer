@@ -39,6 +39,7 @@ public class BattleStage : Stage
         {
             var cost = enemiesCosts.Where(cost => cost <= totalCost).ToList().GetRandomElement();
             var enemy = EnemyFactory.Instance.Create(GetRandomPositionForEnemy(), _biomeType, cost);
+            enemy.transform.forward = Vector3.back;
             _enemies.Add(enemy);
             enemy.OnDied += Enemy_OnDied;
             totalCost -= cost;

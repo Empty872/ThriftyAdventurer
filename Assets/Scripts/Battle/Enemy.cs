@@ -61,8 +61,10 @@ public class Enemy : Unit
             _enemyData.LootData.ItemsChances.GetRandomElements(lootCount, !_enemyData.LootData.CanLootSame);
         foreach (var item in itemsForSpawn)
         {
-            LevelGrid.Instance.LocationInventoryGridSystem.PlaceItem(
-                ItemFactory.Instance.Create(item.GetUniversalItem()));
+            LevelGrid.Instance.LocationInventoryGridSystem.TrySpawnItem(item.GetUniversalItem());
+            // PlaceItem(
+            // LevelGrid.Instance.LocationInventoryGridSystem.PlaceItem(
+            //     ItemFactory.Instance.Create(item.GetUniversalItem()));
         }
     }
 }

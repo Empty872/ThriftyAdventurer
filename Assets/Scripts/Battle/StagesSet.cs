@@ -107,13 +107,13 @@ namespace DefaultNamespace.Battle
             // stageTypes.Add(StageType.Shop);
             stageTypes.Add(StageType.Treasure);
             // stageTypes.Add(StageType.Battle);
-            for (int i = 1; i < 5; i++)
+            for (int i = 1; i < 3; i++)
             {
                 // stageTypes.Add(StageType.Shop);
                 stageTypes.Add(StageType.Battle);
             }
 
-            for (int i = 5; i < stagesCount; i++)
+            for (int i = 3; i < stagesCount; i++)
             {
                 var stage = StageFactory.Instance.StageChances.GetRandomElement();
                 if (stage == StageType.Battle)

@@ -98,7 +98,8 @@ public class Attackable : MonoBehaviour
 
     private void UnitAnimator_OnSwordAnimationHitted()
     {
-        if (_currentTarget == null)
+        if (_currentTarget == null || Vector3.Distance(_unit.transform.position, _currentTarget.transform.position) >
+            _unit.Characteristics.AttackRange)
         {
             return;
         }

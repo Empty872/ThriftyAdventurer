@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
@@ -11,6 +12,8 @@ namespace DefaultNamespace.UI
         [SerializeField] private List<GameObject> _objects;
         [SerializeField] private Button _showButton;
         [SerializeField] private Button _hideButton;
+        public UnityEvent OnHide; 
+        public UnityEvent OnShow; 
 
         private void OnEnable()
         {
@@ -32,6 +35,7 @@ namespace DefaultNamespace.UI
 
             _showButton.gameObject.SetActive(false);
             _hideButton.gameObject.SetActive(true);
+            OnShow?.Invoke();
         }
 
         public void Hide()
@@ -43,6 +47,7 @@ namespace DefaultNamespace.UI
 
             _showButton.gameObject.SetActive(true);
             _hideButton.gameObject.SetActive(false);
+            OnHide?.Invoke();
         }
     }
 }
