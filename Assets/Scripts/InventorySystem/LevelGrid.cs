@@ -45,8 +45,9 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     };
 
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         InventoryGridSystem = new GridSystem(_InventoryWidth, _InventoryHeight, _cellSize, _inventoryGridSystemVisual,
             _inventoryItemsParent);
         LocationInventoryGridSystem =
@@ -97,6 +98,11 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     {
         GameController.Instance.OnStageChanged += GameManager_OnStageChanged;
         GameController.Instance.OnStageCompleted += GameManager_OnStageCompleted;
+    }
+    private void OnDisable()
+    {
+        GameController.Instance.OnStageChanged -= GameManager_OnStageChanged;
+        GameController.Instance.OnStageCompleted -= GameManager_OnStageCompleted;
     }
 
     private void GameManager_OnStageChanged()

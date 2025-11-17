@@ -19,7 +19,7 @@ namespace DefaultNamespace.UI
         private void Start()
         {
             StartCoroutine(SetStartPosition());
-            _image.enabled = false;
+            // _image.enabled = false;
         }
 
         private IEnumerator SetStartPosition()

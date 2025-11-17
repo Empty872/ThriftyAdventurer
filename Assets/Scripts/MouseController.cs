@@ -37,10 +37,15 @@ namespace DefaultNamespace
             }
         }
 
-        public void Start()
+        private void OnEnable()
         {
             InputManager.Instance.Click.performed += OnClick;
             InputManager.Instance.RightClick.performed += OnRightClick;
+        }
+        private void OnDisable()
+        {
+            InputManager.Instance.Click.performed -= OnClick;
+            InputManager.Instance.RightClick.performed -= OnRightClick;
         }
 
         private void OnGridItemClicked(object sender, EventArgs e)
@@ -63,18 +68,8 @@ namespace DefaultNamespace
         private void Cancel()
         {
             if (SelectedItem is null) return;
-            var fromGridPosition = SelectedItem.GetStartGridPosition();
-            // LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(SelectedItem);
             if (LevelGrid.Instance.InventoryGridSystem.TryPlaceItem(SelectedItem))
             {
-                // SelectedItem.TestInvoke(new BaseItem.GridItemMovedEventArgs()
-                // {
-                //     fromGridSystem = LevelGrid.Instance.GetGridSystem(MousePosition),
-                //     toGridSystem = SelectedItem.LastGridSystem,
-                //     fromGridPosition = fromGridPosition,
-                //     toGridPosition = SelectedItem.GetStartGridPosition(),
-                //     itemData = SelectedItem.ItemData
-                // });
                 SelectedItem = null;
             }
         }
@@ -82,13 +77,7 @@ namespace DefaultNamespace
         private void Update()
         {
             var oldMousePosition = MousePosition;
-            // GridSystemVisual.Instance.ColorTestAll();
             MousePosition = InputManager.Instance.GetMouseScreenPosition();
-            // if (LevelGrid.Instance.IsValidGridPosition(gridPosition))
-            // {
-            //     GridSystemVisual.Instance.ColorTest(gridPosition);
-            // }
-
             if (SelectedItem is not null)
             {
                 var fromGridPosition = SelectedItem.GetStartGridPosition();
@@ -113,6 +102,10 @@ namespace DefaultNamespace
 
         private void Hover(Vector2 mousePosition)
         {
+            if (!GameController.Instance.IsGameActive)
+            {
+                return;
+            }
             var possibleSpecialGridCell = LevelGrid.Instance.GetEquipmentSlotCell(mousePosition);
             BaseItem newHoverItem;
             if (possibleSpecialGridCell is not null)
@@ -149,6 +142,11 @@ namespace DefaultNamespace
 
         public void Interact(Vector2 mousePosition)
         {
+            if (!GameController.Instance.IsGameActive)
+            {
+                return;
+            }
+
             var possibleSpecialGridCell = LevelGrid.Instance.GetSpecialGridCell(mousePosition);
             if (possibleSpecialGridCell is not null && GameController.Instance.IsCompletedStage)
             {

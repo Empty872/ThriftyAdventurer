@@ -20,6 +20,8 @@ public class Group : MonoBehaviour
     public List<PlayerUnit> PlayerUnits => _playerUnits;
     public Dictionary<PlayerUnit, GroupSlot> UnitsToGroupSlots => _unitsToGroupSlots;
     public event Action OnStageStartTriggered;
+    public event Action OnAllUnitsDied;
+
 
     private void Awake()
     {
@@ -80,6 +82,11 @@ public class Group : MonoBehaviour
         {
             _playerUnits.Remove(playerUnit);
             _icons.Add(playerUnit.Icon);
+        }
+
+        if (_playerUnits.Count == 0)
+        {
+            OnAllUnitsDied?.Invoke();
         }
     }
 

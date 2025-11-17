@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,10 +7,20 @@ public class InputManager : MonoSingleton<InputManager>
     private InputSystem_Actions _inputSystem;
 
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         _inputSystem = new InputSystem_Actions();
+    }
+
+    private void OnEnable()
+    {
         _inputSystem.UI.Enable();
+    }
+
+    private void OnDisable()
+    {
+        _inputSystem.UI.Disable();
     }
 
 

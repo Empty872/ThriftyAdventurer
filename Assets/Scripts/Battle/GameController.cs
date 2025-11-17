@@ -16,9 +16,12 @@ public class GameController : MonoSingleton<GameController>
     public Stage CurrentStage { get; private set; }
     public StagesSet CurrentStagesSet { get; private set; }
     public bool IsCompletedStage { get; private set; }
+    public bool IsGameActive { get; private set; } = true;
+
     public event Action OnStageChanged;
     public event Action OnStageStarted;
     public event Action OnStageCompleted;
+    public event Action OnGameOver;
 
 
     private void Start()
@@ -36,18 +39,25 @@ public class GameController : MonoSingleton<GameController>
     private void OnEnable()
     {
         _group.OnStageStartTriggered += Group_OnStageStartTriggered;
+        _group.OnAllUnitsDied += Group_OnAllUnitsDied;
         _nextStageButton.Button.onClick.AddListener(MoveToNextStage);
     }
 
     private void OnDisable()
     {
         _group.OnStageStartTriggered -= Group_OnStageStartTriggered;
+        _group.OnAllUnitsDied -= Group_OnAllUnitsDied;
         _nextStageButton.Button.onClick.RemoveListener(MoveToNextStage);
     }
 
     private void Group_OnStageStartTriggered()
     {
         StartCoroutine(StartStageDelayed());
+    }
+
+    private void Group_OnAllUnitsDied()
+    {
+        GameOver();
     }
 
     private void MoveToFirstStage()
@@ -94,5 +104,12 @@ public class GameController : MonoSingleton<GameController>
     {
         IsCompletedStage = true;
         OnStageCompleted?.Invoke();
+    }
+
+    private void GameOver()
+    {
+        // Time.timeScale = 0;
+        IsGameActive = false;
+        OnGameOver?.Invoke();
     }
 }
