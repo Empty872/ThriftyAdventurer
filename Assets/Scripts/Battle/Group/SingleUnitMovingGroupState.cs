@@ -15,23 +15,13 @@ namespace DefaultNamespace.Battle
         public override void Enter()
         {
             _unit.StartMove();
-        }
-
-
-        public override void Update()
-        {
-            var playerUnitPosition = _unit.transform.position;
-            var targetPosition = _targetTransform.position;
-            var moveDirection = (targetPosition - playerUnitPosition).normalized;
-            if (Vector3.Distance(playerUnitPosition, targetPosition) > STOP_DISTANCE)
-            {
-                _unit.transform.position += _speed * Time.deltaTime * moveDirection;
-            }
-            else
-            {
-                _onReachTargetAction?.Invoke();
-                _stateMachine.ChangeState(_stateMachine.IdleGroupState);
-            }
+            _unit.StateMachine.ChangeState(new UnitStaticMoveState(_unit,
+                _targetTransform.position, _speed, STOP_DISTANCE,
+                () =>
+                {
+                    _unit.StateMachine.ChangeState(_unit.StateMachine.UnitIdleState);
+                    _onReachTargetAction?.Invoke();
+                }));
         }
 
         public override void Exit()

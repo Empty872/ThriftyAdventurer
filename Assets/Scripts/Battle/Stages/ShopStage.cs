@@ -82,7 +82,7 @@ public class Product
             return SuccessMessage.NotEnoughMoneyCreate();
         }
 
-        LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(ItemFactory.Instance.Create(universalItem));
+        LevelGrid.Instance.TryPlaceItemInPlayerInventory(ItemFactory.Instance.Create(universalItem));
         MoneySystem.Instance.Money -= universalItem.Cost;
         return SuccessMessage.SuccessCreate();
     }

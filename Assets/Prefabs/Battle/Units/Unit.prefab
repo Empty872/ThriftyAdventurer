@@ -222,13 +222,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3917101499303050744}
     m_Modifications:
+    - target: {fileID: 380190371500079656, guid: 12745e52d1a09f04bb24262c8afa3428, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6f1a3abc3e476eb4f823f1ab4687b4ed, type: 2}
+    - target: {fileID: 762718715092880666, guid: 12745e52d1a09f04bb24262c8afa3428, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1760992347422364302, guid: 12745e52d1a09f04bb24262c8afa3428, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6f1a3abc3e476eb4f823f1ab4687b4ed, type: 2}
     - target: {fileID: 2801168689332850250, guid: 12745e52d1a09f04bb24262c8afa3428, type: 3}
       propertyPath: m_Name
       value: PT_Lowpoly_Armors_Male_Moduar_Free
       objectReference: {fileID: 0}
     - target: {fileID: 2801168689332850250, guid: 12745e52d1a09f04bb24262c8afa3428, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3284268412616955120, guid: 12745e52d1a09f04bb24262c8afa3428, type: 3}
       propertyPath: m_LocalPosition.x
@@ -268,6 +280,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3284268412616955120, guid: 12745e52d1a09f04bb24262c8afa3428, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4716998275840007443, guid: 12745e52d1a09f04bb24262c8afa3428, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6093602565298303165, guid: 12745e52d1a09f04bb24262c8afa3428, type: 3}

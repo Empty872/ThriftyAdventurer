@@ -98,7 +98,7 @@ public class PlayerUnit : Unit
         {
             if (equipmentSlot.Item is not null)
             {
-                LevelGrid.Instance.TrySpawnGridItemInPlayerInventory(equipmentSlot.Item.BaseItem);
+                LevelGrid.Instance.TryPlaceItemInPlayerInventory(equipmentSlot.Item.BaseItem);
             }
         }
     }

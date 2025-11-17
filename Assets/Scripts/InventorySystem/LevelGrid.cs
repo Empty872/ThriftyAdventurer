@@ -99,6 +99,7 @@ public class LevelGrid : MonoSingleton<LevelGrid>
         GameController.Instance.OnStageChanged += GameManager_OnStageChanged;
         GameController.Instance.OnStageCompleted += GameManager_OnStageCompleted;
     }
+
     private void OnDisable()
     {
         GameController.Instance.OnStageChanged -= GameManager_OnStageChanged;
@@ -172,11 +173,33 @@ public class LevelGrid : MonoSingleton<LevelGrid>
         // _temporaryGridSystemVisual.GridCellParent.gameObject.SetActive(true);
     }
 
-    public void TrySpawnGridItemInPlayerInventory(BaseItem item)
+    public void TryPlaceItemInPlayerInventory(BaseItem item)
     {
         if (!InventoryGridSystem.TryPlaceItem(item))
         {
             LocationInventoryGridSystem.PlaceItem(item);
+        }
+    }
+
+    public void TryPlaceLocationItemsInInventory()
+    {
+        for (int y = 0; y < LocationInventoryGridSystem.Height; y++)
+        {
+            for (int x = 0; x < LocationInventoryGridSystem.Width; x++)
+            {
+                var gridPosition = new GridPosition(x, y);
+                var item = LocationInventoryGridSystem.GetGridItem(gridPosition);
+                if (item is null)
+                {
+                    continue;
+                }
+
+                var takenItem = LocationInventoryGridSystem.TakeGridItem(gridPosition);
+                if (!InventoryGridSystem.TryPlaceItem(takenItem))
+                {
+                    LocationInventoryGridSystem.PlaceItem(takenItem);
+                }
+            }
         }
     }
 }
