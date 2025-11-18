@@ -15,8 +15,8 @@ MonoBehaviour:
   _name: "\u0414\u043B\u0438\u043D\u043D\u044B\u0439 \u041B\u0443\u043A"
   boolMatrix:
     _width: 1
-    _height: 3
+    _height: 4
     _matrix:
-    - _column: 010101
+    - _column: 01010101
   _dragSide: 0
-  _image: {fileID: -2079817669, guid: 1fc33e265c765544dbafa2fbc3d34a02, type: 3}
+  _image: {fileID: 1298056269, guid: 874250ccca7462340bbf4bc2471ce1d5, type: 3}

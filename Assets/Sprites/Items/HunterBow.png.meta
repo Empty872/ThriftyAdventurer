@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0d30dc2f06ace4a4887a57a5ca53ac3f
+guid: 1fc33e265c765544dbafa2fbc3d34a02
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -126,10 +126,10 @@ TextureImporter:
       name: HunterBow_0
       rect:
         serializedVersion: 2
-        x: 290
-        y: 165
-        width: 286
-        height: 937
+        x: 301
+        y: 154
+        width: 267
+        height: 969
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -138,8 +138,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 23c69828095d018438a5a95ea37c9f3b
-      internalID: 1786805543
+      spriteID: 418e07cf2c014b740a5e17d37a60d919
+      internalID: 831498865
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: e87e5060b65c9ab4dac1bb0b9368e020
+    spriteID: 60c12a68db2690d47a3eb898605db8af
     internalID: 0
     vertices: []
     indices: 
@@ -158,7 +158,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      HunterBow_0: 1786805543
+      HunterBow_0: 831498865
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

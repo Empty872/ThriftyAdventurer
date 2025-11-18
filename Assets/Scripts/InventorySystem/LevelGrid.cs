@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using AYellowpaper.SerializedCollections;
 using DefaultNamespace;
 using DefaultNamespace.UI;
 using UnityEngine;
@@ -10,6 +11,10 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     public GridSystem LocationInventoryGridSystem { get; private set; }
     public Hideable LocationInventoryHideable { get; private set; }
     [SerializeField] private List<UniversalItem> _startItems;
+    [SerializeField] private SerializedDictionary<UniversalItem, float> _startWeapons;
+    [SerializeField] private SerializedDictionary<UniversalItem, float> _startArmors;
+    [SerializeField] private SerializedDictionary<UniversalItem, float> _startHelmets;
+    [SerializeField] private SerializedDictionary<UniversalItem, float> _startBoots;
     [SerializeField] private GridSystemVisual _inventoryGridSystemVisual;
     [SerializeField] private GridSystemVisual _temporaryGridSystemVisual;
     [SerializeField] private Transform _inventoryItemsParent;
@@ -70,6 +75,16 @@ public class LevelGrid : MonoSingleton<LevelGrid>
         {
             LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(item));
         }
+
+        LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(_startWeapons.GetRandomElement()));
+        LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(_startHelmets.GetRandomElement()));
+        LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(_startArmors.GetRandomElement()));
+        LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(_startBoots.GetRandomElement()));
+        // _startWeapons.GetRandomElement();
+        // foreach (var item in )
+        // {
+        //     LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(item));
+        // }
 
         // InventoryGridSystem.PlaceItem(
         //     ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem()).GetComponent<BaseItem>());

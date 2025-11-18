@@ -3,11 +3,14 @@ using System.Collections;
 using System.Linq;
 using DefaultNamespace.Battle;
 using UnityEngine;
+using YG;
+using YG.Utils.LB;
 
 public class GameController : MonoSingleton<GameController>
 {
     [SerializeField] private NextStageButtonUI _nextStageButton;
     [SerializeField] private Group _group;
+    [SerializeField] private AdShower _adShower;
     private Vector3 _stageOffset = new(0, 0, 35f);
     public int CurrentStageIndex { get; private set; }
     public int CurrentStageSetIndex { get; private set; }
@@ -81,6 +84,7 @@ public class GameController : MonoSingleton<GameController>
 
         if (CurrentStagesSet is null || CurrentStagesSet.IsStageSetEnded())
         {
+            _adShower.ShowAd();
             CurrentStagesSet = StagesSet.Create();
             CurrentStageSetIndex++;
         }
@@ -108,7 +112,12 @@ public class GameController : MonoSingleton<GameController>
 
     private void GameOver()
     {
-        // Time.timeScale = 0;
+        if (CurrentStageIndex > YG2.saves.MaxStageCount)
+        {
+            YG2.saves.MaxStageCount = CurrentStageIndex;
+            YG2.SetLeaderboard("MaxStageReachLeaderboard", CurrentStageIndex);
+        }
+
         IsGameActive = false;
         OnGameOver?.Invoke();
     }

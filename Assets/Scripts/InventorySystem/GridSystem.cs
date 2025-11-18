@@ -276,7 +276,7 @@ public class GridSystem
     }
     public bool TrySpawnItem(UniversalItem universalItem)
     {
-        if (CanPlaceItem(universalItem.BaseItem))
+        if (!CanPlaceItem(universalItem.BaseItem))
         {
             return false;
         }

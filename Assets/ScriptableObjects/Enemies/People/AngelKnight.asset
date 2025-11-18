@@ -19,8 +19,8 @@ MonoBehaviour:
   _weaponType: 0
   _showShield: 0
   _characteristics:
-    _maxHealth: 75
-    _attack: 20
+    _maxHealth: 150
+    _attack: 30
     _magicAttack: 0
     _defense: 20
     _magicDefense: 20

@@ -526,6 +526,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _nextStageButton: {fileID: 1329446748}
   _group: {fileID: 778535621}
+  _adShower: {fileID: 0}
 --- !u!4 &223543250
 Transform:
   m_ObjectHideFlags: 0
@@ -3611,6 +3612,7 @@ GameObject:
   - component: {fileID: 885286577}
   - component: {fileID: 885286578}
   - component: {fileID: 885286579}
+  - component: {fileID: 885286580}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3784,6 +3786,21 @@ MonoBehaviour:
   _stageCamera: {fileID: 1843902525}
   _playerCamera: {fileID: 685713187}
   _mainCamera: {fileID: 885286575}
+--- !u!114 &885286580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 885286573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70b44ebb9900a3743ba7a1c65283d6ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ReferenceResolution: {x: 1920, y: 1080}
+  Mode: 3
+  MatchWidthOrHeight: 0.5
 --- !u!1 &892572497
 GameObject:
   m_ObjectHideFlags: 0
@@ -5063,14 +5080,178 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 543145fbf40f49f5af319aa8a9d119e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _startBaseItems: []
   _startItems:
-  - _baseItem: {fileID: 4343496250271979576, guid: 0ec0c21511bf486fa05e3c6e456b8f06, type: 3}
+  - _baseItem: {fileID: 7751021588418934586, guid: 18bece9683d94a59b3c6db9355194df8, type: 3}
     _level: 1
     _cost: 0
-  - _baseItem: {fileID: 4343496250271979576, guid: d25f1de866c4461d911a5766c4f538fd, type: 3}
-    _level: 1
-    _cost: 0
+  _startWeapons:
+    _serializedList:
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: cee77f6fc455409db18f25fdef1c43fc, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: cee77f6fc455409db18f25fdef1c43fc, type: 3}
+        _level: 3
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: d6e7e8b2d8cf45c7b75d1a806cc99fb9, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: d6e7e8b2d8cf45c7b75d1a806cc99fb9, type: 3}
+        _level: 3
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: f6ffbb29606a4a0e987877abf4be4dfa, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: f6ffbb29606a4a0e987877abf4be4dfa, type: 3}
+        _level: 3
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: 141649483da243bb8be273be267aa8f0, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: 141649483da243bb8be273be267aa8f0, type: 3}
+        _level: 3
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: 3cc2aa8d56f94555b4addca7c0bd186b, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: 3cc2aa8d56f94555b4addca7c0bd186b, type: 3}
+        _level: 3
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: 0d73bf0a56074bd5a8a89a89fe0cb24b, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: 0d73bf0a56074bd5a8a89a89fe0cb24b, type: 3}
+        _level: 3
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: d25f1de866c4461d911a5766c4f538fd, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: d25f1de866c4461d911a5766c4f538fd, type: 3}
+        _level: 3
+        _cost: 0
+      Value: 1
+  _startArmors:
+    _serializedList:
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: a097888190ea6414d890e6fb64cb993b, type: 3}
+        _level: 1
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: a097888190ea6414d890e6fb64cb993b, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: b985f6eee76e3b447a3bef9b704e3abf, type: 3}
+        _level: 1
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: b985f6eee76e3b447a3bef9b704e3abf, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: ae340c1fec6a5f14a97aa04a1d8a5858, type: 3}
+        _level: 1
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: ae340c1fec6a5f14a97aa04a1d8a5858, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+  _startHelmets:
+    _serializedList:
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: e7dab388289cc3345a30d9edf65abbaa, type: 3}
+        _level: 1
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: e7dab388289cc3345a30d9edf65abbaa, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: 04ab37ad8699a1e4c9164e75f61bd626, type: 3}
+        _level: 1
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: 04ab37ad8699a1e4c9164e75f61bd626, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: ac5dbfb552a4b0242aa67c3334ba9e2e, type: 3}
+        _level: 1
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: ac5dbfb552a4b0242aa67c3334ba9e2e, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+  _startBoots:
+    _serializedList:
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: fd0da1c74a833314eae57bf1ab7fa362, type: 3}
+        _level: 1
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: fd0da1c74a833314eae57bf1ab7fa362, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: 4e06bbf128d60024195d684c4781457c, type: 3}
+        _level: 1
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: 4e06bbf128d60024195d684c4781457c, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: 2e28e0189bc5dee4c9b71ad122f7e656, type: 3}
+        _level: 1
+        _cost: 0
+      Value: 1
+    - Key:
+        _baseItem: {fileID: 4343496250271979576, guid: 2e28e0189bc5dee4c9b71ad122f7e656, type: 3}
+        _level: 2
+        _cost: 0
+      Value: 1
   _inventoryGridSystemVisual: {fileID: 1148595006}
   _temporaryGridSystemVisual: {fileID: 678220443}
   _inventoryItemsParent: {fileID: 557565357}
@@ -6845,7 +7026,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0

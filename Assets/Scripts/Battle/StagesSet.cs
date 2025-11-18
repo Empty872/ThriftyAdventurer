@@ -104,10 +104,11 @@ namespace DefaultNamespace.Battle
             var stageTypes = new List<StageType>();
             var biomeType = DataHolder.Instance.CostEnemyContainer.Keys.ToList().GetRandomElement();
             var battleStageIndexes = new List<int>();
-            // stageTypes.Add(StageType.Shop);
             stageTypes.Add(StageType.Treasure);
+            stageTypes.Add(StageType.Shop);
+
             // stageTypes.Add(StageType.Battle);
-            for (int i = 1; i < 3; i++)
+            for (int i = 2; i < 3; i++)
             {
                 // stageTypes.Add(StageType.Shop);
                 stageTypes.Add(StageType.Battle);

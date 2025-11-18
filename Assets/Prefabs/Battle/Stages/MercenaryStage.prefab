@@ -103,7 +103,7 @@ MonoBehaviour:
     - Key: 1
       Value: {fileID: 7884681980324243204}
   _unit: {fileID: 6158392069362511889}
-  _cost: 15
+  _cost: 30
 --- !u!1 &7884681980324243204 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7780002327853446253, guid: 46a51f731a657814cacfbf56159968e7, type: 3}

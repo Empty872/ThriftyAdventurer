@@ -565,6 +565,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2711636795276010227, guid: 263d8dda9af2f5448bc2c0e323b6ae22, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5858339055275927618, guid: 263d8dda9af2f5448bc2c0e323b6ae22, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7478113675324261245, guid: 263d8dda9af2f5448bc2c0e323b6ae22, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8601301404423567690, guid: 263d8dda9af2f5448bc2c0e323b6ae22, type: 3}
       propertyPath: m_Name
       value: HealthBarUI
@@ -4326,6 +4338,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2038232519888309279, guid: 263d8dda9af2f5448bc2c0e323b6ae22, type: 3}
       propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2711636795276010227, guid: 263d8dda9af2f5448bc2c0e323b6ae22, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5858339055275927618, guid: 263d8dda9af2f5448bc2c0e323b6ae22, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7478113675324261245, guid: 263d8dda9af2f5448bc2c0e323b6ae22, type: 3}
+      propertyPath: m_SortingOrder
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8601301404423567690, guid: 263d8dda9af2f5448bc2c0e323b6ae22, type: 3}

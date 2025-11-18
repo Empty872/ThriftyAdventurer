@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 1fc33e265c765544dbafa2fbc3d34a02
+guid: 874250ccca7462340bbf4bc2471ce1d5
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -126,10 +126,10 @@ TextureImporter:
       name: LongBow_0
       rect:
         serializedVersion: 2
-        x: 301
-        y: 154
-        width: 267
-        height: 969
+        x: 321
+        y: 102
+        width: 143
+        height: 1076
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -138,8 +138,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: baeecbeebdbc6c64c8c15cd43f1a97f3
-      internalID: -2079817669
+      spriteID: e41561ead2887c643a5b4c36146c9747
+      internalID: 1298056269
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 60c12a68db2690d47a3eb898605db8af
+    spriteID: 646a4258f0827b44eb07e78fec630fca
     internalID: 0
     vertices: []
     indices: 
@@ -158,7 +158,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      LongBow_0: -2079817669
+      LongBow_0: 1298056269
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

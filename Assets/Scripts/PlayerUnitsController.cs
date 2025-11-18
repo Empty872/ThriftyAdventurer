@@ -33,7 +33,10 @@ namespace DefaultNamespace
 
         private void CurrentUnit_OnDied()
         {
-            CurrentUnit = PlayerUnits.First();
+            if (PlayerUnits.Count > 0)
+            {
+                CurrentUnit = PlayerUnits.First();
+            }
         }
 
         public event Action<PlayerUnit, PlayerUnit> OnCurrentUnitChanged;
