@@ -1,3 +1,4 @@
+using System;
 using DefaultNamespace;
 using DefaultNamespace.Battle;
 using DefaultNamespace.UI;
@@ -87,7 +88,7 @@ public class PlayerCharacteristicsUI : MonoBehaviour
             $"{UniversalCharacteristicsStruct.AttackSpeedName}: {CurrentUnit.Characteristics.AttackSpeed}";
         _speedText.text = $"{UniversalCharacteristicsStruct.SpeedName}: {CurrentUnit.Characteristics.Speed}";
         _attackRangeText.text =
-            $"{UniversalCharacteristicsStruct.AttackRangeName}: {CurrentUnit.Characteristics.AttackRange}";
+            $"{UniversalCharacteristicsStruct.AttackRangeName}: {Math.Round(CurrentUnit.Characteristics.AttackRange, 1)}";
         _evasionChanceText.text =
             $"{UniversalCharacteristicsStruct.EvasionChanceName}: {CurrentUnit.Characteristics.EvasionChance} %";
         _critChanceText.text =
@@ -307,7 +308,7 @@ public class PlayerCharacteristicsUI : MonoBehaviour
         _speedText.text =
             $"{UniversalCharacteristicsStruct.SpeedName}: {CurrentUnit.Characteristics.Speed} {speedChange}";
         _attackRangeText.text =
-            $"{UniversalCharacteristicsStruct.AttackRangeName}: {CurrentUnit.Characteristics.AttackRange} {attackRangeChange}";
+            $"{UniversalCharacteristicsStruct.AttackRangeName}: {Math.Round(CurrentUnit.Characteristics.AttackRange, 1)} {attackRangeChange}";
         _evasionChanceText.text =
             $"{UniversalCharacteristicsStruct.EvasionChanceName}: {CurrentUnit.Characteristics.EvasionChance}{evasionChanceChange} %";
         _critChanceText.text =

@@ -24,7 +24,7 @@ MonoBehaviour:
     _magicAttack: 15
     _defense: 10
     _magicDefense: 20
-    _attackSpeed: 10
+    _attackSpeed: 7
     _speed: 4
     _attackRange: 7
     _evasionChance: 0

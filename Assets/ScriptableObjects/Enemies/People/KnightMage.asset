@@ -20,11 +20,11 @@ MonoBehaviour:
   _showShield: 0
   _characteristics:
     _maxHealth: 25
-    _attack: 10
-    _magicAttack: 0
+    _attack: 0
+    _magicAttack: 20
     _defense: 15
-    _magicDefense: 15
-    _attackSpeed: 10
+    _magicDefense: 30
+    _attackSpeed: 7
     _speed: 4
     _attackRange: 7
     _evasionChance: 0
