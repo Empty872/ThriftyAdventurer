@@ -4,8 +4,8 @@ using System.Linq;
 using DefaultNamespace;
 using UnityEngine;
 
-[RequireComponent(typeof(Healthable))]
-[RequireComponent(typeof(Attackable))]
+// [RequireComponent(typeof(Healthable))]
+// [RequireComponent(typeof(Attackable))]
 public abstract class Unit : MonoBehaviour
 {
     public UnitStateMachine StateMachine { get; private set; }

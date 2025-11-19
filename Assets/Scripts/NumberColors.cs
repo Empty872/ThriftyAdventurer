@@ -7,8 +7,9 @@ public class NumberColors : MonoSingleton<NumberColors>
     [SerializeField] private List<NumberColor> _numberColors = new();
     private Dictionary<int, Color> _dictionary = new();
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         foreach (var element in _numberColors)
         {
             _dictionary.Add(element.Number, element.Color);

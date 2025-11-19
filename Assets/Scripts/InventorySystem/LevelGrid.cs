@@ -4,6 +4,7 @@ using AYellowpaper.SerializedCollections;
 using DefaultNamespace;
 using DefaultNamespace.UI;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class LevelGrid : MonoSingleton<LevelGrid>
 {
@@ -19,8 +20,6 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     [SerializeField] private GridSystemVisual _temporaryGridSystemVisual;
     [SerializeField] private Transform _inventoryItemsParent;
     [SerializeField] private Transform _locationItemsParent;
-    public GridSystemVisual InventoryGridSystemVisual => _inventoryGridSystemVisual;
-    public GridSystemVisual TemporaryGridSystemVisual => _temporaryGridSystemVisual;
     private int _InventoryWidth = 7;
     private int _InventoryHeight = 7;
     private int _locationInventoryHeight = 7;
@@ -37,6 +36,12 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     [SerializeField] private ConsumableGridCell _consumableGridCell;
     public SpecialGridCell MainWeaponGridCell => _mainWeaponGridCell;
 
+    public static float GetScaledCellSize()
+    {
+        return Mathf.Min(Screen.height, Screen.width) / 16.875f;
+    }
+
+
     public List<SpecialGridCell> SpecialGridCells => new()
     {
         _helmetGridCell, _armorGridCell, _mainWeaponGridCell, _secondaryWeaponGridCell, _pantsGridCell,
@@ -52,18 +57,35 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     protected override void Awake()
     {
         base.Awake();
+        // SetCellSize();
         InventoryGridSystem = new GridSystem(_InventoryWidth, _InventoryHeight, _cellSize, _inventoryGridSystemVisual,
             _inventoryItemsParent);
         LocationInventoryGridSystem =
             new GridSystem(_locationInventoryWidth, _locationInventoryHeight, _cellSize, _temporaryGridSystemVisual,
                 _locationItemsParent);
         LocationInventoryHideable = _temporaryGridSystemVisual.GetComponent<Hideable>();
-        _inventoryGridSystemVisual.Visualise(InventoryGridSystem);
-        _temporaryGridSystemVisual.Visualise(LocationInventoryGridSystem);
+        // _inventoryGridSystemVisual.Visualise(InventoryGridSystem);
+        // _temporaryGridSystemVisual.Visualise(LocationInventoryGridSystem);
     }
+
+    // private void SetCellSize()
+    // {
+    //     var width = Screen.width;
+    //     var height = Screen.height;
+    //     var modifier = 16.875f;
+    //     _cellSize = Mathf.Min(width, height) / modifier;
+    // }
 
     private void Start()
     {
+        // InventoryGridSystem = new GridSystem(_InventoryWidth, _InventoryHeight, _cellSize, _inventoryGridSystemVisual,
+        //     _inventoryItemsParent);
+        // LocationInventoryGridSystem =
+        //     new GridSystem(_locationInventoryWidth, _locationInventoryHeight, _cellSize, _temporaryGridSystemVisual,
+        //         _locationItemsParent);
+        // LocationInventoryHideable = _temporaryGridSystemVisual.GetComponent<Hideable>();
+        _inventoryGridSystemVisual.Visualise(InventoryGridSystem);
+        _temporaryGridSystemVisual.Visualise(LocationInventoryGridSystem);
         StartCoroutine(StartSecondFrame());
     }
 
@@ -173,6 +195,12 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     {
         LocationInventoryGridSystem.SetActive(true);
         LocationInventoryHideable.Show();
+        // var item = LocationInventoryGridSystem.GetGridItem(new GridPosition(0, 0));
+        // Debug.Log(item.ItemData.Name);
+        // foreach (var cell in item.Cells)
+        // {
+        //     Debug.Log(cell.localPosition);
+        // }
         // _temporaryGridSystemVisual.GridCellParent.gameObject.SetActive(true);
     }
 

@@ -16,13 +16,14 @@ public class GridSystemVisual : MonoBehaviour
     public Vector3 PivotPosition => Center -
                                     new Vector3((float)(_gridSystem.Width - 1) / 2,
                                         (float)(_gridSystem.Height - 1) / 2,
-                                        0) * LevelGrid.Instance.CellSize;
+                                        0) * LevelGrid.GetScaledCellSize();
 
     private void OnEnable()
     {
         BaseItem.AnyItemMoved += ItemOnAnyItemMoved;
         BaseItem.AnyItemPlaced += ItemOnAnyItemPlaced;
     }
+
     private void OnDisable()
     {
         BaseItem.AnyItemMoved -= ItemOnAnyItemMoved;
@@ -111,7 +112,7 @@ public class GridSystemVisual : MonoBehaviour
                     // }
                     // else
                     // {
-                        grid.ColorFree();
+                    grid.ColorFree();
                     // }
                 }
             }
@@ -129,9 +130,13 @@ public class GridSystemVisual : MonoBehaviour
         {
             for (var y = 0; y < _gridSystem.Height; y++)
             {
-                GridSystemVisualSingleArray[x, y] =
-                    Instantiate(_gridSystemVisualSinglePrefab).GetComponent<GridSystemVisualSingle>();
+                var instanceTransform = Instantiate(_gridSystemVisualSinglePrefab);
+                var rectTransform = instanceTransform.GetComponent<RectTransform>();
+                rectTransform.sizeDelta = new Vector3(_gridSystem.CellSize, _gridSystem.CellSize);
+                GridSystemVisualSingleArray[x, y] = instanceTransform.GetComponent<GridSystemVisualSingle>();
+                // Instantiate(_gridSystemVisualSinglePrefab).
                 GridSystemVisualSingleArray[x, y].transform.SetParent(_gridLayoutGroup.transform);
+                rectTransform.localScale = new Vector3(1, 1, 1);
             }
         }
     }

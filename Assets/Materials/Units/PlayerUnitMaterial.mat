@@ -8,22 +8,13 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: PlayerUnitMaterial
-  m_Shader: {fileID: 4800000, guid: 66cf399cd52203c4685e11681d535f09, type: 3}
+  m_Shader: {fileID: 4800000, guid: 60e19f87a2d3add489c21d852ad24507, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords:
-  - BOOLEAN_DB96F4EA_ON
-  - _CAPE_KEY1
-  - _FLATCOLORS_ON
-  - _GLOSSYREFLECTIONS_OFF
-  - _KEYWORD0_ON
-  - _METALICOFF_ON
   - _METALICON_ON
-  - _SMOOTHNESSOFF_ON
   - _SMOOTHNESSON_ON
-  - _TOGGLESWITCH0_ON
-  - _TOGGLESWITCH1_ON
   m_LightmapFlags: 1
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -35,7 +26,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _COATOFARMSMASK:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: d294e9544b9eca64188ea9d2482ea8a1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Texture0:

@@ -227,7 +227,7 @@ public class PlayerCharacteristicsUI : MonoBehaviour
         {
             attackSpeedColor = DataHolder.Instance.GetColor(CharacteristicColor.SelectedPositive);
 
-            attackSpeedChange = $" + {characteristicsChanges.AttackSpeed}";
+            attackSpeedChange = $" + {(int)(characteristicsChanges.AttackSpeed)}";
         }
         else if (characteristicsChanges.AttackSpeed < 0)
         {

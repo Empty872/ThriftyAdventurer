@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using DefaultNamespace.Battle;
 using UnityEngine;
@@ -20,6 +21,7 @@ public class GameController : MonoSingleton<GameController>
     public StagesSet CurrentStagesSet { get; private set; }
     public bool IsCompletedStage { get; private set; }
     public bool IsGameActive { get; private set; } = true;
+    private Queue<Stage> _stagesForDestroy = new Queue<Stage>();
 
     public event Action OnStageChanged;
     public event Action OnStageStarted;
@@ -71,6 +73,7 @@ public class GameController : MonoSingleton<GameController>
         CurrentStage = StageFactory.Instance.Create(CurrentStagesSet.GetStageType(),
             _group.GroupPoint.transform.position + _stageOffset, BiomeType);
         CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
+        _stagesForDestroy.Enqueue(CurrentStage);
         IsCompletedStage = false;
         OnStageChanged?.Invoke();
     }
@@ -93,6 +96,12 @@ public class GameController : MonoSingleton<GameController>
         CurrentStage = StageFactory.Instance.Create(CurrentStagesSet.GetStageType(),
             CurrentStage.transform.position + _stageOffset, BiomeType);
         CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
+        _stagesForDestroy.Enqueue(CurrentStage);
+        if (_stagesForDestroy.Count >= 4)
+        {
+            Destroy(_stagesForDestroy.Dequeue().gameObject);
+        }
+
         IsCompletedStage = false;
         OnStageChanged?.Invoke();
     }

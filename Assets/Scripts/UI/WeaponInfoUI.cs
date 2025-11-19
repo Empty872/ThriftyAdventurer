@@ -111,7 +111,7 @@ public class WeaponInfoUI : MonoBehaviour
         var needShowEvasionChanceText = false;
         var critChanceText = new string($"{UniversalCharacteristicsStruct.CritChanceName}: ");
         var needShowCritChanceText = false;
-        var isFirst = true;
+        // var isFirst = true;
         var healthValues = new Dictionary<int, float>();
         var attackValues = new Dictionary<int, float>();
         var magicAttackValues = new Dictionary<int, float>();

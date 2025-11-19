@@ -10,8 +10,9 @@ public class StageFactory : MonoSingleton<StageFactory>
     private Dictionary<StageType, int> _stageChances = new();
     public Dictionary<StageType, int> StageChances => _stageChances;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         foreach (var stageChance in DataHolder.Instance.BaseStageChances)
         {
             _stageChances.Add(stageChance.Key, stageChance.Value);

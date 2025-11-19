@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using DefaultNamespace;
+using DefaultNamespace.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +14,8 @@ public class BaseItem : MonoBehaviour
     [SerializeField] private Image _image;
     private RectTransform _rectTransform;
     private List<Image> _cellsImages = new();
+    private List<Transform> _cells = new();
+    public List<Transform> Cells => _cells;
     public GridSystem LastGridSystem { get; private set; }
     public GridPosition LastGridPosition { get; private set; }
     public float CellSize => LevelGrid.Instance.CellSize;
@@ -49,16 +53,13 @@ public class BaseItem : MonoBehaviour
             {
                 if (Grid[x][y] is false) continue;
                 var cell = Instantiate(_gridSystemVisualSinglePrefab,
-                    transform.position + new Vector3(x - (float)(Width - 1) / 2, y - (float)(Height - 1) / 2, 0) *
-                    CellSize,
-                    Quaternion.identity);
-                cell.SetParent(transform);
+                    transform);
+                cell.localPosition = new Vector3(x - (float)(Width - 1) / 2, y - (float)(Height - 1) / 2, 0) * CellSize;
+                var rectTransform = cell.GetComponent<RectTransform>();
+                rectTransform.sizeDelta = new Vector2(CellSize, CellSize);
                 _image.transform.SetAsLastSibling();
-                // cell.GetComponent<Button>().onClick.AddListener(OnClick);
                 var image = cell.GetComponentInChildren<Image>();
-                // var newColor = DataHolder.Instance.GetGridItemColor(1);
-                // newColor.a = 1;
-                // image.color = newColor;
+                _cells.Add(cell);
                 _cellsImages.Add(image);
             }
         }
@@ -78,9 +79,10 @@ public class BaseItem : MonoBehaviour
     public GridPosition GetStartGridPosition()
     {
         var worldPosition = (Vector2)transform.position -
-                            new Vector2(Width - 1, Height - 1) * CellSize / 2;
+                            new Vector2(Width - 1, Height - 1) * LevelGrid.GetScaledCellSize() / 2;
+        // Debug.Log(worldPosition);
         var gridSystem = LevelGrid.Instance.GetGridSystem(worldPosition);
-        if (gridSystem is null) return new GridPosition(-1, -1);
+        if (gridSystem is null) return new GridPosition(-100, -100);
         return gridSystem.GetGridPosition(worldPosition);
     }
 

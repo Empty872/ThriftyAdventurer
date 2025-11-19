@@ -9,8 +9,8 @@ public class PlayerUnit : Unit
 {
     [SerializeField] private UniversalCharacteristicsStruct _startCharacteristicsStruct;
     private List<Enemy> _enemies;
-    private float _interactionRange = 1.5f;
-    private float _closeRange = 0.1f;
+    // private float _interactionRange = 1.5f;
+    // private float _closeRange = 0.1f;
     private Sprite _icon;
     private Equipment _equipment;
     public Sprite Icon => _icon;

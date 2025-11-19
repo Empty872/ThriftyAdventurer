@@ -102,6 +102,7 @@ namespace DefaultNamespace
 
         private void Hover(Vector2 mousePosition)
         {
+            // Debug.Log(mousePosition);
             if (!GameController.Instance.IsGameActive)
             {
                 return;
@@ -125,6 +126,9 @@ namespace DefaultNamespace
                 else
                 {
                     var gridPosition = gridSystem.GetGridPosition(mousePosition);
+                    // Debug.Log(mousePosition);
+                    // Debug.Log(gridPosition);
+                    // Debug.Log(gridPosition);
                     if (!gridSystem.IsValidGridPosition(gridPosition))
                     {
                         newHoverItem = null;

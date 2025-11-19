@@ -29,9 +29,9 @@ namespace DefaultNamespace.Battle
         {
             var stagesCount = 10;
             var currentIndex = 0;
-            var minTreasureStages = 1;
-            var minShopStages = 1;
-            var minMercenaryStages = 1;
+            // var minTreasureStages = 1;
+            // var minShopStages = 1;
+            // var minMercenaryStages = 1;
             var stageTypes = new List<StageType>();
             var biomeType = DataHolder.Instance.CostEnemyContainer.Keys.ToList().GetRandomElement();
             var battleStageIndexes = new List<int>();
@@ -98,14 +98,15 @@ namespace DefaultNamespace.Battle
         {
             var stagesCount = 10;
             var currentIndex = 0;
-            var minTreasureStages = 1;
-            var minShopStages = 1;
-            var minMercenaryStages = 1;
+            // var minTreasureStages = 1;
+            // var minShopStages = 1;
+            // var minMercenaryStages = 1;
             var stageTypes = new List<StageType>();
             var biomeType = DataHolder.Instance.CostEnemyContainer.Keys.ToList().GetRandomElement();
             var battleStageIndexes = new List<int>();
             stageTypes.Add(StageType.Treasure);
-            stageTypes.Add(StageType.Shop);
+            // stageTypes.Add(StageType.Treasure);
+            // stageTypes.Add(StageType.Shop);
 
             // stageTypes.Add(StageType.Battle);
             for (int i = 2; i < 3; i++)

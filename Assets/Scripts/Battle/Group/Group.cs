@@ -13,8 +13,8 @@ public class Group : MonoBehaviour
     private Dictionary<PlayerUnit, GroupSlot> _unitsToGroupSlots = new();
     [SerializeField] private List<Sprite> _icons;
 
-    private float _interactionRange = 1.5f;
-    private float _closeRange = 0.1f;
+    // private float _interactionRange = 1.5f;
+    // private float _closeRange = 0.1f;
     private GroupStateMachine _stateMachine;
     public Transform GroupPoint => _groupPoint;
     public List<PlayerUnit> PlayerUnits => _playerUnits;

@@ -21,7 +21,7 @@ public class Chest : MonoBehaviour
         while (_items.Count < chestData.ItemsCount)
         {
             var level = chestData.LevelChance.GetRandomElement();
-            var item = ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(level), level).BaseItem;
+            var item = ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(level), level, true).BaseItem;
             _items.Add(item);
         }
 

@@ -12,8 +12,10 @@ public abstract class SpecialGridCell : MonoBehaviour
     public float CellHeight => _rectTransform.sizeDelta.y;
     public float CellWidth => _rectTransform.sizeDelta.x;
 
-    public Vector2 StartPoint => (Vector2)transform.position - new Vector2(CellWidth, CellHeight) / 2;
-    public Vector2 EndPoint => (Vector2)transform.position + new Vector2(CellWidth, CellHeight) / 2;
+    public Vector2 StartPoint => (Vector2)transform.position -
+                                 new Vector2(CellWidth, CellHeight) * LevelGrid.GetScaledCellSize() / 64 / 2;
+    public Vector2 EndPoint => (Vector2)transform.position +
+                               new Vector2(CellWidth, CellHeight) * LevelGrid.GetScaledCellSize() / 64 / 2;
 
     public abstract BaseItem TryInteract(BaseItem item);
 

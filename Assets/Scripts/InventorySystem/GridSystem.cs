@@ -14,6 +14,11 @@ public class GridSystem
     private Transform _itemsParent;
     public bool IsActive { get; private set; }
 
+    public float GetScaledCellSize()
+    {
+        return Mathf.Min(Screen.height, Screen.width) / 16.875f;
+    }
+
     public GridSystem(int width, int height, float cellSize, GridSystemVisual gridSystemVisual, Transform itemsParent)
     {
         Height = height;
@@ -36,8 +41,8 @@ public class GridSystem
     public GridPosition GetGridPosition(Vector3 worldPosition)
     {
         var trueWorldPosition = worldPosition - _gridSystemVisual.PivotPosition;
-        return new GridPosition(Mathf.RoundToInt(trueWorldPosition.x / CellSize),
-            Mathf.RoundToInt(trueWorldPosition.y / CellSize));
+        return new GridPosition(Mathf.RoundToInt(trueWorldPosition.x / GetScaledCellSize()),
+            Mathf.RoundToInt(trueWorldPosition.y / GetScaledCellSize()));
     }
 
 
@@ -73,7 +78,7 @@ public class GridSystem
         var lastGridSystem = item.LastGridSystem;
         item.SetLastGridData(this, gridPosition);
         item.transform.position = GetTrueWorldPosition(gridPosition) +
-                                  new Vector3(item.Width - 1, item.Height - 1, 0) * CellSize / 2;
+                                  new Vector3(item.Width - 1, item.Height - 1, 0) * GetScaledCellSize() / 2;
         item.transform.parent = _itemsParent;
         item.OnAnyItemPlacedInvoke(new BaseItem.GridItemMovedEventArgs()
         {
@@ -108,6 +113,7 @@ public class GridSystem
 
         return canBePlaced;
     }
+
     public bool TryPlaceGridItem(GridPosition gridPosition, BaseItem item)
     {
         var canBePlaced = true;
@@ -235,7 +241,6 @@ public class GridSystem
     }
 
 
-
     public bool CanPlaceItem(BaseItem item)
     {
         for (int y = 0; y < Height; y++)
@@ -251,7 +256,9 @@ public class GridSystem
         }
 
         return false;
-    }public bool TryPlaceItem(BaseItem item)
+    }
+
+    public bool TryPlaceItem(BaseItem item)
     {
         for (int y = 0; y < Height; y++)
         {
@@ -274,12 +281,14 @@ public class GridSystem
         var itemInstance = GameObject.Instantiate(itemPrefab, _itemsParent);
         return TryPlaceItem(itemInstance);
     }
+
     public bool TrySpawnItem(UniversalItem universalItem)
     {
         if (!CanPlaceItem(universalItem.BaseItem))
         {
             return false;
         }
+
         var itemInstance = ItemFactory.Instance.Create(universalItem);
         // var itemInstance = GameObject.Instantiate(itemPrefab, _itemsParent);
         return TryPlaceItem(itemInstance);
@@ -322,6 +331,7 @@ public class GridSystem
         IsActive = value;
         _gridSystemVisual.gameObject.SetActive(value);
     }
+
     public void MakeActive(bool value)
     {
         IsActive = value;

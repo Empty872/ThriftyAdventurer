@@ -12,7 +12,7 @@ public class SelectedHoveredWeaponInfoUI : WeaponInfoUI
     {
         MouseController.Instance.OnSelectedItemChanged += MouseController_OnSelectedItemChanged;
         MouseController.Instance.OnHoveredItemChanged += MouseController_OnHoveredItemChanged;
-        ShopSlotDrawer.OnAnyHovered += ShopDrawer_OnAnyHovered;
+        // ShopSlotDrawer.OnAnyHovered += ShopDrawer_OnAnyHovered;
     }
 
 
@@ -20,7 +20,7 @@ public class SelectedHoveredWeaponInfoUI : WeaponInfoUI
     {
         MouseController.Instance.OnSelectedItemChanged -= MouseController_OnSelectedItemChanged;
         MouseController.Instance.OnHoveredItemChanged -= MouseController_OnHoveredItemChanged;
-        ShopSlotDrawer.OnAnyHovered -= ShopDrawer_OnAnyHovered;
+        // ShopSlotDrawer.OnAnyHovered -= ShopDrawer_OnAnyHovered;
     }
 
     

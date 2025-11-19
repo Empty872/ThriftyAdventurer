@@ -17,7 +17,7 @@ namespace DefaultNamespace.UI
         [SerializeField] private Button _buyButton;
         private Func<SuccessMessage> _buttonFunction;
         private Product _product;
-        public static event Action<BaseItemData, int> OnAnyHovered;
+        // public static event Action<BaseItemData, int> OnAnyHovered;
 
         private void OnEnable()
         {

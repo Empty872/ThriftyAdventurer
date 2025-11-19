@@ -43,7 +43,7 @@ namespace DefaultNamespace
         public float AttackRange => _attackRange;
         public float EvasionChance => _evasionChance;
         public float CritChance => _critChance;
-        public event Action OnAttackSpeedChanged;
+        // public event Action OnAttackSpeedChanged;
 
 
         public static bool operator ==(UniversalCharacteristicsStruct a, UniversalCharacteristicsStruct b)

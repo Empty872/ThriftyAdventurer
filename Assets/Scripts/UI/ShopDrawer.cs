@@ -19,7 +19,7 @@ namespace DefaultNamespace.UI
         [SerializeField] private List<ShopSlotDrawer> _shopSlotDrawers;
         public UnityEvent OnShowed;
         public UnityEvent OnHided;
-        // private Action _onCloseShopAction;
+        // private Action _onCloseShopAction; 
 
 
         private void Start()
