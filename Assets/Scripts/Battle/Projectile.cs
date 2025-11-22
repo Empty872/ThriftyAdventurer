@@ -21,7 +21,7 @@ public class Projectile : MonoBehaviour
 
     private Action<Healthable> _onHitAffectAction;
 
-    private const float REACHED_TARGET_DISTANCE = 0.35f;
+    private const float REACHED_TARGET_DISTANCE = 0.45f;
     private const float TARGET_POSITION_Y = 1.3f;
     private const float TIME_TO_RELEASE = 1.3f;
     public BaseItemData ItemData { get; private set; }

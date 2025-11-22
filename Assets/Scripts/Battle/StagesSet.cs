@@ -1,18 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 namespace DefaultNamespace.Battle
 {
+    [System.Serializable]
     public class StagesSet
     {
-        private int _stagesCount;
-        private int _currentIndex;
-        private BiomeType _biomeType;
-        private List<StageType> _stageTypes;
+        [SerializeField] private int _stagesCount;
+        [SerializeField] private int _currentIndex;
+        [SerializeField] private BiomeType _biomeType;
+        [SerializeField] private List<StageType> _stageTypes;
         public BiomeType BiomeType => _biomeType;
 
-        public StageType GetStageType()
+        public StageType GetNextStageType()
         {
             if (IsStageSetEnded())
             {
@@ -20,6 +22,11 @@ namespace DefaultNamespace.Battle
             }
 
             _currentIndex++;
+            return _stageTypes[_currentIndex - 1];
+        }
+
+        public StageType GetCurrentStageType()
+        {
             return _stageTypes[_currentIndex - 1];
         }
 
@@ -160,6 +167,11 @@ namespace DefaultNamespace.Battle
                 _biomeType = biomeType,
                 _stageTypes = stageTypes
             };
+        }
+
+        public void DebugInfo()
+        {
+            Debug.Log(string.Join(", ", _stageTypes));
         }
     }
 }

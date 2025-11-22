@@ -8,11 +8,14 @@ public class Enemy : Unit
     [SerializeField] private EnemyData _enemyData;
     [SerializeField] private UnitAnimator _unitAnimator;
     public event Action<Enemy> OnDied;
-    public static event Action<Enemy> OnAnyEnemyDied;
 
     private void OnEnable()
     {
         Healthable.OnDied += Healthable_OnDied;
+    }
+    private void OnDisable()
+    {
+        Healthable.OnDied -= Healthable_OnDied;
     }
 
     private void Start()
@@ -29,7 +32,6 @@ public class Enemy : Unit
     {
         SpawnLoot();
         OnDied?.Invoke(this);
-        OnAnyEnemyDied?.Invoke(this);
     }
 
     public override void ChangeBehaviorAfterKill()

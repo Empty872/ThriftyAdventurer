@@ -22,3 +22,4 @@ MonoBehaviour:
     - _column: 0101
   _dragSide: 0
   _image: {fileID: 1188196475, guid: 6b9caf7496652ec44b8c37eb63284b21, type: 3}
+  _baseItemPrefab: {fileID: 4343496250271979576, guid: 0e2e7ebcabc05e1408b77ec34e608286, type: 3}

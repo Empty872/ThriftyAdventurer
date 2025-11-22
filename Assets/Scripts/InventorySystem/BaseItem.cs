@@ -12,6 +12,7 @@ public class BaseItem : MonoBehaviour
     [SerializeField] private Transform _gridSystemVisualSinglePrefab;
     [SerializeField] private BaseItemData _itemData;
     [SerializeField] private Image _image;
+    // [SerializeField] private BaseItem _prefab;
     private RectTransform _rectTransform;
     private List<Image> _cellsImages = new();
     private List<Transform> _cells = new();
@@ -25,6 +26,7 @@ public class BaseItem : MonoBehaviour
     public BoolMatrix Grid => _itemData.Grid;
     public bool IsSelected { get; private set; }
     public Image Image => _image;
+    // public BaseItem Prefab => _itemData.BaseItemPrefab;
 
     public class GridItemMovedEventArgs : EventArgs
     {

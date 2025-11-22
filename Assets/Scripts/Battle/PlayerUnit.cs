@@ -1,8 +1,10 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DefaultNamespace;
 using DefaultNamespace.Battle;
+using Saves;
 using UnityEngine;
 
 public class PlayerUnit : Unit
@@ -16,6 +18,8 @@ public class PlayerUnit : Unit
     public Sprite Icon => _icon;
 
     public Equipment Equipment => _equipment;
+    // public UniversalCharacteristicsStruct StartCharacteristicsStruct => _startCharacteristicsStruct;
+
 
     protected override void Awake()
     {
@@ -101,5 +105,26 @@ public class PlayerUnit : Unit
                 LevelGrid.Instance.TryPlaceItemInPlayerInventory(equipmentSlot.Item.BaseItem);
             }
         }
+    }
+
+    public void RestoreSave(PlayerUnitSave playerUnitSave)
+    {
+        _equipment.RestoreSave(playerUnitSave.equipmentSave);
+        // Debug.Log(_equipment.MainWeapon.Item.EquipmentItemData.WeaponType);
+        var mainWeaponItem = _equipment.MainWeapon.Item;
+        Attackable.ChangeMainWeapon(mainWeaponItem);
+        Attackable.ChangeSecondaryWeapon(_equipment.SecondaryWeapon.Item);
+        Characteristics.Restore(playerUnitSave.characteristics);
+        Characteristics.Health = playerUnitSave.health;
+        if (mainWeaponItem is not null)
+        {
+            StartCoroutine(RestoreWeaponTypeDelayed(mainWeaponItem.EquipmentItemData.WeaponType));
+        }
+    }
+
+    private IEnumerator RestoreWeaponTypeDelayed(WeaponType weaponType)
+    {
+        yield return null;
+        Attackable.SetWeaponType(weaponType);
     }
 }

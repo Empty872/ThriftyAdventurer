@@ -1,5 +1,6 @@
 ﻿using System;
 using AYellowpaper.SerializedCollections;
+using Saves;
 using UnityEngine;
 
 namespace DefaultNamespace
@@ -43,6 +44,25 @@ namespace DefaultNamespace
                 _baseItem = baseItem,
                 _level = level,
                 _cost = cost,
+            };
+        }
+
+        public static UniversalItem Create(BaseItem baseItem, int level)
+        {
+            return new UniversalItem
+            {
+                _baseItem = baseItem,
+                _level = level,
+            };
+        }
+
+        public static UniversalItem Create(UniversalItemSave universalItemSave)
+        {
+            return new UniversalItem
+            {
+                _baseItem = ItemManager.Instance.GetBaseItem(universalItemSave.baseItemName),
+                _level = universalItemSave.level,
+                _cost = 0
             };
         }
     }

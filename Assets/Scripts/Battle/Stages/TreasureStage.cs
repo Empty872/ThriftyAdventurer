@@ -31,7 +31,7 @@ public class TreasureStage : Stage
     public void Loot()
     {
         var items = _chest.GetItems();
-        LevelGrid.Instance.LocationInventoryGridSystem.PlaceItems(items);
+        LevelGrid.Instance.LocationInventoryGridSystem.TryPlaceItems(items);
         CompleteStage();
     }
 }

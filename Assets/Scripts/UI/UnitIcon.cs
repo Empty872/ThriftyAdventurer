@@ -11,23 +11,9 @@ namespace DefaultNamespace.UI
         [SerializeField] private Image _selectedIndicator;
         [SerializeField] private Image _image;
         [SerializeField] private Image _healthBar;
-        // private Vector3 _startPosition;
         public GroupSlotDrawer GroupSlotDrawer => _groupSlotDrawer;
 
         public PlayerUnit Unit { get; private set; }
-
-        // private void Start()
-        // {
-        //     StartCoroutine(SetStartPosition());
-        //     // _image.enabled = false;
-        // }
-
-        // private IEnumerator SetStartPosition()
-        // {
-        //     yield return null;
-        //     _startPosition = transform.position;
-        // }
-
 
         public void Visualize(PlayerUnit unit)
         {

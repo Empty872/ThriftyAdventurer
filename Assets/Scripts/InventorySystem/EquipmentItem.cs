@@ -5,8 +5,10 @@ using UnityEngine;
 public class EquipmentItem : MonoBehaviour
 {
     [SerializeField] private EquipmentItemData _equipmentEquipmentItemData;
+    [SerializeField] private EquipmentItem _prefab;
     public int Level { get; private set; } = 1;
     public EquipmentItemData EquipmentItemData => _equipmentEquipmentItemData;
+    public EquipmentItem Prefab => _prefab;
     public bool IsSelected { get; private set; }
     public BaseItem BaseItem { get; private set; }
     public ItemCharacteristics Characteristics => _equipmentEquipmentItemData.LevelCharacteristics[Level];

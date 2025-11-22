@@ -70,5 +70,10 @@ namespace DefaultNamespace
         {
             Health += MaxHealth * percent;
         }
+
+        public void Restore(UniversalCharacteristicsStruct characteristics)
+        {
+            _universalCharacteristicsStruct = characteristics;
+        }
     }
 }

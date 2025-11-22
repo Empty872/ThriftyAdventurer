@@ -9,7 +9,7 @@ using UnityEngine;
 public abstract class Unit : MonoBehaviour
 {
     public UnitStateMachine StateMachine { get; private set; }
-    public UnitCharacteristics Characteristics { get; private set; }
+    public UnitCharacteristics Characteristics { get; protected set; }
     public event Action OnStartMoving;
     public event Action OnEndMoving;
     private float _rotationSpeed = 10f;

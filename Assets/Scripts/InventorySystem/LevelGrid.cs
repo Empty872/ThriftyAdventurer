@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using DefaultNamespace;
 using DefaultNamespace.UI;
+using Saves;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -68,14 +69,6 @@ public class LevelGrid : MonoSingleton<LevelGrid>
         // _temporaryGridSystemVisual.Visualise(LocationInventoryGridSystem);
     }
 
-    // private void SetCellSize()
-    // {
-    //     var width = Screen.width;
-    //     var height = Screen.height;
-    //     var modifier = 16.875f;
-    //     _cellSize = Mathf.Min(width, height) / modifier;
-    // }
-
     private void Start()
     {
         // InventoryGridSystem = new GridSystem(_InventoryWidth, _InventoryHeight, _cellSize, _inventoryGridSystemVisual,
@@ -93,29 +86,18 @@ public class LevelGrid : MonoSingleton<LevelGrid>
     {
         yield return null;
 
-        foreach (var item in _startItems)
+        if (!GameStartInfo.ResumeOldGame)
         {
-            LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(item));
-        }
+            foreach (var item in _startItems)
+            {
+                LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(item));
+            }
 
-        LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(_startWeapons.GetRandomElement()));
-        LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(_startHelmets.GetRandomElement()));
-        LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(_startArmors.GetRandomElement()));
-        LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(_startBoots.GetRandomElement()));
-        // _startWeapons.GetRandomElement();
-        // foreach (var item in )
-        // {
-        //     LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(item));
-        // }
-
-        // InventoryGridSystem.PlaceItem(
-        //     ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem()).GetComponent<BaseItem>());
-        // InventoryGridSystem.PlaceItem(
-        //     ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(2), 2).GetComponent<BaseItem>());
-        // InventoryGridSystem.PlaceItem(
-        //     ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(3), 3).GetComponent<BaseItem>());
-        // InventoryGridSystem.PlaceItem(
-        //     ItemFactory.Instance.Create(DataHolder.Instance.GetRandomEquipmentItem(4), 4).GetComponent<BaseItem>());
+            LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(_startWeapons.GetRandomElement()));
+            LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(_startHelmets.GetRandomElement()));
+            LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(_startArmors.GetRandomElement()));
+            LocationInventoryGridSystem.PlaceItem(ItemFactory.Instance.Create(_startBoots.GetRandomElement()));
+        };
     }
 
     private void OnEnable()

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using DefaultNamespace;
+using Saves;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -310,6 +311,17 @@ public class GridSystem
         }
     }
 
+    public bool TryPlaceItems(List<BaseItem> items)
+    {
+        var allPlaced = true;
+        foreach (var item in items)
+        {
+            allPlaced = allPlaced && TryPlaceItem(item);
+        }
+
+        return allPlaced;
+    }
+
     public void Clear()
     {
         for (int x = 0; x < Width; x++)
@@ -335,5 +347,15 @@ public class GridSystem
     public void MakeActive(bool value)
     {
         IsActive = value;
+    }
+
+    public void RestoreSave(InventorySave inventorySave)
+    {
+        foreach (var inventoryItem in inventorySave.inventoryItems)
+        {
+            var itemInstance = ItemFactory.Instance.Create(UniversalItem.Create(inventoryItem.universalItemSave));
+            itemInstance.gameObject.SetActive(true);
+            SetGridItem(inventoryItem.gridPosition, itemInstance);
+        }
     }
 }

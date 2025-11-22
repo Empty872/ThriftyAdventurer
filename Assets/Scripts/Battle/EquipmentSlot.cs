@@ -61,6 +61,7 @@ namespace DefaultNamespace.Battle
             var gridItem = Item;
             Item = null;
             gridItem.gameObject.SetActive(true);
+            // gridItem.transform.SetParent(LevelGrid.Instance.LocationInventoryHideable.transform.root);
             return gridItem;
         }
 
@@ -125,7 +126,7 @@ namespace DefaultNamespace.Battle
             var item = TryTakeGridItem();
             if (item is not null)
             {
-                LevelGrid.Instance.InventoryGridSystem.PlaceItem(item.BaseItem);
+                LevelGrid.Instance.TryPlaceItemInPlayerInventory(item.BaseItem);
             }
         }
 

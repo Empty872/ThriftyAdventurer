@@ -1,0 +1,342 @@
+{
+    "intExample": 5,
+    "strExample": "Hello!",
+    "boolExample": [
+        false,
+        false,
+        false,
+        false
+    ],
+    "idSave": 93,
+    "maxStageCount": 12,
+    "generalSave": {
+        "groupSave": {
+            "playerUnitState1": {
+                "characteristics": {
+                    "_maxHealth": 215.0,
+                    "_attack": 15.0,
+                    "_magicAttack": 0.0,
+                    "_defense": 16.0,
+                    "_magicDefense": 5.0,
+                    "_attackSpeed": 11.0,
+                    "_speed": 1.0,
+                    "_attackRange": 1.2000000476837159,
+                    "_evasionChance": 0.0,
+                    "_critChance": 0.0
+                },
+                "health": 197.83172607421876,
+                "equipmentSave": {
+                    "helmetItem": {
+                        "baseItemName": "Шляпа с пером",
+                        "level": 3
+                    },
+                    "armorItem": {
+                        "baseItemName": "Стальные латы",
+                        "level": 2
+                    },
+                    "bootsItem": {
+                        "baseItemName": "Стальные поножи",
+                        "level": 2
+                    },
+                    "mainWeaponItem": {
+                        "baseItemName": "Меч",
+                        "level": 3
+                    },
+                    "secondaryWeaponItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "accessoryItem1": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "accessoryItem2": {
+                        "baseItemName": "",
+                        "level": 0
+                    }
+                }
+            },
+            "playerUnitState2": {
+                "characteristics": {
+                    "_maxHealth": 170.0,
+                    "_attack": 15.0,
+                    "_magicAttack": 0.0,
+                    "_defense": 10.0,
+                    "_magicDefense": 5.0,
+                    "_attackSpeed": 14.0,
+                    "_speed": 4.0,
+                    "_attackRange": 7.0,
+                    "_evasionChance": 0.0,
+                    "_critChance": 0.0
+                },
+                "health": 170.0,
+                "equipmentSave": {
+                    "helmetItem": {
+                        "baseItemName": "Шляпа с пером",
+                        "level": 2
+                    },
+                    "armorItem": {
+                        "baseItemName": "Кожаный доспех",
+                        "level": 2
+                    },
+                    "bootsItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "mainWeaponItem": {
+                        "baseItemName": "Охотничий Лук",
+                        "level": 3
+                    },
+                    "secondaryWeaponItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "accessoryItem1": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "accessoryItem2": {
+                        "baseItemName": "",
+                        "level": 0
+                    }
+                }
+            },
+            "playerUnitState3": {
+                "characteristics": {
+                    "_maxHealth": 0.0,
+                    "_attack": 0.0,
+                    "_magicAttack": 0.0,
+                    "_defense": 0.0,
+                    "_magicDefense": 0.0,
+                    "_attackSpeed": 0.0,
+                    "_speed": 0.0,
+                    "_attackRange": 0.0,
+                    "_evasionChance": 0.0,
+                    "_critChance": 0.0
+                },
+                "health": 0.0,
+                "equipmentSave": {
+                    "helmetItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "armorItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "bootsItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "mainWeaponItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "secondaryWeaponItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "accessoryItem1": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "accessoryItem2": {
+                        "baseItemName": "",
+                        "level": 0
+                    }
+                }
+            },
+            "playerUnitState4": {
+                "characteristics": {
+                    "_maxHealth": 0.0,
+                    "_attack": 0.0,
+                    "_magicAttack": 0.0,
+                    "_defense": 0.0,
+                    "_magicDefense": 0.0,
+                    "_attackSpeed": 0.0,
+                    "_speed": 0.0,
+                    "_attackRange": 0.0,
+                    "_evasionChance": 0.0,
+                    "_critChance": 0.0
+                },
+                "health": 0.0,
+                "equipmentSave": {
+                    "helmetItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "armorItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "bootsItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "mainWeaponItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "secondaryWeaponItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "accessoryItem1": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "accessoryItem2": {
+                        "baseItemName": "",
+                        "level": 0
+                    }
+                }
+            },
+            "playerUnitState5": {
+                "characteristics": {
+                    "_maxHealth": 0.0,
+                    "_attack": 0.0,
+                    "_magicAttack": 0.0,
+                    "_defense": 0.0,
+                    "_magicDefense": 0.0,
+                    "_attackSpeed": 0.0,
+                    "_speed": 0.0,
+                    "_attackRange": 0.0,
+                    "_evasionChance": 0.0,
+                    "_critChance": 0.0
+                },
+                "health": 0.0,
+                "equipmentSave": {
+                    "helmetItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "armorItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "bootsItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "mainWeaponItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "secondaryWeaponItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "accessoryItem1": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "accessoryItem2": {
+                        "baseItemName": "",
+                        "level": 0
+                    }
+                }
+            },
+            "playerUnitState6": {
+                "characteristics": {
+                    "_maxHealth": 0.0,
+                    "_attack": 0.0,
+                    "_magicAttack": 0.0,
+                    "_defense": 0.0,
+                    "_magicDefense": 0.0,
+                    "_attackSpeed": 0.0,
+                    "_speed": 0.0,
+                    "_attackRange": 0.0,
+                    "_evasionChance": 0.0,
+                    "_critChance": 0.0
+                },
+                "health": 0.0,
+                "equipmentSave": {
+                    "helmetItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "armorItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "bootsItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "mainWeaponItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "secondaryWeaponItem": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "accessoryItem1": {
+                        "baseItemName": "",
+                        "level": 0
+                    },
+                    "accessoryItem2": {
+                        "baseItemName": "",
+                        "level": 0
+                    }
+                }
+            }
+        },
+        "inventorySave": {
+            "inventoryItems": [
+                {
+                    "universalItemSave": {
+                        "baseItemName": "Большое зелье здоровья",
+                        "level": 0
+                    },
+                    "gridPosition": {
+                        "x": 0,
+                        "y": 0
+                    }
+                },
+                {
+                    "universalItemSave": {
+                        "baseItemName": "Загадочная палка",
+                        "level": 2
+                    },
+                    "gridPosition": {
+                        "x": 2,
+                        "y": 0
+                    }
+                },
+                {
+                    "universalItemSave": {
+                        "baseItemName": "Малое зелье здоровья",
+                        "level": 0
+                    },
+                    "gridPosition": {
+                        "x": 3,
+                        "y": 1
+                    }
+                }
+            ]
+        },
+        "stagesProgressSave": {
+            "currentStageIndex": 5,
+            "currentStagesSetIndex": 1,
+            "currentStagesSet": {
+                "_stagesCount": 10,
+                "_currentIndex": 5,
+                "_biomeType": 1,
+                "_stageTypes": [
+                    1,
+                    0,
+                    0,
+                    2,
+                    1,
+                    0,
+                    0,
+                    2,
+                    3,
+                    1
+                ]
+            }
+        },
+        "moneyCount": 9
+    }
+}

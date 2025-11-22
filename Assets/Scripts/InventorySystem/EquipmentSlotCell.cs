@@ -23,7 +23,13 @@ public class EquipmentSlotCell : SpecialGridCell
         }
 
         var previousEquippedItem = EquipmentSlot.TryInteract(equipmentItem);
-        return previousEquippedItem is null ? null : previousEquippedItem.BaseItem;
+        if (previousEquippedItem is null)
+        {
+            return null;
+        }
+
+        previousEquippedItem.transform.SetParent(LevelGrid.Instance.LocationInventoryHideable.transform.root);
+        return previousEquippedItem.BaseItem;
     }
 
     protected override void MouseController_OnSelectedItemChanged(BaseItem item)
@@ -61,6 +67,7 @@ public class EquipmentSlotCell : SpecialGridCell
             Highlight(HighlightType.Neutral);
         }
     }
+
     private EquipmentSlot GetEquipmentSlot() =>
         PlayerUnitsController.Instance.CurrentUnit.Equipment.GetEquipmentSlot(_equipmentSlotType);
 }

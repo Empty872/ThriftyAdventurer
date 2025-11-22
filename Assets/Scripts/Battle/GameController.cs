@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
+using DefaultNamespace;
 using DefaultNamespace.Battle;
+using Saves;
 using UnityEngine;
 using YG;
-using YG.Utils.LB;
+using YG.Insides;
 
 public class GameController : MonoSingleton<GameController>
 {
@@ -14,7 +15,7 @@ public class GameController : MonoSingleton<GameController>
     [SerializeField] private AdShower _adShower;
     private Vector3 _stageOffset = new(0, 0, 35f);
     public int CurrentStageIndex { get; private set; }
-    public int CurrentStageSetIndex { get; private set; }
+    public int CurrentStagesSetIndex { get; private set; }
     private float _startStageDelay = 1f;
     public BiomeType BiomeType => CurrentStagesSet.BiomeType;
     public Stage CurrentStage { get; private set; }
@@ -31,6 +32,7 @@ public class GameController : MonoSingleton<GameController>
 
     private void Start()
     {
+        // YGInsides.LoadProgress();
         StartCoroutine(StartSecondFrame());
         // MoveToFirstStage();
     }
@@ -38,7 +40,28 @@ public class GameController : MonoSingleton<GameController>
     private IEnumerator StartSecondFrame()
     {
         yield return null;
-        MoveToFirstStage();
+        if (GameStartInfo.ResumeOldGame)
+        {
+            var oldGameSave = YG2.saves.generalSave;
+            Debug.Log(oldGameSave);
+            Debug.Log(oldGameSave.moneyCount);
+            Debug.Log(oldGameSave.stagesProgressSave);
+            Debug.Log(oldGameSave.stagesProgressSave.currentStagesSet);
+            oldGameSave.stagesProgressSave.currentStagesSet.DebugInfo();
+
+            _group.RestoreSave(oldGameSave.groupSave);
+            LevelGrid.Instance.InventoryGridSystem.RestoreSave(oldGameSave.inventorySave);
+            CurrentStageIndex = oldGameSave.stagesProgressSave.currentStageIndex;
+            CurrentStagesSetIndex = oldGameSave.stagesProgressSave.currentStagesSetIndex;
+            CurrentStagesSet = oldGameSave.stagesProgressSave.currentStagesSet;
+            MoneySystem.Instance.Money = oldGameSave.moneyCount;
+            PlayerUnitsController.Instance.SetNewCurrentUnit();
+            ContinueStage();
+        }
+        else
+        {
+            MoveToFirstStage();
+        }
     }
 
     private void OnEnable()
@@ -69,32 +92,50 @@ public class GameController : MonoSingleton<GameController>
     {
         CurrentStagesSet = StagesSet.CreateFirst();
         CurrentStageIndex++;
-        CurrentStageSetIndex++;
-        CurrentStage = StageFactory.Instance.Create(CurrentStagesSet.GetStageType(),
+        CurrentStagesSetIndex++;
+        CurrentStage = StageFactory.Instance.Create(CurrentStagesSet.GetNextStageType(),
             _group.GroupPoint.transform.position + _stageOffset, BiomeType);
         CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
         _stagesForDestroy.Enqueue(CurrentStage);
         IsCompletedStage = false;
         OnStageChanged?.Invoke();
+        CurrentStagesSet.DebugInfo();
     }
 
     private void MoveToNextStage()
     {
-        if (CurrentStage is not null)
-        {
-            CurrentStage.OnStageCompleted -= CurrentStageOnStageCompleted;
-        }
-
         if (CurrentStagesSet is null || CurrentStagesSet.IsStageSetEnded())
         {
-            _adShower.ShowAd();
             CurrentStagesSet = StagesSet.Create();
-            CurrentStageSetIndex++;
+            CurrentStagesSetIndex++;
+        }
+
+        if (CurrentStageIndex % 5 == 0)
+        {
+            _adShower.ShowAd();
         }
 
         CurrentStageIndex++;
-        CurrentStage = StageFactory.Instance.Create(CurrentStagesSet.GetStageType(),
+        CurrentStage = StageFactory.Instance.Create(CurrentStagesSet.GetNextStageType(),
             CurrentStage.transform.position + _stageOffset, BiomeType);
+        CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
+        _stagesForDestroy.Enqueue(CurrentStage);
+        if (_stagesForDestroy.Count >= 4)
+        {
+            Destroy(_stagesForDestroy.Dequeue().gameObject);
+        }
+
+        IsCompletedStage = false;
+        OnStageChanged?.Invoke();
+        YG2.saves.generalSave = GeneralSave.Create(_group, LevelGrid.Instance.InventoryGridSystem, this,
+            MoneySystem.Instance.Money);
+        YG2.SaveProgress();
+    }
+
+    private void ContinueStage()
+    {
+        CurrentStage = StageFactory.Instance.Create(CurrentStagesSet.GetCurrentStageType(),
+            _group.GroupPoint.transform.position + _stageOffset, BiomeType);
         CurrentStage.OnStageCompleted += CurrentStageOnStageCompleted;
         _stagesForDestroy.Enqueue(CurrentStage);
         if (_stagesForDestroy.Count >= 4)
@@ -116,18 +157,22 @@ public class GameController : MonoSingleton<GameController>
     private void CurrentStageOnStageCompleted()
     {
         IsCompletedStage = true;
+        CurrentStage.OnStageCompleted -= CurrentStageOnStageCompleted;
         OnStageCompleted?.Invoke();
     }
 
     private void GameOver()
     {
-        if (CurrentStageIndex > YG2.saves.MaxStageCount)
+        if (CurrentStageIndex > YG2.saves.maxStageCount)
         {
-            YG2.saves.MaxStageCount = CurrentStageIndex;
+            YG2.saves.maxStageCount = CurrentStageIndex;
             YG2.SetLeaderboard("MaxStageReachLeaderboard", CurrentStageIndex);
         }
 
+        YG2.saves.generalSave = null;
+        YG2.SaveProgress();
         IsGameActive = false;
+        Time.timeScale = 0;
         OnGameOver?.Invoke();
     }
 }

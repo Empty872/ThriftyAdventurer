@@ -33,7 +33,7 @@ public class ShopStage : Stage
     private void InitGoods()
     {
         var goods = new List<Product>();
-        var shopLevel = Mathf.Clamp(GameController.Instance.CurrentStageSetIndex, _possibleItems.Keys.Min(),
+        var shopLevel = Mathf.Clamp(GameController.Instance.CurrentStagesSetIndex, _possibleItems.Keys.Min(),
             _possibleItems.Keys.Max());
         for (int i = 0; i < 5; i++)
         {

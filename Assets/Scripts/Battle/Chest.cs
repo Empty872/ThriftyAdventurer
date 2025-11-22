@@ -26,7 +26,7 @@ public class Chest : MonoBehaviour
         }
 
         var potionCount = chestData.PotionCountChance.GetRandomElement();
-        var potions = chestData.PotionsChance.GetRandomElements(potionCount, true);
+        var potions = chestData.PotionsChance.GetRandomElements(potionCount);
 
         foreach (var potion in potions)
         {

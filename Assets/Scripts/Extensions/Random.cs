@@ -28,6 +28,7 @@ public static class Random
 
         throw new Exception("Something wrong in random logic");
     }
+
     public static T GetRandomElement<T>(this Dictionary<T, float> dictionary)
     {
         var sum = dictionary.Values.Sum();
@@ -80,6 +81,7 @@ public static class Random
 
         return result;
     }
+
     public static List<T> GetRandomElements<T>(this Dictionary<T, float> dictionary, int count,
         bool canReturnSame = false, bool canReturnMore = true)
     {
@@ -91,11 +93,13 @@ public static class Random
         var result = new List<T>();
         var sum = dictionary.Values.Sum();
         var randomNumber = UnityEngine.Random.Range(0, sum);
+        bool needContinue = false;
         while (result.Count < count && result.Count < dictionary.Count)
         {
+            needContinue = false;
             foreach (var pair in dictionary)
             {
-                if (result.Contains(pair.Key))
+                if (!canReturnSame && result.Contains(pair.Key))
                 {
                     continue;
                 }
@@ -106,14 +110,21 @@ public static class Random
                     if (!canReturnSame)
 
                     {
-                        sum -= randomNumber;
+                        sum -= pair.Value;
                         randomNumber = UnityEngine.Random.Range(0, sum);
                     }
 
+                    needContinue = true;
                     break;
                 }
 
                 randomNumber -= pair.Value;
+            }
+
+            if (!needContinue)
+            {
+                throw new Exception(
+                    $"{string.Join(", ", dictionary.Keys)}, {string.Join(", ", dictionary.Values)}, {sum}, {randomNumber}, {result.Count}, {count}");
             }
         }
 

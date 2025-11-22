@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df41f8c2695e4e31857061366bbb5ae4, type: 3}
   m_Name: BigHealthPotion_BID
   m_EditorClassIdentifier: 
-  _name: "\u0411\u043B\u044C\u0448\u043E\u0435 \u0437\u0435\u043B\u044C\u0435 \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u044F"
+  _name: "\u0411\u043E\u043B\u044C\u0448\u043E\u0435 \u0437\u0435\u043B\u044C\u0435
+    \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u044F"
   boolMatrix:
     _width: 2
     _height: 2
@@ -21,3 +22,4 @@ MonoBehaviour:
     - _column: 0101
   _dragSide: 0
   _image: {fileID: 21300000, guid: e42e1be983f1c0a44a1ccaae37b99132, type: 3}
+  _baseItemPrefab: {fileID: 7751021588418934586, guid: 18bece9683d94a59b3c6db9355194df8, type: 3}

@@ -18,14 +18,8 @@ MonoBehaviour:
     _magicAttack: 0
     _defense: 0
     _magicDefense: 0
-    _attackSpeed: 5
+    _attackSpeed: 4
     _speed: 0
     _attackRange: 0
-  _attack: 0
-  _magicAttack: 0
-  _defense: 0
-  _magicDefense: 0
-  _attackSpeed: 5
-  _speed: 0
-  _maxHealth: 30
-  _attackRange: 0
+    _evasionChance: 0
+    _critChance: 0

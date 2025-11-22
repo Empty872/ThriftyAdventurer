@@ -71,7 +71,7 @@ public class UnitAnimator : MonoBehaviour
     {
         _unit.OnStartMoving += Unit_OnStartMoving;
         _unit.OnEndMoving += Unit_OnEndMoving;
-
+        // Debug.Log("Subscribed");
         _attackable.OnMainWeaponChanged += Attackable_OnMainWeaponChanged;
         _attackable.OnSecondaryWeaponChanged += Attackable_OnSecondaryWeaponChanged;
         _attackable.OnBowAttackStarted += Attackable_OnBowAttackStarted;

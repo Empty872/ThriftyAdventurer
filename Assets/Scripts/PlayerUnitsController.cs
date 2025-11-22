@@ -33,10 +33,7 @@ namespace DefaultNamespace
 
         private void CurrentUnit_OnDied()
         {
-            if (PlayerUnits.Count > 0)
-            {
-                CurrentUnit = PlayerUnits.First();
-            }
+            SetNewCurrentUnit();
         }
 
         public event Action<PlayerUnit, PlayerUnit> OnCurrentUnitChanged;
@@ -51,38 +48,12 @@ namespace DefaultNamespace
             CurrentUnit = PlayerUnits[0];
         }
 
-        private void Update()
+        public void SetNewCurrentUnit()
         {
-            // TrySelectUnit();
-        }
-
-        private void TrySelectUnit()
-        {
-            if (!InputManager.Instance.IsLeftMouseButtonDownThisFrame())
+            if (PlayerUnits.Count > 0)
             {
-                return;
+                CurrentUnit = PlayerUnits.First();
             }
-
-
-            var ray = CameraManager.Instance.MainCamera.ScreenPointToRay(InputManager.Instance
-                .GetMouseScreenPosition());
-
-            if (!Physics.Raycast(ray, out RaycastHit raycastHit, float.MaxValue, _unitLayerMask))
-            {
-                return;
-            }
-
-            if (!raycastHit.transform.TryGetComponent(out PlayerUnit unit))
-            {
-                return;
-            }
-
-            if (CurrentUnit == unit)
-            {
-                return;
-            }
-
-            CurrentUnit = unit;
         }
     }
 }

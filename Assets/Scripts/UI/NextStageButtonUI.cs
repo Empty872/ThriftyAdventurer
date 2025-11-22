@@ -14,12 +14,14 @@ public class NextStageButtonUI : MonoBehaviour
 
     private void OnEnable()
     {
+        // Debug.Log("Subscribed");
         GameController.Instance.OnStageChanged += GameManager_OnStageChanged;
         GameController.Instance.OnStageCompleted += GameManager_OnStageCompleted;
     }
 
     private void OnDisable()
     {
+        // Debug.Log("Unsubscribed");
         GameController.Instance.OnStageChanged -= GameManager_OnStageChanged;
         GameController.Instance.OnStageCompleted -= GameManager_OnStageCompleted;
     }
@@ -31,6 +33,7 @@ public class NextStageButtonUI : MonoBehaviour
 
     private void GameManager_OnStageCompleted()
     {
+        // Debug.Log("OnStageCompleted");
         _button.gameObject.SetActive(true);
     }
 }

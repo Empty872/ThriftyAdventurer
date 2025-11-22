@@ -1,6 +1,7 @@
 ﻿using System;
 using TMPro;
 using UnityEngine;
+using YG;
 
 namespace DefaultNamespace.UI
 {
@@ -26,7 +27,8 @@ namespace DefaultNamespace.UI
 
         private void GameController_OnGameOver()
         {
-            _text.text = $"Вы потерпели поражение\nДостигнутый уровень: {GameController.Instance.CurrentStageIndex}";
+            _text.text =
+                $"Вы потерпели поражение\nДостигнутый уровень: {GameController.Instance.CurrentStageIndex}\nВаш личный рекорд: {YG2.saves.maxStageCount}";
             _content.SetActive(true);
         }
     }

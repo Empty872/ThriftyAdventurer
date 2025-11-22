@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
+[System.Serializable]
 public struct GridPosition : IEquatable<GridPosition>
 {
     public int x;
@@ -87,5 +88,4 @@ public struct GridPosition : IEquatable<GridPosition>
 
         return new GridPosition(-1, -1);
     }
-    
 }

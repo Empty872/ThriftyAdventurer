@@ -16,7 +16,7 @@ public class MonoSingleton<T> : MonoBehaviour
             {
                 return instance;
             }
-
+    
             var objs = FindObjectsByType<T>(FindObjectsInactive.Include, FindObjectsSortMode.InstanceID);
             switch (objs.Length)
             {
@@ -25,9 +25,9 @@ public class MonoSingleton<T> : MonoBehaviour
                     return null;
                 }
             }
-
+    
             objs[0].Initialize();
-
+    
             return instance;
         }
     }

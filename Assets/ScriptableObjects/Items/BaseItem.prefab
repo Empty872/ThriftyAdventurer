@@ -127,3 +127,4 @@ MonoBehaviour:
   _gridSystemVisualSinglePrefab: {fileID: 8551117120621591540, guid: b7ca83c56f7d6de41b0993c01dd488d9, type: 3}
   _itemData: {fileID: 0}
   _image: {fileID: 4624882318511389883}
+  _prefab: {fileID: 5481753878489904454}

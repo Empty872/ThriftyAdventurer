@@ -190,8 +190,7 @@ public class Attackable : MonoBehaviour
         {
             throw new Exception($"{weapon} must be {EquipmentType.MainWeapon}");
         }
-
-        _weaponType = weapon is null ? WeaponType.Fist : weapon.EquipmentItemData.WeaponType;
+        _weaponType = weapon == null ? WeaponType.Fist : weapon.EquipmentItemData.WeaponType;
         OnMainWeaponChanged?.Invoke(weapon);
     }
 
