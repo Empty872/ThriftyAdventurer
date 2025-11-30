@@ -7,40 +7,40 @@
         false,
         false
     ],
-    "idSave": 93,
+    "idSave": 134,
     "maxStageCount": 12,
     "generalSave": {
         "groupSave": {
             "playerUnitState1": {
                 "characteristics": {
-                    "_maxHealth": 215.0,
-                    "_attack": 15.0,
+                    "_maxHealth": 100.0,
+                    "_attack": 3.0,
                     "_magicAttack": 0.0,
-                    "_defense": 16.0,
+                    "_defense": 5.0,
                     "_magicDefense": 5.0,
-                    "_attackSpeed": 11.0,
-                    "_speed": 1.0,
-                    "_attackRange": 1.2000000476837159,
+                    "_attackSpeed": 10.0,
+                    "_speed": 4.0,
+                    "_attackRange": 0.5,
                     "_evasionChance": 0.0,
                     "_critChance": 0.0
                 },
-                "health": 197.83172607421876,
+                "health": 100.0,
                 "equipmentSave": {
                     "helmetItem": {
-                        "baseItemName": "Шляпа с пером",
-                        "level": 3
+                        "baseItemName": "",
+                        "level": 0
                     },
                     "armorItem": {
-                        "baseItemName": "Стальные латы",
-                        "level": 2
+                        "baseItemName": "",
+                        "level": 0
                     },
                     "bootsItem": {
-                        "baseItemName": "Стальные поножи",
-                        "level": 2
+                        "baseItemName": "",
+                        "level": 0
                     },
                     "mainWeaponItem": {
-                        "baseItemName": "Меч",
-                        "level": 3
+                        "baseItemName": "",
+                        "level": 0
                     },
                     "secondaryWeaponItem": {
                         "baseItemName": "",
@@ -58,34 +58,34 @@
             },
             "playerUnitState2": {
                 "characteristics": {
-                    "_maxHealth": 170.0,
-                    "_attack": 15.0,
+                    "_maxHealth": 100.0,
+                    "_attack": 3.0,
                     "_magicAttack": 0.0,
-                    "_defense": 10.0,
+                    "_defense": 5.0,
                     "_magicDefense": 5.0,
-                    "_attackSpeed": 14.0,
+                    "_attackSpeed": 10.0,
                     "_speed": 4.0,
-                    "_attackRange": 7.0,
+                    "_attackRange": 0.5,
                     "_evasionChance": 0.0,
                     "_critChance": 0.0
                 },
-                "health": 170.0,
+                "health": 100.0,
                 "equipmentSave": {
                     "helmetItem": {
-                        "baseItemName": "Шляпа с пером",
-                        "level": 2
+                        "baseItemName": "",
+                        "level": 0
                     },
                     "armorItem": {
-                        "baseItemName": "Кожаный доспех",
-                        "level": 2
+                        "baseItemName": "",
+                        "level": 0
                     },
                     "bootsItem": {
                         "baseItemName": "",
                         "level": 0
                     },
                     "mainWeaponItem": {
-                        "baseItemName": "Охотничий Лук",
-                        "level": 3
+                        "baseItemName": "",
+                        "level": 0
                     },
                     "secondaryWeaponItem": {
                         "baseItemName": "",
@@ -296,8 +296,8 @@
                 },
                 {
                     "universalItemSave": {
-                        "baseItemName": "Загадочная палка",
-                        "level": 2
+                        "baseItemName": "Короткий меч",
+                        "level": 3
                     },
                     "gridPosition": {
                         "x": 2,
@@ -306,37 +306,77 @@
                 },
                 {
                     "universalItemSave": {
-                        "baseItemName": "Малое зелье здоровья",
-                        "level": 0
+                        "baseItemName": "Стальной шлем",
+                        "level": 2
                     },
                     "gridPosition": {
                         "x": 3,
-                        "y": 1
+                        "y": 0
+                    }
+                },
+                {
+                    "universalItemSave": {
+                        "baseItemName": "Стальные поножи",
+                        "level": 1
+                    },
+                    "gridPosition": {
+                        "x": 5,
+                        "y": 0
+                    }
+                },
+                {
+                    "universalItemSave": {
+                        "baseItemName": "Кожаный доспех",
+                        "level": 1
+                    },
+                    "gridPosition": {
+                        "x": 0,
+                        "y": 2
+                    }
+                },
+                {
+                    "universalItemSave": {
+                        "baseItemName": "Амулет лучника",
+                        "level": 1
+                    },
+                    "gridPosition": {
+                        "x": 3,
+                        "y": 2
+                    }
+                },
+                {
+                    "universalItemSave": {
+                        "baseItemName": "Среднее зелье здоровья",
+                        "level": 0
+                    },
+                    "gridPosition": {
+                        "x": 4,
+                        "y": 2
                     }
                 }
             ]
         },
         "stagesProgressSave": {
-            "currentStageIndex": 5,
+            "currentStageIndex": 2,
             "currentStagesSetIndex": 1,
             "currentStagesSet": {
                 "_stagesCount": 10,
-                "_currentIndex": 5,
-                "_biomeType": 1,
+                "_currentIndex": 2,
+                "_biomeType": 0,
                 "_stageTypes": [
                     1,
                     0,
                     0,
-                    2,
-                    1,
-                    0,
                     0,
                     2,
                     3,
+                    0,
+                    0,
+                    1,
                     1
                 ]
             }
         },
-        "moneyCount": 9
+        "moneyCount": 0
     }
 }

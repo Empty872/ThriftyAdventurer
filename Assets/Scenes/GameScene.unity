@@ -2015,7 +2015,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: -249.4375, y: -75.94269}
-  m_SizeDelta: {x: 393.51807, y: 284.8854}
+  m_SizeDelta: {x: 400, y: 284.8854}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &617991076
 MonoBehaviour:
@@ -4224,7 +4224,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -716.6094, y: -32.80005}
+  m_AnchoredPosition: {x: -716.6094, y: -27.400024}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1148595006
@@ -5297,9 +5297,9 @@ RectTransform:
   - {fileID: 834460561}
   m_Father: {fileID: 1193083139}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 480, y: 299}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 480, y: -800}
   m_SizeDelta: {x: 474.6, y: 128}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1329446748
@@ -7267,7 +7267,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f69409eadfd24364983acf80f6d9afa0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _showAtStart: 1
+  _showAtStart: 0
 --- !u!4 &2069038145
 Transform:
   m_ObjectHideFlags: 0

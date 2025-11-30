@@ -56,13 +56,13 @@ MonoBehaviour:
     - Key: {fileID: 11400000, guid: 5db51e48c0914a73a291ab2fd2bfc247, type: 2}
       Value: {fileID: 5929340463447808798}
     - Key: {fileID: 11400000, guid: f501d1a0e0744903bcf684185360c423, type: 2}
-      Value: {fileID: 353730809425095821}
-    - Key: {fileID: 11400000, guid: 47719bdf8b7d451181db8580db926dec, type: 2}
-      Value: {fileID: 353730809425095821}
-    - Key: {fileID: 11400000, guid: fbf684c5dee746c9874b076a27117eec, type: 2}
       Value: {fileID: 2280487496887121827}
-    - Key: {fileID: 11400000, guid: ed32fbde76a34b7ab55eeb118f3c21f1, type: 2}
+    - Key: {fileID: 11400000, guid: 47719bdf8b7d451181db8580db926dec, type: 2}
+      Value: {fileID: 2280487496887121827}
+    - Key: {fileID: 11400000, guid: fbf684c5dee746c9874b076a27117eec, type: 2}
       Value: {fileID: 353730809425095821}
+    - Key: {fileID: 11400000, guid: ed32fbde76a34b7ab55eeb118f3c21f1, type: 2}
+      Value: {fileID: 2280487496887121827}
     - Key: {fileID: 11400000, guid: 18576b1736064f3185ecba037b95e65b, type: 2}
       Value: {fileID: 1933695906203342426}
   _defaultWeapon: {fileID: 2280487496887121827}

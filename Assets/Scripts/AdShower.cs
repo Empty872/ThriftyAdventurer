@@ -20,32 +20,13 @@ public class AdShower : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-    }
-
     public void ShowAd()
     {
         YG2.InterstitialAdvShow();
     }
 
-    // public void ShowRewardedAd(string rewardId)
-    // {
-    //     if (!REWARDS_DICTIONARY.TryGetValue(rewardId, out var action))
-    //     {
-    //         throw new Exception($"There is no {rewardId} in {nameof(REWARDS_DICTIONARY)}");
-    //     }
-    //
-    //     YG2.RewardedAdvShow(rewardId, action);
-    // }
     public void ShowRewardedAd(string rewardId, Action action)
     {
-        // if (!REWARDS_DICTIONARY.TryGetValue(rewardId, out var action))
-        // {
-        //     throw new Exception($"There is no {rewardId} in {nameof(REWARDS_DICTIONARY)}");
-        // }
-
         YG2.RewardedAdvShow(rewardId, action);
     }
 }

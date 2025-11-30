@@ -15,7 +15,7 @@ namespace DefaultNamespace
         {
             // Debug.Log(YG2.saves.generalSave);
             // Debug.Log(YG2.saves.maxStageCount);
-            _continueButton.SetActive(YG2.saves.generalSave is not null);
+            _continueButton.SetActive(YG2.saves.generalSave is not null && !YG2.saves.generalSave.IsNull());
         }
 
         public void StartNewGame()

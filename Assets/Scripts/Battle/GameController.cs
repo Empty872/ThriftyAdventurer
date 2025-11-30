@@ -43,10 +43,6 @@ public class GameController : MonoSingleton<GameController>
         if (GameStartInfo.ResumeOldGame)
         {
             var oldGameSave = YG2.saves.generalSave;
-            Debug.Log(oldGameSave);
-            Debug.Log(oldGameSave.moneyCount);
-            Debug.Log(oldGameSave.stagesProgressSave);
-            Debug.Log(oldGameSave.stagesProgressSave.currentStagesSet);
             oldGameSave.stagesProgressSave.currentStagesSet.DebugInfo();
 
             _group.RestoreSave(oldGameSave.groupSave);
