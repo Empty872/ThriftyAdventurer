@@ -16,7 +16,7 @@ MonoBehaviour:
   projectSettings:
     showFirstAdv: 1
     interAdvInterval: 60
-    postponeCallByFail: 0
+    postponeCallByFail: 1
     setLanguageMod: 1
     skipInterAdvAfterReward: 0
     saveLocal: 0
